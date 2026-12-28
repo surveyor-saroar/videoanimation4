@@ -229,7 +229,7 @@
     const SHALBAN_ZOOM = 15.8;
 
     const FLY_DURATION_MS = 4000;      // 0 - 4s: বাংলাদেশ থেকে শালবন বিহারে ফ্লাই-জুম
-    const LABEL_DELAY_MS = 3000;       // ফ্লাই-জুম শেষ হওয়ার 3s পর (7s) লেবেল বের হবে
+    const LABEL_DELAY_MS = 3000;       // ফ্লাই-জুম শেষ হওয়ার 3s পর (7s) লেবেল + হলুদ ডট বের হবে
     const ROT_WINDOW_MS = 10000;       // 10s পর্যন্ত রোটেশন ও ব্যাক-রোটেশন
     const TOTAL_DURATION_MS = 10000;
 
@@ -291,29 +291,42 @@
       .setLngLat(SHALBAN_COORDS)
       .addTo(map);
 
-    // ফন্ট লোড হওয়ার পর ক্যানভাসে "শালবন বিহার" এঁকে ম্যাপে ইমেজ হিসেবে বসানো
-    // এতে এটি সরাসরি ম্যাপের সমতলে (WebGL লেয়ারে) ১০০% সমানতালে শুয়ে থাকবে
-    function createFlatTextImage(text, callback) {
+    // লেবেলের বামে 5px হলুদ ডট + "শালবন বিহার" টেক্সট একসাথে ক্যানভাসে এঁকে ফ্ল্যাট ইমেজ তৈরি
+    function createFlatDotAndTextImage(text, callback) {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       const dpr = 2;
       const fontSize = 18;
+      const dotSizeCss = 5;
+      const gapCss = 7;
       const fontStr = `800 ${fontSize * dpr}px "Baloo Da 2", sans-serif`;
 
       ctx.font = fontStr;
-      const metrics = ctx.measureText(text);
-      const textWidth = Math.ceil(metrics.width);
+      const textWidth = Math.ceil(ctx.measureText(text).width);
       const textHeight = Math.ceil(fontSize * 1.8 * dpr);
+      const dotRadius = (dotSizeCss * dpr) / 2;
+      const gapPx = gapCss * dpr;
 
-      canvas.width = textWidth + 20 * dpr;
+      canvas.width = Math.ceil(4 * dpr + dotSizeCss * dpr + gapPx + textWidth + 12 * dpr);
       canvas.height = textHeight;
 
+      const centerY = canvas.height / 2;
+      const dotCenterX = 4 * dpr + dotRadius;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // বামে 5px হলুদ ডট
+      ctx.beginPath();
+      ctx.arc(dotCenterX, centerY, dotRadius, 0, Math.PI * 2);
+      ctx.fillStyle = '#facc15';
+      ctx.fill();
+
+      // ডটের ডানে সাদা টেক্সট লেবেল (কোনো শেডিং নেই)
       ctx.font = fontStr;
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#ffffff'; // একদম সাদা, কোনো শেডিং নেই
-      ctx.fillText(text, 6 * dpr, canvas.height / 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(text, dotCenterX + dotRadius + gapPx, centerY);
 
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       callback(imageData, dpr);
@@ -349,17 +362,15 @@
         console.error('বর্ডার লোড হয়নি:', err);
       }
 
-      // Baloo Da 2 ফন্ট লোড নিশ্চিত করে ম্যাপে ফ্ল্যাট টেক্সট লেয়ার যুক্ত করা
       try {
         await document.fonts.ready;
       } catch (e) {}
 
-      createFlatTextImage('শালবন বিহার', (imageData, dpr) => {
+      createFlatDotAndTextImage('শালবন বিহার', (imageData, dpr) => {
         if (!map.hasImage('shalban-text-img')) {
           map.addImage('shalban-text-img', imageData, { pixelRatio: dpr });
         }
 
-        // অ্যারোর ডান পাশে বসানোর জন্য সামান্য পূর্ব দিকে (East) স্থানাঙ্ক অফসেট
         const labelCoords = [SHALBAN_COORDS[0] + 0.00055, SHALBAN_COORDS[1]];
 
         map.addSource('shalban-label-src', {
@@ -387,7 +398,6 @@
             'icon-anchor': 'left',
             'icon-allow-overlap': true,
             'icon-ignore-placement': true,
-            // এই দুটি প্রপার্টি লেখাটিকে ১০০% ম্যাপের সমতলে শুইয়ে রাখে
             'icon-pitch-alignment': 'map',
             'icon-rotation-alignment': 'map'
           },
