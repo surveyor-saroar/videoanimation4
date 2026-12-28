@@ -213,7 +213,7 @@
       font-weight: 700;
     }
 
-    /* ক্রলিং মাউস পয়েন্টার ভিউ (স্ক্রিন বড়/ছোট হলেও মানিয়ে নেয়) */
+    /* ক্রলিং মাউস পয়েন্টার ভিউ */
     .pointer-hud {
       position: fixed;
       bottom: 12px;
@@ -265,7 +265,6 @@
       pointer-events: none;
     }
 
-    /* পালস রিং: 34px × 34px */
     .ref-arrow-pulse-ring {
       position: absolute;
       width: 34px;
@@ -289,7 +288,6 @@
       }
     }
 
-    /* সাদা বৃত্ত: 32px × 32px, #ffffff, 2.5px #9333ea বর্ডার */
     .ref-arrow-circle {
       position: relative;
       z-index: 3;
@@ -304,7 +302,6 @@
       justify-content: center;
     }
 
-    /* অ্যারো আইকন: 18px × 18px SVG */
     .ref-arrow-icon {
       width: 18px;
       height: 18px;
@@ -345,7 +342,7 @@
         -2px 2px 0px #090d16,
         -4px 4px 0px rgba(0, 0, 0, 0.75),
         0 0 14px rgba(0, 0, 0, 0.9);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
 
     .ref-arrow-wrapper.show-label .iso-text-only {
@@ -353,7 +350,6 @@
       opacity: 1;
     }
 
-    /* ছোট স্ক্রিনে কন্ট্রোল প্যানেল কম্প্যাক্ট করা */
     @media (max-width: 640px) {
       .side-left {
         width: 156px;
@@ -373,12 +369,11 @@
   </style>
 </head>
 <body>
-  <!-- পুরো স্ক্রিনজুড়ে কাজের এরিয়া (ক্লিক করে পজ/চালু) -->
   <div id="workArea" title="পজ বা চালু করতে ম্যাপে ক্লিক করুন">
     <div id="map"></div>
   </div>
 
-  <!-- বাম পাশে: পজ/চালু ইন্ডিকেটর + রোটেশন, বিয়ারিং, জুম, জেড-পজিশন, টিল বাটন -->
+  <!-- বাম পাশে: পজ/চালু ইন্ডিকেটর + ক্যামেরা কন্ট্রোল -->
   <div class="side-left">
     <div id="statusIndicator" class="status-indicator">
       <span class="status-dot"></span>
@@ -398,7 +393,7 @@
         </button>
         <button id="zoomBtn" class="cam-btn" type="button">
           জুম
-          <span id="zoomVal" class="val">6.3x</span>
+          <span id="zoomVal" class="val">10.0x</span>
         </button>
         <button id="zPosBtn" class="cam-btn" type="button">
           জেড পজিশন
@@ -427,21 +422,27 @@
   <!-- ক্রলিং মাউস পয়েন্টার ভিউ -->
   <div class="pointer-hud">
     <div id="pointerCrawl" class="pointer-crawl">
-      মাউস পয়েন্টার: 23.426189, 91.137669 | স্থান: শালবন বিহার | হাই-রেজুলেশন ম্যাপ সক্রিয়
+      মাউস পয়েন্টার: 23.426189, 91.137669 | শালবন বিহার | 0-4.5s জুম → 4.5-5s 45° রোটেট → 5-10s লেবেল + ব্যাক-রোটেট + 10% টিল
     </div>
   </div>
 
   <!-- MapLibre GL JS v4.7.1 JS -->
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script>
+    // স্থানাঙ্ক ও জুম লেভেল (Z-10 থেকে Z-15)
     const BGD_CENTER = [90.3563, 23.685];
-    const BGD_ZOOM = 6.3;
+    const START_ZOOM = 10.0;
 
     // শালবন বিহার (lat: 23.426188778358515, lng: 91.13766909889247)
     const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
-    const SHALBAN_ZOOM = 16.0;
+    const TARGET_ZOOM = 15.0;
 
-    const TOTAL_DURATION_MS = 12000;
+    // টাইমলাইন (মিলিসেকেন্ডে)
+    const ZOOM_END_MS = 4500;        // 0.0 - 4.5s: স্মুথ জুম-ইন (Z-10 -> Z-15)
+    const ROT_PEAK_MS = 5000;        // 4.5 - 5.0s: হালকা 45° রোটেশন
+    const LABEL_START_MS = 5000;     // 5.0s: অ্যারো থেকে টেক্সট লেবেল শুরু
+    const BACK_ROT_END_MS = 10000;   // 5.0 - 10.0s: ব্যাক-রোটেশন (45° -> 0°) ও 10% টিল (6°)
+    const TOTAL_DURATION_MS = 12000; // মোট 12s
 
     const mapStyle = {
       version: 8,
@@ -473,7 +474,7 @@
       container: 'map',
       style: mapStyle,
       center: BGD_CENTER,
-      zoom: BGD_ZOOM,
+      zoom: START_ZOOM,
       bearing: 0,
       pitch: 0,
       interactive: false,
@@ -583,12 +584,12 @@
     let manualRotationOffset = 0;
     let manualBearing = 0;
     let manualZoomOffset = 0;
-    let zPosLevel = 10; // Z-10 থেকে Z-15
+    let zPosLevel = 10;
     let manualPitch = 0;
 
-    const ROT_STEPS = [0, 30, 60, 90, -90];
+    const ROT_STEPS = [0, 30, 45, 90, -45];
     const BEARING_STEPS = [0, 45, 90, -45];
-    const TILT_STEPS = [0, 25, 45, 60];
+    const TILT_STEPS = [0, 6, 25, 45, 60];
 
     let rotIdx = 0;
     let bearingIdx = 0;
@@ -605,32 +606,49 @@
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
-    function updateCamera(progress) {
-      const zoomStart = 0.12;
-      const zoomEnd = 0.82;
-      const moveT = progress <= zoomStart ? 0 : Math.min(1, (progress - zoomStart) / (zoomEnd - zoomStart));
-      const eased = easeInOutCubic(moveT);
+    function updateCameraByTime(ms) {
+      // ১. 0 - 4.5s: স্মুথ জুম-ইন (Z-10 -> Z-15)
+      const zoomT = Math.min(1, Math.max(0, ms / ZOOM_END_MS));
+      const easedZoom = easeInOutCubic(zoomT);
 
-      const lng = BGD_CENTER[0] + (SHALBAN_COORDS[0] - BGD_CENTER[0]) * eased;
-      const lat = BGD_CENTER[1] + (SHALBAN_COORDS[1] - BGD_CENTER[1]) * eased;
+      const lng = BGD_CENTER[0] + (SHALBAN_COORDS[0] - BGD_CENTER[0]) * easedZoom;
+      const lat = BGD_CENTER[1] + (SHALBAN_COORDS[1] - BGD_CENTER[1]) * easedZoom;
 
-      // Z-10..15 অনুযায়ী জুম স্কেল সামঞ্জস্য
       const zScale = (zPosLevel - 10) * 0.35;
-      const autoZoom = BGD_ZOOM + (SHALBAN_ZOOM - BGD_ZOOM) * eased;
+      const autoZoom = START_ZOOM + (TARGET_ZOOM - START_ZOOM) * easedZoom;
       const currentZoom = Math.min(19, Math.max(4, autoZoom + manualZoomOffset + zScale));
 
-      // হালকা 90° রোটেশন অ্যানিমেশন + ম্যানুয়াল অফসেট
-      const autoBearing = eased * 90;
+      // ২. 4.5 - 5.0s: 45° রোটেশন | 5.0 - 10.0s: ব্যাক-রোটেশন (45° -> 0°)
+      let autoBearing = 0;
+      if (ms > ZOOM_END_MS && ms <= ROT_PEAK_MS) {
+        const upT = (ms - ZOOM_END_MS) / (ROT_PEAK_MS - ZOOM_END_MS);
+        autoBearing = easeInOutCubic(upT) * 45;
+      } else if (ms > ROT_PEAK_MS && ms < BACK_ROT_END_MS) {
+        const backT = (ms - ROT_PEAK_MS) / (BACK_ROT_END_MS - ROT_PEAK_MS);
+        autoBearing = (1 - easeInOutCubic(backT)) * 45;
+      } else {
+        autoBearing = 0;
+      }
+
+      // ৩. 5.0 - 10.0s: 10% টিল (60° max pitch-এর 10% = 6°)
+      let autoPitch = 0;
+      if (ms > LABEL_START_MS) {
+        const tiltT = Math.min(1, (ms - LABEL_START_MS) / (BACK_ROT_END_MS - LABEL_START_MS));
+        autoPitch = easeInOutCubic(tiltT) * 6;
+      }
+
       const currentBearing = autoBearing + manualBearing + manualRotationOffset;
+      const currentPitch = Math.min(60, autoPitch + manualPitch);
 
       map.jumpTo({
         center: [lng, lat],
         zoom: currentZoom,
         bearing: currentBearing,
-        pitch: manualPitch
+        pitch: currentPitch
       });
 
-      if (progress >= 0.78) {
+      // ৪. 5.0s থেকে 10.0s+ টেক্সট লেবেল প্রদর্শন
+      if (ms >= LABEL_START_MS) {
         refArrowWrapper.classList.add('show-label');
       } else {
         refArrowWrapper.classList.remove('show-label');
@@ -640,7 +658,7 @@
       bearingVal.textContent = `${Math.round(map.getBearing())}°`;
       zoomVal.textContent = `${map.getZoom().toFixed(1)}x`;
       zPosVal.textContent = `Z-${zPosLevel}`;
-      tiltVal.textContent = `${Math.round(map.getPitch())}°`;
+      tiltVal.textContent = `${Math.round((currentPitch / 60) * 100)}%`;
     }
 
     function updateUI() {
@@ -664,8 +682,7 @@
 
       if (isPlaying && elapsedMs < TOTAL_DURATION_MS) {
         elapsedMs = Math.min(elapsedMs + delta, TOTAL_DURATION_MS);
-        const progress = elapsedMs / TOTAL_DURATION_MS;
-        updateCamera(progress);
+        updateCameraByTime(elapsedMs);
         updateUI();
 
         if (elapsedMs >= TOTAL_DURATION_MS) {
@@ -705,7 +722,7 @@
       isPlaying = true;
       lastTimestamp = null;
       refArrowWrapper.classList.remove('show-label');
-      updateCamera(0);
+      updateCameraByTime(0);
       updateUI();
     });
 
@@ -713,32 +730,31 @@
     rotBtn.addEventListener('click', () => {
       rotIdx = (rotIdx + 1) % ROT_STEPS.length;
       manualRotationOffset = ROT_STEPS[rotIdx];
-      updateCamera(elapsedMs / TOTAL_DURATION_MS);
+      updateCameraByTime(elapsedMs);
     });
 
     bearingBtn.addEventListener('click', () => {
       bearingIdx = (bearingIdx + 1) % BEARING_STEPS.length;
       manualBearing = BEARING_STEPS[bearingIdx];
-      updateCamera(elapsedMs / TOTAL_DURATION_MS);
+      updateCameraByTime(elapsedMs);
     });
 
     zoomBtn.addEventListener('click', () => {
       manualZoomOffset = manualZoomOffset >= 2.4 ? 0 : manualZoomOffset + 0.8;
-      updateCamera(elapsedMs / TOTAL_DURATION_MS);
+      updateCameraByTime(elapsedMs);
     });
 
     zPosBtn.addEventListener('click', () => {
       zPosLevel = zPosLevel >= 15 ? 10 : zPosLevel + 1;
-      updateCamera(elapsedMs / TOTAL_DURATION_MS);
+      updateCameraByTime(elapsedMs);
     });
 
     tiltBtn.addEventListener('click', () => {
       tiltIdx = (tiltIdx + 1) % TILT_STEPS.length;
       manualPitch = TILT_STEPS[tiltIdx];
-      updateCamera(elapsedMs / TOTAL_DURATION_MS);
+      updateCameraByTime(elapsedMs);
     });
 
-    // স্ক্রিন বড়/ছোট করলে ম্যাপ রিসাইজ
     window.addEventListener('resize', () => {
       map.resize();
     });
@@ -751,7 +767,7 @@
       const lngLat = map.unproject([x, y]);
 
       pointerCrawl.textContent =
-        `মাউস পয়েন্টার: ${lngLat.lat.toFixed(6)}, ${lngLat.lng.toFixed(6)} | স্থান: শালবন বিহার | Z-${zPosLevel} | জুম: ${map.getZoom().toFixed(2)}x | রোটেশন: ${Math.round(map.getBearing())}°`;
+        `মাউস পয়েন্টার: ${lngLat.lat.toFixed(6)}, ${lngLat.lng.toFixed(6)} | স্থান: শালবন বিহার | Z-${zPosLevel} | জুম: ${map.getZoom().toFixed(2)}x | রোটেশন: ${Math.round(map.getBearing())}° | টিল: ${Math.round((map.getPitch() / 60) * 100)}%`;
     });
 
     workArea.addEventListener('mouseleave', () => {
@@ -759,7 +775,7 @@
         `মাউস পয়েন্টার: 23.426189, 91.137669 | স্থান: শালবন বিহার | Z-${zPosLevel} | জুম: ${map.getZoom().toFixed(2)}x`;
     });
 
-    updateCamera(0);
+    updateCameraByTime(0);
     updateUI();
   </script>
 </body>
