@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4</title>
+  <title>শালবন বিহার / কোটবাড়ী - videoanimation4</title>
 
   <!-- Baloo Da 2 Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,13 +57,197 @@
       pointer-events: none;
     }
 
-    /* বামে বাইরে: পজ/চালু ইন্ডিকেটর */
+    /* প্যারেন্ট স্টেজ (#gridStage) */
+    #gridStage {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+      transition: opacity 0.25s ease;
+    }
+
+    #gridStage.active {
+      opacity: 1;
+    }
+
+    /* ১. ref1Layer — ক্রসহেয়ার গ্রিড ইন্ট্রো */
+    .ref1-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+      pointer-events: none;
+    }
+
+    .ref1-layer.show {
+      opacity: 1;
+    }
+
+    .ref1-v {
+      position: absolute;
+      left: 50%;
+      top: 10%;
+      bottom: 10%;
+      width: 1.5px;
+      transform: translateX(-50%);
+      background: rgba(203, 213, 225, 0.72);
+    }
+
+    .ref1-h {
+      position: absolute;
+      top: 50%;
+      left: 4%;
+      right: 4%;
+      height: 1.5px;
+      transform: translateY(-50%);
+      background: rgba(203, 213, 225, 0.72);
+    }
+
+    .ref1-stillness {
+      position: absolute;
+      top: calc(50% - 58px);
+      left: calc(50% - 14px);
+      transform: translateX(-100%);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .ref1-horizon {
+      position: absolute;
+      top: calc(50% + 18px);
+      left: calc(50% + 14px);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .ref1-sub-top {
+      position: absolute;
+      top: calc(50% - 26px);
+      left: calc(50% + 14px);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: rgba(241, 245, 249, 0.9);
+      text-transform: uppercase;
+    }
+
+    .ref1-sub-bot {
+      position: absolute;
+      top: calc(50% + 14px);
+      left: calc(50% - 14px);
+      transform: translateX(-100%);
+      text-align: right;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: rgba(241, 245, 249, 0.9);
+      text-transform: uppercase;
+    }
+
+    /* ২. ref2Layer — 2.5 x 2.5 গ্রিড + 4 কোণে 2x2 হলুদ পিক্সেল + কোটবাড়ী/শালবন বিহার */
+    .ref2-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+      pointer-events: none;
+    }
+
+    .ref2-layer.show {
+      opacity: 1;
+    }
+
+    .ref2-box {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(62vw, 440px);
+      aspect-ratio: 2.5 / 2.5;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 40% 40%;
+    }
+
+    .corner-pixel {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #facc15;
+    }
+
+    .corner-pixel.tl { top: -1px; left: -1px; }
+    .corner-pixel.tr { top: -1px; right: -1px; }
+    .corner-pixel.bl { bottom: -1px; left: -1px; }
+    .corner-pixel.br { bottom: -1px; right: -1px; }
+
+    .ref2-tag-tl {
+      position: absolute;
+      top: -22px;
+      left: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ref2-tag-br {
+      position: absolute;
+      bottom: -22px;
+      right: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    /* হরিজনটাল ব্যানার: উপরে ডানে হলুদ ডটের বরাবর "কোটবাড়ী" */
+    .kotbari-banner {
+      position: fixed;
+      top: 56px;
+      right: 16px;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .kotbari-banner.show {
+      opacity: 1;
+    }
+
+    .kotbari-dot {
+      width: 7.5px;
+      height: 7.5px;
+      border-radius: 50%;
+      background: #facc15;
+    }
+
+    /* বামে বাইরে: পজ/চালু ইন্ডিকেটর ও মোড বাটন */
     .side-left {
       position: fixed;
       top: 16px;
       left: 16px;
       z-index: 40;
-      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .status-indicator {
@@ -77,7 +261,7 @@
       border-radius: 999px;
       font-size: 10px;
       font-weight: 700;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
     }
 
     .status-dot {
@@ -91,6 +275,18 @@
     .status-indicator.paused .status-dot {
       background-color: #ef4444;
       box-shadow: 0 0 8px #ef4444;
+    }
+
+    .mode-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(27, 34, 44, 0.9);
+      color: #fde047;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* ডানে বাইরে: পুনরায় চালু ও টোটাল টাইম */
@@ -121,12 +317,6 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-    }
-
-    .ctrl-btn:hover {
-      border-color: #f5b942;
-      background: rgba(38, 49, 64, 0.96);
     }
 
     .time-btn {
@@ -136,17 +326,8 @@
       background: rgba(20, 26, 34, 0.9);
     }
 
-    .time-label {
-      font-size: 10px;
-      color: #94a3b8;
-    }
-
-    .time-value {
-      font-family: 'Baloo Da 2', monospace;
-      font-size: 10px;
-      color: #f5b942;
-      font-weight: 800;
-    }
+    .time-label { color: #94a3b8; }
+    .time-value { color: #f5b942; font-weight: 800; }
 
     /* সাদা বৃত্তে অ্যারো মার্কার */
     .ref-arrow-wrapper {
@@ -194,155 +375,50 @@
       height: 18px;
       display: block;
     }
-
-    /* গ্রিড / ক্রসহেয়ার ইন্ট্রো ওভারলে */
-    .grid-intro-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 15;
-      pointer-events: none;
-      opacity: 0;
-      transform: scale(0);
-      transform-origin: center center;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    }
-
-    .grid-intro-overlay.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .grid-line {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .grid-line.v-left { top: 0; bottom: 0; left: 25%; width: 1px; }
-    .grid-line.v-right { top: 0; bottom: 0; right: 25%; width: 1px; }
-    .grid-line.h-top { left: 0; right: 0; top: 25%; height: 1px; }
-    .grid-line.h-bottom { left: 0; right: 0; bottom: 25%; height: 1px; }
-
-    /* চার কোণে 2×2 হলুদ পিক্সেল */
-    .corner-pixel {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      background: #facc15;
-      box-shadow: 0 0 6px #facc15;
-    }
-
-    .corner-pixel.tl { top: 25%; left: 25%; transform: translate(-50%, -50%); }
-    .corner-pixel.tr { top: 25%; right: 25%; transform: translate(50%, -50%); }
-    .corner-pixel.bl { bottom: 25%; left: 25%; transform: translate(-50%, 50%); }
-    .corner-pixel.br { bottom: 25%; right: 25%; transform: translate(50%, 50%); }
-
-    .grid-corner-text {
-      position: absolute;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      color: rgba(255, 255, 255, 0.9);
-      text-transform: uppercase;
-    }
-
-    .grid-corner-text.stillness {
-      top: calc(25% - 18px);
-      left: 25%;
-    }
-
-    .grid-corner-text.horizon {
-      bottom: calc(25% - 18px);
-      right: 25%;
-    }
-
-    /* হরিজনটাল ক্যাপশন ও "WILL" (উপরে ডানে হলুদ ডটের বরাবর) */
-    .horizontal-banner {
-      position: fixed;
-      top: 56px;
-      right: 16px;
-      z-index: 25;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      opacity: 0;
-      transform: translateY(-6px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .horizontal-banner.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .will-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      color: #ffffff;
-      text-transform: uppercase;
-    }
-
-    .will-dot {
-      width: 7.5px;
-      height: 7.5px;
-      border-radius: 50%;
-      background: #facc15;
-      display: inline-block;
-    }
-
-    .small-songs-meta {
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      color: rgba(255, 255, 255, 0.8);
-      text-transform: uppercase;
-    }
   </style>
 </head>
 <body>
   <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন">
     <div id="map"></div>
 
-    <!-- গ্রিড / ক্রসহেয়ার ইন্ট্রো (STILLNESS / HORIZON) -->
-    <div id="gridIntro" class="grid-intro-overlay">
-      <div class="grid-line v-left"></div>
-      <div class="grid-line v-right"></div>
-      <div class="grid-line h-top"></div>
-      <div class="grid-line h-bottom"></div>
+    <!-- #gridStage: ref1Layer + ref2Layer -->
+    <div id="gridStage">
+      <div id="ref1Layer" class="ref1-layer">
+        <div class="ref1-v"></div>
+        <div class="ref1-h"></div>
+        <div class="ref1-stillness">STILLNESS</div>
+        <div class="ref1-horizon">HORIZON</div>
+        <div class="ref1-sub-top">STILLNESS HAS ITS OWN SOUND.</div>
+        <div class="ref1-sub-bot">SOME JOURNEYS MOVE SLOW</div>
+      </div>
 
-      <span class="corner-pixel tl"></span>
-      <span class="corner-pixel tr"></span>
-      <span class="corner-pixel bl"></span>
-      <span class="corner-pixel br"></span>
-
-      <span class="grid-corner-text stillness">STILLNESS</span>
-      <span class="grid-corner-text horizon">HORIZON</span>
+      <div id="ref2Layer" class="ref2-layer">
+        <div class="ref2-box">
+          <span class="corner-pixel tl"></span>
+          <span class="corner-pixel tr"></span>
+          <span class="corner-pixel bl"></span>
+          <span class="corner-pixel br"></span>
+          <div class="ref2-tag-tl">শালবন বিহার</div>
+          <div class="ref2-tag-br">কোটবাড়ী</div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- উপরে ডানে হলুদ ডটের বরাবর হরিজনটাল "WILL" + মেটা -->
-  <div id="horizontalBanner" class="horizontal-banner">
-    <div class="will-row">
-      <span class="will-dot"></span>
-      <span>WILL</span>
-    </div>
-    <div class="small-songs-meta">SMALL THINGS CARRY BIG SONGS • WILD.</div>
+  <!-- উপরে ডানে হলুদ ডটের বরাবর হরিজনটাল "কোটবাড়ী" -->
+  <div id="kotbariBanner" class="kotbari-banner">
+    <span class="kotbari-dot"></span>
+    <span>কোটবাড়ী</span>
   </div>
 
-  <!-- বামে বাইরে: পজ/চালু ইন্ডিকেটর -->
+  <!-- বামে বাইরে: ইন্ডিকেটর ও গ্রিড মোড বাটন -->
   <div class="side-left">
     <div id="statusIndicator" class="status-indicator">
       <span class="status-dot"></span>
       <span id="statusText">চলছে (FLY)</span>
     </div>
+    <button id="introGridBtn" class="mode-btn" type="button">showIntroGrid()</button>
+    <button id="playGridBtn" class="mode-btn" type="button">playVideoWithIntroGrid()</button>
   </div>
 
   <!-- ডানে বাইরে: পুনরায় চালু ও টোটাল টাইম -->
@@ -350,7 +426,7 @@
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
       <span class="time-label">টোটাল টাইম</span>
-      <span id="timeDisplay" class="time-value">00:00 / 00:40</span>
+      <span id="timeDisplay" class="time-value">00:00 / 00:12</span>
     </button>
   </div>
 
@@ -359,14 +435,12 @@
   <script>
     const BANGLADESH_CENTER = [90.3563, 23.685];
     const BANGLADESH_ZOOM = 6.4;
-
-    // শালবন বিহার (lat: 23.426188778358515, lng: 91.13766909889247)
     const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
     const SHALBAN_ZOOM = 15.8;
 
-    const FLY_DURATION_MS = 4000;        // 0 - 4s: ফ্লাই-জুম
-    const LABEL_DELAY_MS = 3000;         // 7s: ফ্ল্যাট লেবেল + 50% বড় হলুদ ডট
-    const TOTAL_DURATION_MS = 40000;     // 35.55s+ জুম-আউট ও হালকা প্যান/অরবিট সাপোর্ট
+    const FLY_DURATION_MS = 4000;
+    const LABEL_DELAY_MS = 3000;
+    const TOTAL_DURATION_MS = 12000;
 
     const mapStyle = {
       version: 8,
@@ -386,10 +460,7 @@
           id: 'esri-satellite-layer',
           type: 'raster',
           source: 'esri-satellite',
-          paint: {
-            'raster-fade-duration': 0,
-            'raster-opacity': 1
-          }
+          paint: { 'raster-fade-duration': 0, 'raster-opacity': 1 }
         }
       ]
     };
@@ -407,7 +478,6 @@
       attributionControl: false
     });
 
-    // সাদা বৃত্তে অ্যারো মার্কার
     const refArrowWrapper = document.createElement('div');
     refArrowWrapper.className = 'ref-arrow-wrapper';
     refArrowWrapper.innerHTML = `
@@ -418,21 +488,16 @@
         </svg>
       </div>
     `;
-
-    new maplibregl.Marker({
-      element: refArrowWrapper,
-      anchor: 'center'
-    })
+    new maplibregl.Marker({ element: refArrowWrapper, anchor: 'center' })
       .setLngLat(SHALBAN_COORDS)
       .addTo(map);
 
-    // লেবেলের বামে 50% বড় (7.5px) হলুদ ডট + "শালবন বিহার" ফ্ল্যাট ক্যানভাস ইমেজ
     function createFlatDotAndTextImage(text, callback) {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       const dpr = 2;
       const fontSize = 18;
-      const dotSizeCss = 7.5; // আগের 5px থেকে 50% বড়
+      const dotSizeCss = 7.5;
       const gapCss = 8;
       const fontStr = `800 ${fontSize * dpr}px "Baloo Da 2", sans-serif`;
 
@@ -449,7 +514,6 @@
       const dotCenterX = 6 * dpr + dotRadius;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       ctx.beginPath();
       ctx.arc(dotCenterX, centerY, dotRadius, 0, Math.PI * 2);
       ctx.fillStyle = '#facc15';
@@ -461,12 +525,10 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillText(text, dotCenterX + dotRadius + gapPx, centerY);
 
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      callback(imageData, dpr);
+      callback(ctx.getImageData(0, 0, canvas.width, canvas.height), dpr);
     }
 
     let labelLayerReady = false;
-
     function setMapLabelOpacity(opacity) {
       if (!labelLayerReady || !map.getLayer('shalban-flat-label')) return;
       map.setPaintProperty('shalban-flat-label', 'icon-opacity', opacity);
@@ -490,34 +552,21 @@
             });
           }
         }
-      } catch (err) {
-        console.error('বর্ডার লোড হয়নি:', err);
-      }
+      } catch (err) {}
 
-      try {
-        await document.fonts.ready;
-      } catch (e) {}
+      try { await document.fonts.ready; } catch (e) {}
 
       createFlatDotAndTextImage('শালবন বিহার', (imageData, dpr) => {
         if (!map.hasImage('shalban-text-img')) {
           map.addImage('shalban-text-img', imageData, { pixelRatio: dpr });
         }
-
-        const labelCoords = [SHALBAN_COORDS[0] + 0.00055, SHALBAN_COORDS[1]];
-
         map.addSource('shalban-label-src', {
           type: 'geojson',
           data: {
             type: 'FeatureCollection',
-            features: [
-              {
-                type: 'Feature',
-                geometry: { type: 'Point', coordinates: labelCoords }
-              }
-            ]
+            features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [SHALBAN_COORDS[0] + 0.00055, SHALBAN_COORDS[1]] } }]
           }
         });
-
         map.addLayer({
           id: 'shalban-flat-label',
           type: 'symbol',
@@ -532,7 +581,6 @@
           },
           paint: { 'icon-opacity': 0 }
         });
-
         labelLayerReady = true;
       });
 
@@ -540,12 +588,33 @@
     });
 
     const workArea = document.getElementById('workArea');
-    const gridIntro = document.getElementById('gridIntro');
-    const horizontalBanner = document.getElementById('horizontalBanner');
+    const gridStage = document.getElementById('gridStage');
+    const ref1Layer = document.getElementById('ref1Layer');
+    const ref2Layer = document.getElementById('ref2Layer');
+    const kotbariBanner = document.getElementById('kotbariBanner');
     const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
     const restartBtn = document.getElementById('restartBtn');
     const timeDisplay = document.getElementById('timeDisplay');
+
+    // রেফারেন্স অনুযায়ী গ্রিড ফাংশনসমূহ
+    function showIntroGrid() {
+      gridStage.classList.add('active');
+      ref1Layer.classList.add('show');
+      ref2Layer.classList.remove('show');
+    }
+
+    function playVideoWithIntroGrid() {
+      gridStage.classList.add('active');
+      ref1Layer.classList.add('show');
+      ref2Layer.classList.add('show');
+    }
+
+    function hideAllGrids() {
+      ref1Layer.classList.remove('show');
+      ref2Layer.classList.remove('show');
+      gridStage.classList.remove('active');
+    }
 
     let rafId = null;
     let isPaused = false;
@@ -554,14 +623,8 @@
     let flyStarted = false;
 
     function formatTime(ms) {
-      const totalSec = Math.min(40, Math.floor(ms / 1000));
-      return `00:${String(totalSec).padStart(2, '0')} / 00:40`;
-    }
-
-    function setPausedUI(paused) {
-      isPaused = paused;
-      statusIndicator.classList.toggle('paused', paused);
-      statusText.textContent = paused ? 'পজ (PAUSED)' : 'চলছে (FLY)';
+      const sec = Math.min(12, Math.floor(ms / 1000));
+      return `00:${String(sec).padStart(2, '0')} / 00:12`;
     }
 
     function easeInOutSine(t) {
@@ -571,23 +634,18 @@
     function startSequence() {
       cancelAnimationFrame(rafId);
       map.stop();
-
       pausedElapsedMs = 0;
       sequenceStartPerf = performance.now();
       flyStarted = false;
-      setPausedUI(false);
+      isPaused = false;
+      statusIndicator.classList.remove('paused');
+      statusText.textContent = 'চলছে (FLY)';
       setMapLabelOpacity(0);
-      gridIntro.classList.remove('active');
-      horizontalBanner.classList.remove('active');
-      timeDisplay.textContent = '00:00 / 00:40';
+      hideAllGrids();
+      kotbariBanner.classList.remove('show');
+      timeDisplay.textContent = '00:00 / 00:12';
 
-      map.jumpTo({
-        center: BANGLADESH_CENTER,
-        zoom: BANGLADESH_ZOOM,
-        bearing: 0,
-        pitch: 0
-      });
-
+      map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
       rafId = requestAnimationFrame(tick);
     }
 
@@ -612,12 +670,10 @@
 
     function tick(now) {
       if (isPaused) return;
-
       const elapsed = Math.min(TOTAL_DURATION_MS, now - sequenceStartPerf);
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      // 0 - 4s: ফ্লাই-জুম
       if (!flyStarted && elapsed < FLY_DURATION_MS) {
         flyStarted = true;
         map.flyTo({
@@ -632,7 +688,6 @@
         });
       }
 
-      // 4s - 10s: রোটেশন ও ব্যাক-রোটেশন
       if (elapsed >= FLY_DURATION_MS && elapsed < 10000) {
         const t = (elapsed - FLY_DURATION_MS) / 6000;
         const wave = Math.sin(Math.PI * t);
@@ -644,59 +699,35 @@
         });
       }
 
-      // 35.55s+: জুম-আউট ও হালকা প্যান/অরবিট
-      if (elapsed >= 35550) {
-        const orbitT = (elapsed - 35550) / 4450;
-        const zoomOut = SHALBAN_ZOOM - Math.min(3.2, orbitT * 3.2);
-        const orbitLng = SHALBAN_COORDS[0] + Math.sin(orbitT * Math.PI * 2) * 0.012;
-        const orbitLat = SHALBAN_COORDS[1] + Math.cos(orbitT * Math.PI * 2) * 0.008;
-        map.jumpTo({
-          center: [orbitLng, orbitLat],
-          zoom: zoomOut,
-          bearing: orbitT * 24,
-          pitch: 14
-        });
-      }
-
-      // 7s থেকে ফ্ল্যাট লেবেল + 50% বড় হলুদ ডট
-      const labelStart = FLY_DURATION_MS + LABEL_DELAY_MS;
-      if (elapsed >= labelStart) {
-        setMapLabelOpacity(Math.min(1, (elapsed - labelStart) / 500));
+      // 0 - 1s: শুধু ref1Layer; 1 - 2s: ref1Layer + ref2Layer; 2s+: গ্রিড বন্ধ, কোটবাড়ী ব্যানার চালু
+      if (elapsed < 1000) {
+        showIntroGrid();
+      } else if (elapsed < 2000) {
+        playVideoWithIntroGrid();
       } else {
-        setMapLabelOpacity(0);
+        hideAllGrids();
       }
 
-      // গ্রিড ইন্ট্রো (1s - 2s এবং 12s - 13.5s)
-      const showGrid =
-        (elapsed >= 1000 && elapsed <= 2000) ||
-        (elapsed >= 12000 && elapsed <= 13500);
-      gridIntro.classList.toggle('active', showGrid);
-
-      // হরিজনটাল "WILL" ব্যানার (2s থেকে 35.55s পর্যন্ত স্ক্রিনে)
-      const showBanner = elapsed >= 2000 && elapsed <= 35550;
-      horizontalBanner.classList.toggle('active', showBanner);
+      const labelStart = FLY_DURATION_MS + LABEL_DELAY_MS;
+      setMapLabelOpacity(elapsed >= labelStart ? Math.min(1, (elapsed - labelStart) / 500) : 0);
+      kotbariBanner.classList.toggle('show', elapsed >= 2000);
 
       if (elapsed < TOTAL_DURATION_MS) {
         rafId = requestAnimationFrame(tick);
       } else {
-        setPausedUI(true);
+        isPaused = true;
+        statusIndicator.classList.add('paused');
+        statusText.textContent = 'পজ (PAUSED)';
       }
     }
 
     workArea.addEventListener('click', togglePlayPause);
-
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') {
-        e.preventDefault();
-        togglePlayPause();
-      }
+      if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
     });
-
-    restartBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      startSequence();
-    });
-
+    restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(); });
+    document.getElementById('introGridBtn').addEventListener('click', (e) => { e.stopPropagation(); showIntroGrid(); });
+    document.getElementById('playGridBtn').addEventListener('click', (e) => { e.stopPropagation(); playVideoWithIntroGrid(); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
