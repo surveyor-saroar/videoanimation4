@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (Full Map + Center 200x200 3-Grid)</title>
+  <title>শালবন বিহার - videoanimation4 (Full Map + Center 3-Grid + Ae Grid Reveal)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -213,7 +213,6 @@
       transform-origin: bottom right;
       transition: opacity 0.25s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    /* WILL লক ডট ৫০% ছোট (7.5px -> 3.75px) */
     .ref2-lock-will .lock-dot { width: 3.75px; height: 3.75px; border-radius: 50%; background: #facc15; }
     .ref2-lock-title {
       position: absolute; bottom: calc(26% - 28px); left: 19%;
@@ -235,7 +234,7 @@
     .ref2-frame-wrap.scale-01 .ref2-lock-title { transform: scale(10); }
 
     /* ==========================================================
-       শেষ সিন (25s – 30s): ১২:১৬ সেন্টারে ৩টি সমান গ্রিড বক্স (200x200px)
+       25s – 30s: ১২:১৬ সেন্টারে ৩টি সমান গ্রিড বক্স (200x200px)
        হলুদ ডট ৫০% ছোট (r="2.5") + বর্ধিত গ্রিড লাইন
        ========================================================== */
     #scene2Stage {
@@ -282,7 +281,6 @@
       transform: scale(1) translateY(0px);
     }
 
-    /* হলুদ ডটের বাইরেও বর্ধিত গ্রিড লাইন (SVG ওভারলে) */
     .equal-grid-card svg.grid-ext-svg {
       position: absolute;
       left: -40px;
@@ -328,6 +326,147 @@
       letter-spacing: 0.8px;
     }
 
+    /* ==========================================================
+       নতুন শেষ সিন (36s – 48s): ড্যাশড গ্রিড ও Ae এক্সপ্যান্ডেবল মাস্ক বক্স
+       ========================================================== */
+    #aeFlashOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.96) 0%, rgba(165,243,252,0.82) 45%, rgba(6,182,212,0.28) 100%);
+      transition: opacity 0.35s ease;
+    }
+    #aeFlashOverlay.flash {
+      opacity: 1;
+    }
+
+    #aeGridStage {
+      position: absolute;
+      inset: 0;
+      z-index: 65;
+      pointer-events: none;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.32s ease;
+    }
+    #aeGridStage.active {
+      opacity: 1;
+    }
+
+    /* অনুভূমিক ও উল্লম্ব ড্যাশড গাইডলাইন */
+    .ae-guide-h {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 0;
+      border-top: 1.5px dashed rgba(226, 232, 240, 0.72);
+    }
+    .ae-guide-h.top { top: 36%; }
+    .ae-guide-h.bottom { bottom: 36%; }
+
+    .ae-guide-v {
+      position: absolute;
+      top: 14%;
+      bottom: 14%;
+      width: 0;
+      border-left: 1.5px dashed rgba(226, 232, 240, 0.72);
+    }
+    .ae-guide-v.left { left: 16%; }
+    .ae-guide-v.right { right: 16%; }
+
+    /* অ্যাক্টিভ মাস্ক/সিলেকশন বক্স (Expandable Grid Box) */
+    #aeMaskBox {
+      position: relative;
+      width: 68%;
+      height: 62px; /* সংকুচিত অবস্থায় */
+      border: 1.5px solid rgba(56, 189, 248, 0.92);
+      background: rgba(14, 165, 233, 0.16);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+      transition: height 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, transform 0.38s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #aeMaskBox.expanded {
+      height: 186px; /* উল্লম্বভাবে বড় */
+    }
+    #aeMaskBox.hidden-box {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    /* কালো কর্নার হ্যান্ডেল */
+    .ae-handle {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: #09090b;
+      border: 1.5px solid #e2e8f0;
+      z-index: 6;
+    }
+    .ae-handle.tl { left: -5px; top: -5px; }
+    .ae-handle.tr { right: -5px; top: -5px; }
+    .ae-handle.bl { left: -5px; bottom: -5px; }
+    .ae-handle.br { right: -5px; bottom: -5px; }
+
+    /* বক্সের ভেতরের মাস্কড কন্টেন্ট */
+    .ae-box-inner {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 14px;
+    }
+
+    .ae-reveal-text {
+      font-family: 'Oswald', 'Baloo Da 2', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #f8fafc;
+      text-shadow: 0 2px 14px rgba(2, 132, 199, 0.75);
+      line-height: 1;
+      white-space: nowrap;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+    #aeMaskBox:not(.expanded) .ae-reveal-text {
+      transform: translateY(8px);
+      opacity: 0.78;
+    }
+
+    /* নীল Ae আইকন */
+    .ae-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #00005b;
+      border: 2px solid #9999ff;
+      color: #9999ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', system-ui, sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      box-shadow: 0 6px 20px rgba(0, 0, 91, 0.65);
+      opacity: 0;
+      transform: translateY(20px) scale(0.75);
+      transition: opacity 0.32s ease, transform 0.46s cubic-bezier(0.18, 1.35, 0.32, 1);
+    }
+    #aeMaskBox.show-ae .ae-icon-badge {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     /* ওয়ার্ক এরিয়ার বাইরে কন্ট্রোল */
     .side-left {
       position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 6px;
@@ -345,6 +484,11 @@
     .scene2-btn {
       padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(250, 204, 21, 0.45);
       background: rgba(27, 34, 44, 0.94); color: #fde047;
+      font-family: 'Baloo Da 2', sans-serif; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .scene-ae-btn {
+      padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(56, 189, 248, 0.6);
+      background: rgba(0, 0, 91, 0.9); color: #bae6fd;
       font-family: 'Baloo Da 2', sans-serif; font-size: 10px; font-weight: 700; cursor: pointer;
     }
 
@@ -368,6 +512,8 @@
 <body>
   <!-- ম্যাপ পুরো স্ক্রিনজুড়ে -->
   <div id="map"></div>
+  <!-- সাদা/সায়ান ফ্ল্যাশ ওভারলে -->
+  <div id="aeFlashOverlay"></div>
 
   <!-- ১২:১৬ স্বচ্ছ কাজের এরিয়া -->
   <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন">
@@ -410,7 +556,6 @@
     <!-- 25s – 30s: ১২:১৬ সেন্টারে ৩টি সমান গ্রিড বক্স (200x200px) + ৫০% ছোট হলুদ ডট -->
     <div id="scene2Stage">
       <div id="scene2Container" class="scene2-container">
-        <!-- উপরে ১টি -->
         <div id="cardTopManik" class="equal-grid-card">
           <svg class="grid-ext-svg" viewBox="0 0 280 280" fill="none">
             <line x1="0" y1="40" x2="280" y2="40" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
@@ -426,7 +571,6 @@
           <div class="equal-card-tag">MANIK01.PNG</div>
         </div>
 
-        <!-- নিচে সমান স্কেলে ২টি -->
         <div class="scene2-lower-row">
           <div id="cardLeftLady" class="equal-grid-card">
             <svg class="grid-ext-svg" viewBox="0 0 280 280" fill="none">
@@ -460,6 +604,26 @@
         </div>
       </div>
     </div>
+
+    <!-- 36s – 48s: ড্যাশড গ্রিড ও Ae এক্সপ্যান্ডেবল মাস্ক অ্যানিমেশন -->
+    <div id="aeGridStage">
+      <div class="ae-guide-h top"></div>
+      <div class="ae-guide-h bottom"></div>
+      <div class="ae-guide-v left"></div>
+      <div class="ae-guide-v right"></div>
+
+      <div id="aeMaskBox">
+        <span class="ae-handle tl"></span>
+        <span class="ae-handle tr"></span>
+        <span class="ae-handle bl"></span>
+        <span class="ae-handle br"></span>
+
+        <div class="ae-box-inner">
+          <div class="ae-reveal-text">Text Animation</div>
+          <div class="ae-icon-badge">Ae</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ওয়ার্ক এরিয়ার বাইরে কন্ট্রোল -->
@@ -469,12 +633,13 @@
       <span id="statusText">চলছে (FLY)</span>
     </div>
     <button id="jumpScene2Btn" class="scene2-btn" type="button">▶ 25s সেন্টার ৩-গ্রিড</button>
+    <button id="jumpAeBtn" class="scene-ae-btn" type="button">▶ 36s Ae গ্রিড</button>
   </div>
 
   <div class="side-right">
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 00:36</span>
+      <span id="timeDisplay">00:00 / 00:48</span>
     </button>
   </div>
 
@@ -495,7 +660,8 @@
     const T_LOCK_HALF_START  = 20000; // 20s - 25s
     const T_SCENE2_START     = 25000; // 25s - 30s: সেন্টারে ৩টি সমান 200x200 বক্স পপ-ইন
     const T_MAP_RETURN_START = 30000; // 30s - 36s: stage-zero + ম্যাপ অ্যানিমেশন
-    const TOTAL_DURATION_MS  = 36000;
+    const T_AE_SCENE_START   = 36000; // 36s - 48s: Ae ড্যাশড গ্রিড ও এক্সপ্যান্ডেবল মাস্ক
+    const TOTAL_DURATION_MS  = 48000;
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -522,7 +688,6 @@
     function createFlatDotAndTextImage(text, callback) {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
-      // হলুদ ডট ৫০% ছোট (7.5px -> 3.75px)
       const dpr = 2, fontSize = 18, dotSizeCss = 3.75, gapCss = 8;
       const fontStr = `800 ${fontSize * dpr}px "Baloo Da 2", sans-serif`;
       ctx.font = fontStr;
@@ -590,10 +755,15 @@
     const cardLeftLady = document.getElementById('cardLeftLady');
     const cardRightWoman = document.getElementById('cardRightWoman');
 
+    const aeFlashOverlay = document.getElementById('aeFlashOverlay');
+    const aeGridStage = document.getElementById('aeGridStage');
+    const aeMaskBox = document.getElementById('aeMaskBox');
+
     const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
     const restartBtn = document.getElementById('restartBtn');
     const jumpScene2Btn = document.getElementById('jumpScene2Btn');
+    const jumpAeBtn = document.getElementById('jumpAeBtn');
     const timeDisplay = document.getElementById('timeDisplay');
 
     function resetScene2() {
@@ -601,6 +771,12 @@
       cardTopManik.classList.remove('pop-in', 'burst-zoom');
       cardLeftLady.classList.remove('pop-in', 'burst-zoom');
       cardRightWoman.classList.remove('pop-in', 'burst-zoom');
+    }
+
+    function resetAeScene() {
+      aeFlashOverlay.classList.remove('flash');
+      aeGridStage.classList.remove('active');
+      aeMaskBox.classList.remove('expanded', 'show-ae', 'hidden-box');
     }
 
     function showIntroGrid() {
@@ -697,8 +873,8 @@
     let introTriggered = false, burstTriggered = false, halfTriggered = false, lockHalfTriggered = false, scene2Triggered = false;
 
     function formatTime(ms) {
-      const sec = Math.min(36, Math.floor(ms / 1000));
-      return `00:${String(sec).padStart(2, '0')} / 00:36`;
+      const sec = Math.min(48, Math.floor(ms / 1000));
+      return `00:${String(sec).padStart(2, '0')} / 00:48`;
     }
 
     function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
@@ -711,10 +887,17 @@
       flyStarted = introTriggered = burstTriggered = halfTriggered = lockHalfTriggered = scene2Triggered = false;
       isPaused = false;
       statusIndicator.classList.remove('paused');
-      statusText.textContent = startAtMs >= T_SCENE2_START ? 'সেন্টার ৩-গ্রিড' : 'চলছে (FLY)';
+      if (startAtMs >= T_AE_SCENE_START) {
+        statusText.textContent = 'Ae গ্রিড রিভিল';
+      } else if (startAtMs >= T_SCENE2_START) {
+        statusText.textContent = 'সেন্টার ৩-গ্রিড';
+      } else {
+        statusText.textContent = 'চলছে (FLY)';
+      }
       setMapLabelOpacity(0);
       hideAllGridsToZero();
       gridStage.classList.remove('stage-zero');
+      resetAeScene();
       timeDisplay.textContent = formatTime(startAtMs);
       map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
       rafId = requestAnimationFrame(tick);
@@ -732,10 +915,48 @@
       } else {
         isPaused = false;
         statusIndicator.classList.remove('paused');
-        statusText.textContent = pausedElapsedMs >= T_SCENE2_START ? 'সেন্টার ৩-গ্রিড' : 'চলছে (FLY)';
+        if (pausedElapsedMs >= T_AE_SCENE_START) {
+          statusText.textContent = 'Ae গ্রিড রিভিল';
+        } else if (pausedElapsedMs >= T_SCENE2_START) {
+          statusText.textContent = 'সেন্টার ৩-গ্রিড';
+        } else {
+          statusText.textContent = 'চলছে (FLY)';
+        }
         sequenceStartPerf = performance.now() - pausedElapsedMs;
         flyStarted = false;
         rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function updateAeScene(localSec) {
+      // 0 - 0.55s: সাদা/সায়ান ফ্ল্যাশ ট্রানজিশন
+      if (localSec < 0.55) {
+        aeFlashOverlay.classList.add('flash');
+      } else {
+        aeFlashOverlay.classList.remove('flash');
+      }
+
+      // রিলেটিভ 6.6s - 8.2s (00:07 এর কাছাকাছি): গ্রিড-বক্স ও টেক্সট সরে গিয়ে শুধু ম্যাপ ব্যাকগ্রাউন্ড
+      if (localSec >= 6.6 && localSec < 8.2) {
+        aeGridStage.classList.remove('active');
+        aeMaskBox.classList.add('hidden-box');
+        aeMaskBox.classList.remove('expanded', 'show-ae');
+        return;
+      }
+
+      aeGridStage.classList.add('active');
+      aeMaskBox.classList.remove('hidden-box');
+
+      // 00:03–00:04, 00:06, 00:09–00:11 এর দিকে বক্স বড় (Expand) ও Ae আইকন রিভিল
+      const isExpanded =
+        (localSec >= 2.6 && localSec < 4.5) ||
+        (localSec >= 5.5 && localSec < 6.6) ||
+        (localSec >= 8.6 && localSec <= 12.0);
+
+      if (isExpanded) {
+        aeMaskBox.classList.add('expanded', 'show-ae');
+      } else {
+        aeMaskBox.classList.remove('expanded', 'show-ae');
       }
     }
 
@@ -762,6 +983,7 @@
 
       if (elapsed < T_SCENE2_START) {
         resetScene2();
+        resetAeScene();
         if (elapsed >= T_INTRO_START && elapsed < T_BURST_START) {
           if (!introTriggered) { introTriggered = true; showIntroGrid(); }
         } else if (elapsed >= T_BURST_START && elapsed < T_HALF_START) {
@@ -772,13 +994,15 @@
           if (!lockHalfTriggered) { lockHalfTriggered = true; lockHalfNoBlur(); }
         }
       } else if (elapsed >= T_SCENE2_START && elapsed < T_MAP_RETURN_START) {
+        resetAeScene();
         statusText.textContent = 'সেন্টার ৩-গ্রিড';
         if (!scene2Triggered) {
           scene2Triggered = true;
           enterCenterThreeGrid();
         }
-      } else {
+      } else if (elapsed >= T_MAP_RETURN_START && elapsed < T_AE_SCENE_START) {
         hideAllGridsToZero();
+        resetAeScene();
         statusText.textContent = 'ম্যাপ অ্যানিমেশন';
         const postSec = (elapsed - T_MAP_RETURN_START) / 1000;
         map.jumpTo({
@@ -787,6 +1011,19 @@
           bearing: Math.sin(postSec * 0.55) * 20,
           pitch: Math.min(30, 12 + postSec * 3)
         });
+      } else {
+        // 36s – 48s: ম্যাপের ওপর Ae ড্যাশড গ্রিড ও এক্সপ্যান্ডেবল মাস্ক অ্যানিমেশন
+        hideAllGridsToZero();
+        statusText.textContent = 'Ae গ্রিড রিভিল';
+        const localSec = (elapsed - T_AE_SCENE_START) / 1000;
+        const postSec = (elapsed - T_MAP_RETURN_START) / 1000;
+        map.jumpTo({
+          center: SHALBAN_COORDS,
+          zoom: Math.max(11.6, SHALBAN_ZOOM - Math.min(4.2, postSec * 0.4)),
+          bearing: Math.sin(postSec * 0.42) * 16,
+          pitch: Math.min(32, 18 + postSec * 1.2)
+        });
+        updateAeScene(localSec);
       }
 
       const labelStart = FLY_DURATION_MS + LABEL_DELAY_MS;
@@ -805,6 +1042,7 @@
     window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); } });
     restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
     jumpScene2Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE2_START); });
+    jumpAeBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_AE_SCENE_START); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
