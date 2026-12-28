@@ -196,7 +196,7 @@
       display: block;
     }
 
-    /* ব্যাকগ্রাউন্ড ও শেডিং ছাড়া সাদা আইসোমেট্রিক লেখা — Baloo Da 2, 15px */
+    /* ম্যাপের সমতলে সমানভাবে শুয়ে থাকা সাদা লেখা (কোনো শেডিং/বক্স নেই) */
     .iso-text-slot {
       position: absolute;
       left: calc(50% + 22px);
@@ -207,9 +207,13 @@
       z-index: 4;
       pointer-events: none;
       overflow: visible;
+      perspective: 700px;
     }
 
     .iso-text-only {
+      --flat-tilt: 56deg;
+      --bearing-comp: 0deg;
+      --slide-x: -14px;
       display: inline-block;
       white-space: nowrap;
       font-family: 'Baloo Da 2', sans-serif;
@@ -222,13 +226,16 @@
       box-shadow: none;
       text-shadow: none;
       transform-origin: left center;
-      transform: translateX(-12px) perspective(420px) rotateX(18deg) rotateY(-16deg) skewX(-12deg);
+      transform:
+        rotateZ(var(--bearing-comp))
+        rotateX(var(--flat-tilt))
+        translateX(var(--slide-x));
       opacity: 0;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      transition: opacity 0.4s ease;
     }
 
     .ref-arrow-wrapper.show-label .iso-text-only {
-      transform: translateX(0) perspective(420px) rotateX(18deg) rotateY(-16deg) skewX(-12deg);
+      --slide-x: 0px;
       opacity: 1;
     }
   </style>
@@ -309,13 +316,13 @@
       attributionControl: false
     });
 
-    // সাদা বৃত্তে অ্যারো মার্কার + ব্যাকগ্রাউন্ড ও শেডিং ছাড়া সাদা আইসোমেট্রিক লেখা
+    // সাদা বৃত্তে অ্যারো মার্কার + ম্যাপের সমতলে সমানভাবে শুয়ে থাকা সাদা লেখা
     const refArrowWrapper = document.createElement('div');
     refArrowWrapper.className = 'ref-arrow-wrapper';
     refArrowWrapper.innerHTML = `
       <div class="ref-arrow-pulse-ring"></div>
       <div class="iso-text-slot">
-        <span class="iso-text-only">শালবন বিহার</span>
+        <span class="iso-text-only" id="shalbanFlatText">শালবন বিহার</span>
       </div>
       <div class="ref-arrow-circle">
         <svg class="ref-arrow-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -324,9 +331,26 @@
       </div>
     `;
 
-    new maplibregl.Marker({ element: refArrowWrapper, anchor: 'center' })
+    const shalbanFlatText = refArrowWrapper.querySelector('#shalbanFlatText');
+
+    new maplibregl.Marker({
+      element: refArrowWrapper,
+      anchor: 'center',
+      rotationAlignment: 'map',
+      pitchAlignment: 'map'
+    })
       .setLngLat(SHALBAN_COORDS)
       .addTo(map);
+
+    function syncFlatLabelToMap(pitchDeg, bearingDeg, slideProgress) {
+      // ম্যাপের pitch অনুযায়ী সমতলে শোয়ার কোণ সমন্বয়
+      const flatTilt = Math.min(72, 48 + pitchDeg * 0.85);
+      const bearingComp = -bearingDeg;
+      const slideX = -14 * (1 - slideProgress);
+      shalbanFlatText.style.setProperty('--flat-tilt', `${flatTilt.toFixed(2)}deg`);
+      shalbanFlatText.style.setProperty('--bearing-comp', `${bearingComp.toFixed(2)}deg`);
+      shalbanFlatText.style.setProperty('--slide-x', `${slideX.toFixed(2)}px`);
+    }
 
     // geoBoundaries ADM0 বর্ডার
     map.on('load', async () => {
@@ -390,6 +414,7 @@
       flyStarted = false;
       setPausedUI(false);
       refArrowWrapper.classList.remove('show-label');
+      syncFlatLabelToMap(0, 0, 0);
       timeDisplay.textContent = '00:00 / 00:10';
 
       map.jumpTo({
@@ -441,14 +466,17 @@
         }
       }
 
+      let bearing = 0;
+      let pitch = 0;
+
       if (elapsed >= FLY_DURATION_MS) {
         const postElapsed = elapsed - FLY_DURATION_MS;
         const postTotal = Math.max(1, ROT_WINDOW_MS - FLY_DURATION_MS);
         const t = Math.min(1, postElapsed / postTotal);
 
         const wave = Math.sin(Math.PI * t);
-        const bearing = wave * 35;
-        const pitch = easeInOutSine(Math.min(1, t * 1.4)) * 22;
+        bearing = wave * 35;
+        pitch = easeInOutSine(Math.min(1, t * 1.4)) * 22;
 
         map.jumpTo({
           center: SHALBAN_COORDS,
@@ -458,10 +486,14 @@
         });
       }
 
-      if (elapsed >= FLY_DURATION_MS + LABEL_DELAY_MS) {
+      const labelStart = FLY_DURATION_MS + LABEL_DELAY_MS;
+      if (elapsed >= labelStart) {
+        const slideProgress = Math.min(1, (elapsed - labelStart) / 650);
         refArrowWrapper.classList.add('show-label');
+        syncFlatLabelToMap(pitch, bearing, slideProgress);
       } else {
         refArrowWrapper.classList.remove('show-label');
+        syncFlatLabelToMap(pitch, bearing, 0);
       }
 
       if (elapsed < TOTAL_DURATION_MS) {
