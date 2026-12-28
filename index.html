@@ -163,11 +163,24 @@
       overflow: hidden;
       opacity: 0;
       transform: scale(0);
-      transition: transform 0.44s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      transition: width 0.48s cubic-bezier(0.16, 1, 0.3, 1), height 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.44s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
       z-index: 6;
     }
     .ref2-media-box.burst, .ref2-media-box.burst-half { opacity: 1; transform: scale(1); }
     .ref2-media-box.scale-01 { opacity: 0.2; transform: scale(0.85); }
+
+    /* 25s-30s লিফট লকড অবস্থায় 220x220px বক্স */
+    .ref2-layer.lift-lock-220 .ref2-media-box {
+      left: 50%;
+      top: 50%;
+      right: auto;
+      bottom: auto;
+      width: 220px;
+      height: 220px;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
     .ref2-media-box img {
       width: 100%; height: 100%; object-fit: cover; display: block;
       transform: scale(1); transition: transform 7s ease-out;
@@ -232,7 +245,7 @@
     .ref2-frame-wrap.scale-01 .ref2-lock-title { transform: scale(10); }
 
     /* ==========================================================
-       25s – 30s: প্রথম সিনের গ্রিড টাইপ + 240x240px ডুয়াল পপ-ইন (ব্লার ছাড়া)
+       25s – 30s: 220x220px ডুয়াল গ্রিড (#scene2Stage) — burst + 7s ease-out
        ========================================================== */
     #scene2Stage {
       position: absolute;
@@ -253,7 +266,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 52px;
+      padding-bottom: 58px;
       transform: translateY(0px);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -263,13 +276,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 36px;
+      gap: 32px;
     }
 
     .grid-type-card {
       position: relative;
-      width: 240px;
-      height: 240px;
+      width: 220px;
+      height: 220px;
       opacity: 0;
       transform: scale(0.18) translateY(22px);
       transition:
@@ -281,7 +294,7 @@
       transform: scale(1) translateY(0px);
     }
 
-    /* প্রথম সিনের মতো বর্ধিত গ্রিড লাইন */
+    /* বর্ধিত গ্রিড লাইন */
     .grid-type-card::before,
     .grid-type-card::after {
       content: "";
@@ -291,21 +304,21 @@
       background: rgba(148, 163, 184, 0.78);
     }
     .grid-type-card::before {
-      left: -34px; right: -34px; top: 0; height: 1.5px;
-      box-shadow: 0 240px 0 rgba(148, 163, 184, 0.78);
+      left: -32px; right: -32px; top: 0; height: 1.5px;
+      box-shadow: 0 220px 0 rgba(148, 163, 184, 0.78);
     }
     .grid-type-card::after {
-      top: -34px; bottom: -34px; left: 0; width: 1.5px;
-      box-shadow: 240px 0 0 rgba(148, 163, 184, 0.78);
+      top: -32px; bottom: -32px; left: 0; width: 1.5px;
+      box-shadow: 220px 0 0 rgba(148, 163, 184, 0.78);
     }
 
-    /* চার কোণে 2x2 হলুদ পিক্সেল */
+    /* চার কোণে 1.5x1.5 হলুদ পিক্সেল */
     .card-px {
       position: absolute;
-      width: 2px;
-      height: 2px;
+      width: 1.5px;
+      height: 1.5px;
       background: #facc15;
-      box-shadow: 0 0 0 2px #facc15, 0 0 8px rgba(250, 204, 21, 0.95);
+      box-shadow: 0 0 0 1.5px #facc15, 0 0 6px rgba(250, 204, 21, 0.9);
       z-index: 6;
     }
     .card-px.tl { left: 0; top: 0; transform: translate(-50%, -50%); }
@@ -327,10 +340,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transform: scale(1.08);
-      transition: transform 3.2s ease-out;
+      transform: scale(1.12);
+      transition: transform 7s ease-out;
     }
-    .grid-type-card.pop-in .card-media img { transform: scale(1); }
+    .grid-type-card.burst-zoom img {
+      transform: scale(1);
+    }
 
     .card-tag {
       position: absolute;
@@ -424,7 +439,7 @@
       </div>
     </div>
 
-    <!-- 25s – 30s: প্রথম সিনের গ্রিড টাইপ ডুয়াল পপ-ইন -->
+    <!-- 25s – 30s: 220x220px ডুয়াল গ্রিড -->
     <div id="scene2Stage">
       <div id="scene2Container" class="scene2-container">
         <div class="scene2-lower-row">
@@ -479,10 +494,10 @@
     // টাইমলাইন (ms)
     const T_INTRO_START      = 10000; // 10s - 12s
     const T_BURST_START      = 12000; // 12s - 18s
-    const T_HALF_START       = 18000; // 18s - 20s: 1.5x1.5 + ইজিং বার্স্ট scale(0.5) + লকড
-    const T_LOCK_HALF_START  = 20000; // 20s - 25s: ব্লার ছাড়া লকড স্টেট
-    const T_SCENE2_START     = 25000; // 25s - 30s: -96px লিফট + lady.png & woman.png পপ-ইন
-    const T_MAP_RETURN_START = 30000; // 30s - 36s: stage-zero + ম্যাপ অ্যানিমেশন
+    const T_HALF_START       = 18000; // 18s - 20s
+    const T_LOCK_HALF_START  = 20000; // 20s - 25s
+    const T_SCENE2_START     = 25000; // 25s - 30s
+    const T_MAP_RETURN_START = 30000; // 30s - 36s
     const TOTAL_DURATION_MS  = 36000;
 
     const map = new maplibregl.Map({
@@ -586,13 +601,13 @@
     function resetScene2() {
       scene2Stage.classList.remove('active');
       scene2Container.classList.remove('lift-1in');
-      cardLeftLady.classList.remove('pop-in');
-      cardRightWoman.classList.remove('pop-in');
+      cardLeftLady.classList.remove('pop-in', 'burst-zoom');
+      cardRightWoman.classList.remove('pop-in', 'burst-zoom');
     }
 
     function showIntroGrid() {
       gridStage.classList.remove('stage-zero');
-      ref2Layer.classList.remove('lift-1in', 'show-will', 'locked-meta', 'pixel-1-5', 'show');
+      ref2Layer.classList.remove('lift-1in', 'lift-lock-220', 'show-will', 'locked-meta', 'pixel-1-5', 'show');
       ref2FrameWrap.classList.remove('scale-half', 'scale-01', 'morph-in');
       ref2MediaBox.classList.remove('burst', 'burst-half', 'scale-01', 'ken-burns-out');
       ref1Layer.classList.remove('backdrop-dim');
@@ -605,7 +620,7 @@
       gridStage.classList.add('active');
       ref1Layer.classList.remove('show', 'backdrop-dim');
       ref2Layer.classList.add('show');
-      ref2Layer.classList.remove('pixel-1-5', 'locked-meta', 'lift-1in', 'show-will');
+      ref2Layer.classList.remove('pixel-1-5', 'locked-meta', 'lift-1in', 'lift-lock-220', 'show-will');
       ref2FrameWrap.classList.remove('scale-half', 'scale-01', 'morph-in');
       void ref2FrameWrap.offsetWidth;
       ref2FrameWrap.classList.add('morph-in');
@@ -619,7 +634,7 @@
       gridStage.classList.add('active');
       ref1Layer.classList.remove('show', 'backdrop-dim');
       ref2Layer.classList.add('show', 'pixel-1-5', 'locked-meta');
-      ref2Layer.classList.remove('lift-1in');
+      ref2Layer.classList.remove('lift-1in', 'lift-lock-220');
       ref2FrameWrap.classList.remove('scale-01', 'morph-in');
       ref2FrameWrap.style.transform = 'scale(0.68)';
       void ref2FrameWrap.offsetWidth;
@@ -634,7 +649,7 @@
       gridStage.classList.add('active');
       ref1Layer.classList.remove('show', 'backdrop-dim');
       ref2Layer.classList.add('show', 'locked-meta');
-      ref2Layer.classList.remove('pixel-1-5', 'lift-1in');
+      ref2Layer.classList.remove('pixel-1-5', 'lift-1in', 'lift-lock-220');
       ref2FrameWrap.classList.remove('scale-01');
       ref2FrameWrap.classList.add('scale-half');
       ref2MediaBox.classList.add('burst-half', 'ken-burns-out');
@@ -647,8 +662,7 @@
       ref2FrameWrap.classList.remove('scale-half', 'scale-01');
       ref2MediaBox.classList.remove('burst-half', 'scale-01');
       ref2MediaBox.classList.add('burst');
-      ref2Layer.classList.add('show', 'lift-1in', 'show-will');
-      ref2Layer.classList.remove('pixel-1-5', 'locked-meta');
+      ref2Layer.classList.add('show', 'lift-1in', 'lift-lock-220', 'pixel-1-5', 'locked-meta');
 
       scene2Stage.classList.add('active');
       scene2Container.classList.add('lift-1in');
@@ -656,7 +670,13 @@
         cardLeftLady.classList.add('pop-in');
         setTimeout(() => {
           if (!isPaused && pausedElapsedMs >= T_SCENE2_START && pausedElapsedMs < T_MAP_RETURN_START) {
+            cardLeftLady.classList.add('burst-zoom');
             cardRightWoman.classList.add('pop-in');
+            setTimeout(() => {
+              if (!isPaused && pausedElapsedMs >= T_SCENE2_START && pausedElapsedMs < T_MAP_RETURN_START) {
+                cardRightWoman.classList.add('burst-zoom');
+              }
+            }, 60);
           }
         }, 160);
       });
@@ -667,7 +687,7 @@
       ref2FrameWrap.style.transform = '';
       ref2MediaBox.classList.remove('burst', 'burst-half', 'scale-01', 'ken-burns-out');
       ref1Layer.classList.remove('show', 'backdrop-dim');
-      ref2Layer.classList.remove('show', 'pixel-1-5', 'locked-meta', 'lift-1in', 'show-will');
+      ref2Layer.classList.remove('show', 'pixel-1-5', 'locked-meta', 'lift-1in', 'lift-lock-220', 'show-will');
       gridStage.classList.remove('active');
       gridStage.classList.add('stage-zero');
       resetScene2();
