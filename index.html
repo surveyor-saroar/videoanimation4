@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4</title>
+  <title>শালবন বিহার - videoanimation4 (Scene 2 SVG Grid)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,7 +60,7 @@
       pointer-events: none;
     }
 
-    /* স্বচ্ছ গ্রিড স্টেজ */
+    /* স্বচ্ছ গ্রিড স্টেজ (Scene 1) */
     #gridStage {
       position: absolute;
       inset: 0;
@@ -74,31 +74,17 @@
       font-family: 'Oswald', 'Baloo Da 2', sans-serif;
     }
 
-    #gridStage.active {
-      opacity: 1;
-      transform: scale(1);
-    }
+    #gridStage.active { opacity: 1; transform: scale(1); }
+    #gridStage.stage-zero { opacity: 0; transform: scale(0); }
 
-    #gridStage.stage-zero {
-      opacity: 0;
-      transform: scale(0);
-    }
-
-    /* ১. ref1Layer — ক্রসহেয়ার গ্রিড ইন্ট্রো */
     .ref1-layer {
       position: absolute;
       inset: 0;
       opacity: 0;
       transition: opacity 0.16s ease;
     }
-
-    .ref1-layer.show {
-      opacity: 1;
-    }
-
-    .ref1-layer.backdrop-dim {
-      opacity: 0.42;
-    }
+    .ref1-layer.show { opacity: 1; }
+    .ref1-layer.backdrop-dim { opacity: 0.42; }
 
     .ref1-v {
       position: absolute;
@@ -109,7 +95,6 @@
       background: rgba(148, 163, 184, 0.85);
       transform: translateX(-50%);
     }
-
     .ref1-h {
       position: absolute;
       top: 50%;
@@ -119,7 +104,6 @@
       background: rgba(148, 163, 184, 0.85);
       transform: translateY(-50%);
     }
-
     .ref1-stillness {
       position: absolute;
       right: calc(50% + 10px);
@@ -131,7 +115,6 @@
       letter-spacing: -1px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
-
     .ref1-sub-top {
       position: absolute;
       left: calc(50% + 10px);
@@ -143,7 +126,6 @@
       text-transform: uppercase;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
-
     .ref1-horizon {
       position: absolute;
       left: calc(50% + 10px);
@@ -155,7 +137,6 @@
       letter-spacing: -1px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
-
     .ref1-sub-bot {
       position: absolute;
       right: calc(50% + 10px);
@@ -169,7 +150,6 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
-    /* ২. ref2Layer — সেন্টার গ্রিড বার্স্ট + manik01.png + লকড WILL ও শালবন বিহার */
     .ref2-layer {
       position: absolute;
       inset: 0;
@@ -177,10 +157,7 @@
       pointer-events: none;
       transition: opacity 0.22s ease;
     }
-
-    .ref2-layer.show {
-      opacity: 1;
-    }
+    .ref2-layer.show { opacity: 1; }
 
     .ref2-frame-wrap {
       position: absolute;
@@ -189,55 +166,30 @@
       transform: scale(1);
       transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
     }
-
-    .ref2-frame-wrap.morph-in {
-      transform: scale(1.06);
-      animation: ref2MorphSettle 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
+    .ref2-frame-wrap.morph-in { animation: ref2MorphSettle 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes ref2MorphSettle {
       0% { transform: scale(0.92); filter: blur(2px); }
       60% { transform: scale(1.03); filter: blur(0px); }
       100% { transform: scale(1); filter: blur(0px); }
     }
+    .ref2-frame-wrap.scale-half { transform: scale(0.5); }
+    .ref2-frame-wrap.scale-01 { transform: scale(0.1); opacity: 0.15; }
 
-    .ref2-frame-wrap.scale-half {
-      transform: scale(0.5);
-    }
-
-    .ref2-frame-wrap.scale-01 {
-      transform: scale(0.1);
-      opacity: 0.15;
-    }
-
-    .ref2-grid-line-v1,
-    .ref2-grid-line-v2 {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 1.5px;
-      background: rgba(148, 163, 184, 0.78);
+    .ref2-grid-line-v1, .ref2-grid-line-v2 {
+      position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(148, 163, 184, 0.78);
     }
     .ref2-grid-line-v1 { left: 19%; }
     .ref2-grid-line-v2 { right: 19%; }
 
-    .ref2-grid-line-h1,
-    .ref2-grid-line-h2 {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: rgba(148, 163, 184, 0.78);
+    .ref2-grid-line-h1, .ref2-grid-line-h2 {
+      position: absolute; left: 0; right: 0; height: 1.5px; background: rgba(148, 163, 184, 0.78);
     }
     .ref2-grid-line-h1 { top: 26%; }
     .ref2-grid-line-h2 { bottom: 26%; }
 
     .ref2-media-box {
       position: absolute;
-      left: 19%;
-      right: 19%;
-      top: 26%;
-      bottom: 26%;
+      left: 19%; right: 19%; top: 26%; bottom: 26%;
       border: 1.5px solid rgba(203, 213, 225, 0.9);
       background: rgba(15, 23, 42, 0.55);
       overflow: hidden;
@@ -246,302 +198,193 @@
       transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
       z-index: 6;
     }
-
-    .ref2-media-box.burst {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .ref2-media-box.burst-half {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .ref2-media-box.scale-01 {
-      opacity: 0.2;
-      transform: scale(0.85);
-    }
-
+    .ref2-media-box.burst, .ref2-media-box.burst-half { opacity: 1; transform: scale(1); }
+    .ref2-media-box.scale-01 { opacity: 0.2; transform: scale(0.85); }
     .ref2-media-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform: scale(1);
-      transition: transform 7s ease-out;
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform: scale(1); transition: transform 7s ease-out;
     }
+    .ref2-media-box.burst img { transform: scale(1.12); }
+    .ref2-media-box.ken-burns-out img { transform: scale(1.0); transition: transform 5s ease-out; }
 
-    .ref2-media-box.burst img {
-      transform: scale(1.12);
-    }
-
-    .ref2-media-box.ken-burns-out img {
-      transform: scale(1.0);
-      transition: transform 5s ease-out;
-    }
-
-    .manik-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fde047;
-      text-align: center;
-      padding: 12px;
-    }
-
-    .ref2-media-box.missing img {
-      display: none;
-    }
-
-    .ref2-media-box.missing .manik-fallback {
-      display: flex;
-    }
-
-    /* চারটি কোণে হলুদ পিক্সেল (2x2 <-> 1.5x1.5) */
     .corner-pixel {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      background: #facc15;
-      box-shadow: 0 0 0 2px #facc15, 0 0 8px rgba(250, 204, 21, 0.95);
-      z-index: 12;
-      transition: all 0.22s ease;
+      position: absolute; width: 2px; height: 2px; background: #facc15;
+      box-shadow: 0 0 0 2px #facc15, 0 0 8px rgba(250, 204, 21, 0.95); z-index: 12;
     }
-
-    .ref2-layer.pixel-1-5 .corner-pixel {
-      width: 1.5px;
-      height: 1.5px;
-      box-shadow: 0 0 0 1.5px #facc15, 0 0 6px rgba(250, 204, 21, 0.9);
-    }
-
-    .ref2-layer.pixel-2-2 .corner-pixel {
-      width: 2px;
-      height: 2px;
-      box-shadow: 0 0 0 2px #facc15, 0 0 8px rgba(250, 204, 21, 0.95);
-    }
-
+    .ref2-layer.pixel-1-5 .corner-pixel { width: 1.5px; height: 1.5px; box-shadow: 0 0 0 1.5px #facc15, 0 0 6px rgba(250, 204, 21, 0.9); }
     .cp-tl { left: 19%; top: 26%; transform: translate(-50%, -50%); }
     .cp-tr { right: 19%; top: 26%; transform: translate(50%, -50%); }
     .cp-bl { left: 19%; bottom: 26%; transform: translate(-50%, 50%); }
     .cp-br { right: 19%; bottom: 26%; transform: translate(50%, 50%); }
 
-    /* কোনের লেখাসমূহ — বক্স স্কেল হলেও লেখার সাইজ অপরিবর্তিত রাখতে বিপরীত স্কেল (Inverse Scale) */
     .ref2-text-wild {
-      position: absolute;
-      right: 6%;
-      bottom: calc(74% + 8px);
-      color: #f8fafc;
-      font-size: 46px;
-      font-weight: 700;
-      line-height: 0.9;
-      letter-spacing: -1px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88);
-      transform-origin: bottom right;
-      transform: scale(1);
-      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      position: absolute; right: 6%; bottom: calc(74% + 8px); color: #f8fafc;
+      font-size: 46px; font-weight: 700; line-height: 0.9; letter-spacing: -1px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88); transform-origin: bottom right;
     }
-
     .ref2-text-small {
-      position: absolute;
-      left: 5%;
-      top: calc(26% + 8px);
-      color: #e2e8f0;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.25;
-      text-align: right;
-      width: 12%;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.92);
-      transform-origin: top right;
-      transform: scale(1);
-      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      position: absolute; left: 5%; top: calc(26% + 8px); color: #e2e8f0;
+      font-family: 'Baloo Da 2', sans-serif; font-size: 13px; font-weight: 700;
+      line-height: 1.25; text-align: right; width: 12%; transform-origin: top right;
     }
-
-    /* লকড WILL ও শালবন বিহার লেবেল */
     .ref2-lock-will {
-      position: absolute;
-      top: calc(26% - 28px);
-      right: 19%;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Oswald', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 1.6px;
-      color: #ffffff;
-      opacity: 0;
-      z-index: 14;
+      position: absolute; top: calc(26% - 28px); right: 19%; display: flex; align-items: center; gap: 6px;
+      font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 700; color: #ffffff; opacity: 0;
       transform-origin: bottom right;
-      transform: scale(1);
-      transition: opacity 0.25s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    .ref2-lock-will .lock-dot {
-      width: 7.5px;
-      height: 7.5px;
-      border-radius: 50%;
-      background: #facc15;
-    }
-
+    .ref2-lock-will .lock-dot { width: 7.5px; height: 7.5px; border-radius: 50%; background: #facc15; }
     .ref2-lock-title {
-      position: absolute;
-      bottom: calc(26% - 28px);
-      left: 19%;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-      opacity: 0;
-      z-index: 14;
+      position: absolute; bottom: calc(26% - 28px); left: 19%;
+      font-family: 'Baloo Da 2', sans-serif; font-size: 15px; font-weight: 800; color: #ffffff; opacity: 0;
       transform-origin: top left;
-      transform: scale(1);
-      transition: opacity 0.25s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    .ref2-layer.locked-meta .ref2-lock-will,
-    .ref2-layer.locked-meta .ref2-lock-title {
-      opacity: 1;
-    }
-
-    /* scale(0.5) অবস্থায় লেখার আসল সাইজ ঠিক রাখতে inverse scale(2) */
+    .ref2-layer.locked-meta .ref2-lock-will, .ref2-layer.locked-meta .ref2-lock-title { opacity: 1; }
     .ref2-frame-wrap.scale-half .ref2-text-wild,
     .ref2-frame-wrap.scale-half .ref2-text-small,
     .ref2-frame-wrap.scale-half .ref2-lock-will,
-    .ref2-frame-wrap.scale-half .ref2-lock-title {
-      transform: scale(2);
-    }
-
-    /* scale(0.1) অবস্থায় লেখার আসল সাইজ ঠিক রাখতে inverse scale(10) */
+    .ref2-frame-wrap.scale-half .ref2-lock-title { transform: scale(2); }
     .ref2-frame-wrap.scale-01 .ref2-text-wild,
     .ref2-frame-wrap.scale-01 .ref2-text-small,
     .ref2-frame-wrap.scale-01 .ref2-lock-will,
-    .ref2-frame-wrap.scale-01 .ref2-lock-title {
-      transform: scale(10);
+    .ref2-frame-wrap.scale-01 .ref2-lock-title { transform: scale(10); }
+
+    /* ==========================================================
+       সিন 2: SVG রেফারেন্স গ্রিড + manik01.png, lady.png, woman.png
+       ========================================================== */
+    #scene2Stage {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      background: rgba(7, 10, 18, 0.72);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.35s ease;
+    }
+    #scene2Stage.active { opacity: 1; }
+
+    .scene2-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      transform: translateY(0px);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scene2-container.lifted {
+      transform: translateY(-48px);
+    }
+
+    .svg-grid-card {
+      position: relative;
+      width: 192px; /* ~2x2 ইঞ্চি রেফারেন্স গ্রিড স্কেল */
+      height: 192px;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.35s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .svg-grid-card.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .svg-grid-card svg.ref-svg-overlay {
+      position: absolute;
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .svg-card-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141c28;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      z-index: 1;
+    }
+    .svg-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 4.5s ease-out;
+    }
+    .svg-grid-card.show .svg-card-media img {
+      transform: scale(1.06);
+    }
+
+    .svg-card-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      z-index: 4;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(7, 10, 18, 0.82);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fef08a;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.8px;
+    }
+
+    .scene2-lower-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
     }
 
     /* ওয়ার্ক এরিয়ার বাইরে কন্ট্রোল */
     .side-left {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 80;
-      pointer-events: none;
+      position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 6px;
     }
-
     .status-indicator {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(27, 34, 44, 0.92);
-      border: 1px solid rgba(245, 185, 66, 0.4);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(27, 34, 44, 0.92); border: 1px solid rgba(245, 185, 66, 0.4);
+      padding: 6px 12px; border-radius: 999px; font-size: 10px; font-weight: 700; pointer-events: none;
     }
-
     .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
+      width: 8px; height: 8px; border-radius: 50%; background-color: #22c55e; box-shadow: 0 0 8px #22c55e;
     }
+    .status-indicator.paused .status-dot { background-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
 
-    .status-indicator.paused .status-dot {
-      background-color: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
+    .scene2-btn {
+      padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(27, 34, 44, 0.94); color: #fde047;
+      font-family: 'Baloo Da 2', sans-serif; font-size: 10px; font-weight: 700; cursor: pointer;
     }
 
     .side-right {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 80;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
+      position: fixed; top: 16px; right: 16px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
     }
-
     .ctrl-btn {
-      min-width: 112px;
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(27, 34, 44, 0.92);
-      color: #f8fafc;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
+      min-width: 112px; padding: 7px 11px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(27, 34, 44, 0.92); color: #f8fafc; font-family: 'Baloo Da 2', sans-serif;
+      font-size: 10px; font-weight: 700; cursor: pointer;
     }
+    .time-btn { cursor: default; background: rgba(20, 26, 34, 0.92); color: #f5b942; font-weight: 800; }
 
-    .time-btn {
-      cursor: default;
-      background: rgba(20, 26, 34, 0.92);
-      color: #f5b942;
-      font-weight: 800;
-    }
-
-    /* অ্যারো মার্কার */
-    .ref-arrow-wrapper {
-      position: relative;
-      width: 60px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .ref-arrow-pulse-ring {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.38);
-      animation: refArrowPulse 1.35s ease-out infinite;
-    }
-
-    @keyframes refArrowPulse {
-      0% { transform: scale(0.95); opacity: 0.9; }
-      100% { transform: scale(2.35); opacity: 0; }
-    }
-
-    .ref-arrow-circle {
-      position: relative;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2.5px solid #9333ea;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-    }
-
-    .ref-arrow-icon {
-      width: 18px;
-      height: 18px;
-      display: block;
-    }
+    .ref-arrow-wrapper { position: relative; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .ref-arrow-pulse-ring { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.38); animation: refArrowPulse 1.35s ease-out infinite; }
+    @keyframes refArrowPulse { 0% { transform: scale(0.95); opacity: 0.9; } 100% { transform: scale(2.35); opacity: 0; } }
+    .ref-arrow-circle { position: relative; width: 32px; height: 32px; border-radius: 50%; background: #ffffff; border: 2.5px solid #9333ea; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; z-index: 2; }
+    .ref-arrow-icon { width: 18px; height: 18px; display: block; }
   </style>
 </head>
 <body>
   <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন">
     <div id="map"></div>
 
-    <!-- স্বচ্ছ গ্রিড স্টেজ -->
+    <!-- সিন 1: স্বচ্ছ গ্রিড স্টেজ -->
     <div id="gridStage">
       <div id="ref1Layer" class="ref1-layer">
         <div class="ref1-v"></div>
@@ -572,7 +415,63 @@
 
           <div id="ref2MediaBox" class="ref2-media-box">
             <img id="manikImg" src="manik01.png" alt="manik01" />
-            <div class="manik-fallback">manik01.png ফাইলটি রিপোজিটরির রুটে রাখুন</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- সিন 2: SVG রেফারেন্স গ্রিড + manik01.png, lady.png, woman.png -->
+    <div id="scene2Stage">
+      <div id="scene2Container" class="scene2-container">
+        <!-- উপরের 2x2 ইঞ্চি SVG গ্রিড: manik01.png -->
+        <div id="cardTopManik" class="svg-grid-card">
+          <svg class="ref-svg-overlay" viewBox="0 0 220 220" fill="none">
+            <rect x="14" y="14" width="192" height="192" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
+            <line x1="110" y1="0" x2="110" y2="220" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="0" y1="110" x2="220" y2="110" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
+            <rect x="12" y="12" width="4" height="4" fill="#facc15" />
+            <rect x="204" y="12" width="4" height="4" fill="#facc15" />
+            <rect x="12" y="204" width="4" height="4" fill="#facc15" />
+            <rect x="204" y="204" width="4" height="4" fill="#facc15" />
+          </svg>
+          <div class="svg-card-media">
+            <img src="manik01.png" alt="manik01" />
+          </div>
+          <div class="svg-card-tag">MANIK01.PNG</div>
+        </div>
+
+        <!-- নিচের দুটি সমান SVG গ্রিড: বামে lady.png, ডানে woman.png -->
+        <div class="scene2-lower-row">
+          <div id="cardLeftLady" class="svg-grid-card">
+            <svg class="ref-svg-overlay" viewBox="0 0 220 220" fill="none">
+              <rect x="14" y="14" width="192" height="192" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
+              <line x1="110" y1="0" x2="110" y2="220" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="0" y1="110" x2="220" y2="110" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
+              <rect x="12" y="12" width="4" height="4" fill="#facc15" />
+              <rect x="204" y="12" width="4" height="4" fill="#facc15" />
+              <rect x="12" y="204" width="4" height="4" fill="#facc15" />
+              <rect x="204" y="204" width="4" height="4" fill="#facc15" />
+            </svg>
+            <div class="svg-card-media">
+              <img src="lady.png" alt="lady" />
+            </div>
+            <div class="svg-card-tag">LADY.PNG</div>
+          </div>
+
+          <div id="cardRightWoman" class="svg-grid-card">
+            <svg class="ref-svg-overlay" viewBox="0 0 220 220" fill="none">
+              <rect x="14" y="14" width="192" height="192" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
+              <line x1="110" y1="0" x2="110" y2="220" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="0" y1="110" x2="220" y2="110" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
+              <rect x="12" y="12" width="4" height="4" fill="#facc15" />
+              <rect x="204" y="12" width="4" height="4" fill="#facc15" />
+              <rect x="12" y="204" width="4" height="4" fill="#facc15" />
+              <rect x="204" y="204" width="4" height="4" fill="#facc15" />
+            </svg>
+            <div class="svg-card-media">
+              <img src="woman.png" alt="woman" />
+            </div>
+            <div class="svg-card-tag">WOMAN.PNG</div>
           </div>
         </div>
       </div>
@@ -585,12 +484,13 @@
       <span class="status-dot"></span>
       <span id="statusText">চলছে (FLY)</span>
     </div>
+    <button id="jumpScene2Btn" class="scene2-btn" type="button">▶ সিন 2 দেখুন (32s)</button>
   </div>
 
   <div class="side-right">
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 00:32</span>
+      <span id="timeDisplay">00:00 / 00:44</span>
     </button>
   </div>
 
@@ -604,14 +504,18 @@
     const FLY_DURATION_MS = 4000;
     const LABEL_DELAY_MS = 3000;
 
-    // আপডেটেড টাইমলাইন (ms)
-    const T_INTRO_START      = 10000; // 10s - 12s (2s): ref1Layer ক্রসহেয়ার গ্রিড ইন্ট্রো
-    const T_BURST_START      = 12000; // 12s - 18s: ref1 থেকে ref2 সেন্টার গ্রিড বার্স্ট + scale(1) মরফিং
-    const T_HALF_START       = 18000; // 18s - 20s (2s): 1.5x1.5 পিক্সেল + scale(0)->scale(0.5) snap/burst + Ken Burns zoom-out
-    const T_LOCK_HALF_START  = 20000; // 20s - 25s (5s): scale(0.5) + ref1 ব্যাকড্রপ + 2x2 লক + WILL ও শালবন বিহার লক
-    const T_SCALE_01_START   = 25000; // 25s - 26s (1s): scale(0.1) হয়ে ক্লোজ
-    const T_MAP_RETURN_START = 26000; // 26s+: গ্রিডসহ স্কেল 0 হয়ে ম্যাপে অটো ফিরে যাওয়া
-    const TOTAL_DURATION_MS  = 32000;
+    // সিন 1 (0 - 32s) + সিন 2 (32 - 44s)
+    const T_INTRO_START      = 10000;
+    const T_BURST_START      = 12000;
+    const T_HALF_START       = 18000;
+    const T_LOCK_HALF_START  = 20000;
+    const T_SCALE_01_START   = 25000;
+    const T_MAP_RETURN_START = 26000;
+
+    const T_SCENE2_START     = 32000; // 32s: সিন 2 শুরু -> উপরে manik01.png
+    const T_SCENE2_DUAL_MS   = 37000; // 37s (5s পর): নিচে বামে lady.png ও ডানে woman.png
+    const T_SCENE2_LIFT_MS   = 42000; // 42s (5s পর): লিফট করে হালকা ওপরে উঠে নিচের দুটি গ্রিডে লক
+    const TOTAL_DURATION_MS  = 44000;
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -620,80 +524,37 @@
         sources: {
           'esri-satellite': {
             type: 'raster',
-            tiles: [
-              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
-            ],
-            tileSize: 256,
-            maxzoom: 19,
-            attribution: 'Esri World Imagery'
+            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+            tileSize: 256, maxzoom: 19, attribution: 'Esri World Imagery'
           }
         },
-        layers: [
-          {
-            id: 'esri-satellite-layer',
-            type: 'raster',
-            source: 'esri-satellite',
-            paint: { 'raster-fade-duration': 0, 'raster-opacity': 1 }
-          }
-        ]
+        layers: [{ id: 'esri-satellite-layer', type: 'raster', source: 'esri-satellite', paint: { 'raster-fade-duration': 0, 'raster-opacity': 1 } }]
       },
-      center: BANGLADESH_CENTER,
-      zoom: BANGLADESH_ZOOM,
-      bearing: 0,
-      pitch: 0,
-      interactive: false,
-      renderWorldCopies: false,
-      pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-      attributionControl: false
+      center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0,
+      interactive: false, renderWorldCopies: false, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), attributionControl: false
     });
 
     const refArrowWrapper = document.createElement('div');
     refArrowWrapper.className = 'ref-arrow-wrapper';
-    refArrowWrapper.innerHTML = `
-      <div class="ref-arrow-pulse-ring"></div>
-      <div class="ref-arrow-circle">
-        <svg class="ref-arrow-icon" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2L19.5 20.5L12 16.5L4.5 20.5L12 2Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" stroke-linejoin="round"/>
-        </svg>
-      </div>
-    `;
-    new maplibregl.Marker({ element: refArrowWrapper, anchor: 'center' })
-      .setLngLat(SHALBAN_COORDS)
-      .addTo(map);
+    refArrowWrapper.innerHTML = `<div class="ref-arrow-pulse-ring"></div><div class="ref-arrow-circle"><svg class="ref-arrow-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2L19.5 20.5L12 16.5L4.5 20.5L12 2Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" stroke-linejoin="round"/></svg></div>`;
+    new maplibregl.Marker({ element: refArrowWrapper, anchor: 'center' }).setLngLat(SHALBAN_COORDS).addTo(map);
 
     function createFlatDotAndTextImage(text, callback) {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
-      const dpr = 2;
-      const fontSize = 18;
-      const dotSizeCss = 7.5;
-      const gapCss = 8;
+      const dpr = 2, fontSize = 18, dotSizeCss = 7.5, gapCss = 8;
       const fontStr = `800 ${fontSize * dpr}px "Baloo Da 2", sans-serif`;
-
       ctx.font = fontStr;
       const textWidth = Math.ceil(ctx.measureText(text).width);
       const textHeight = Math.ceil(fontSize * 1.8 * dpr);
-      const dotRadius = (dotSizeCss * dpr) / 2;
-      const gapPx = gapCss * dpr;
-
+      const dotRadius = (dotSizeCss * dpr) / 2, gapPx = gapCss * dpr;
       canvas.width = Math.ceil(6 * dpr + dotSizeCss * dpr + gapPx + textWidth + 14 * dpr);
       canvas.height = textHeight;
-
-      const centerY = canvas.height / 2;
-      const dotCenterX = 6 * dpr + dotRadius;
-
+      const centerY = canvas.height / 2, dotCenterX = 6 * dpr + dotRadius;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.beginPath();
-      ctx.arc(dotCenterX, centerY, dotRadius, 0, Math.PI * 2);
-      ctx.fillStyle = '#facc15';
-      ctx.fill();
-
-      ctx.font = fontStr;
-      ctx.textBaseline = 'middle';
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(dotCenterX, centerY, dotRadius, 0, Math.PI * 2); ctx.fillStyle = '#facc15'; ctx.fill();
+      ctx.font = fontStr; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
       ctx.fillText(text, dotCenterX + dotRadius + gapPx, centerY);
-
       callback(ctx.getImageData(0, 0, canvas.width, canvas.height), dpr);
     }
 
@@ -712,13 +573,7 @@
           if (geoRes.ok) {
             const bgdGeoJson = await geoRes.json();
             map.addSource('bgd-border', { type: 'geojson', data: bgdGeoJson });
-            map.addLayer({
-              id: 'bgd-border-line',
-              type: 'line',
-              source: 'bgd-border',
-              layout: { 'line-join': 'round', 'line-cap': 'round' },
-              paint: { 'line-color': '#f5b942', 'line-width': 1.2, 'line-opacity': 0.75 }
-            });
+            map.addLayer({ id: 'bgd-border-line', type: 'line', source: 'bgd-border', paint: { 'line-color': '#f5b942', 'line-width': 1.2, 'line-opacity': 0.75 } });
           }
         }
       } catch (_) {}
@@ -726,28 +581,14 @@
       try { await document.fonts.ready; } catch (_) {}
 
       createFlatDotAndTextImage('শালবন বিহার', (imageData, dpr) => {
-        if (!map.hasImage('shalban-text-img')) {
-          map.addImage('shalban-text-img', imageData, { pixelRatio: dpr });
-        }
+        if (!map.hasImage('shalban-text-img')) map.addImage('shalban-text-img', imageData, { pixelRatio: dpr });
         map.addSource('shalban-label-src', {
           type: 'geojson',
-          data: {
-            type: 'FeatureCollection',
-            features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [SHALBAN_COORDS[0] + 0.00055, SHALBAN_COORDS[1]] } }]
-          }
+          data: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [SHALBAN_COORDS[0] + 0.00055, SHALBAN_COORDS[1]] } }] }
         });
         map.addLayer({
-          id: 'shalban-flat-label',
-          type: 'symbol',
-          source: 'shalban-label-src',
-          layout: {
-            'icon-image': 'shalban-text-img',
-            'icon-anchor': 'left',
-            'icon-allow-overlap': true,
-            'icon-ignore-placement': true,
-            'icon-pitch-alignment': 'map',
-            'icon-rotation-alignment': 'map'
-          },
+          id: 'shalban-flat-label', type: 'symbol', source: 'shalban-label-src',
+          layout: { 'icon-image': 'shalban-text-img', 'icon-anchor': 'left', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-pitch-alignment': 'map', 'icon-rotation-alignment': 'map' },
           paint: { 'icon-opacity': 0 }
         });
         labelLayerReady = true;
@@ -762,15 +603,26 @@
     const ref2Layer = document.getElementById('ref2Layer');
     const ref2FrameWrap = document.getElementById('ref2FrameWrap');
     const ref2MediaBox = document.getElementById('ref2MediaBox');
-    const manikImg = document.getElementById('manikImg');
+
+    const scene2Stage = document.getElementById('scene2Stage');
+    const scene2Container = document.getElementById('scene2Container');
+    const cardTopManik = document.getElementById('cardTopManik');
+    const cardLeftLady = document.getElementById('cardLeftLady');
+    const cardRightWoman = document.getElementById('cardRightWoman');
+
     const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
     const restartBtn = document.getElementById('restartBtn');
+    const jumpScene2Btn = document.getElementById('jumpScene2Btn');
     const timeDisplay = document.getElementById('timeDisplay');
 
-    manikImg.addEventListener('error', () => {
-      ref2MediaBox.classList.add('missing');
-    });
+    function resetScene2() {
+      scene2Stage.classList.remove('active');
+      scene2Container.classList.remove('lifted');
+      cardTopManik.classList.remove('show');
+      cardLeftLady.classList.remove('show');
+      cardRightWoman.classList.remove('show');
+    }
 
     function showIntroGrid() {
       gridStage.classList.remove('stage-zero');
@@ -841,39 +693,30 @@
       gridStage.classList.add('stage-zero');
     }
 
-    let rafId = null;
-    let isPaused = false;
-    let sequenceStartPerf = 0;
-    let pausedElapsedMs = 0;
-    let flyStarted = false;
-    let introTriggered = false;
-    let burstTriggered = false;
-    let halfTriggered = false;
-    let lockHalfTriggered = false;
-    let scale01Triggered = false;
+    let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0, flyStarted = false;
+    let introTriggered = false, burstTriggered = false, halfTriggered = false, lockHalfTriggered = false, scale01Triggered = false;
 
     function formatTime(ms) {
-      const sec = Math.min(32, Math.floor(ms / 1000));
-      return `00:${String(sec).padStart(2, '0')} / 00:32`;
+      const sec = Math.min(44, Math.floor(ms / 1000));
+      return `00:${String(sec).padStart(2, '0')} / 00:44`;
     }
 
-    function easeInOutSine(t) {
-      return -(Math.cos(Math.PI * t) - 1) / 2;
-    }
+    function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
 
-    function startSequence() {
+    function startSequence(startAtMs = 0) {
       cancelAnimationFrame(rafId);
       map.stop();
-      pausedElapsedMs = 0;
-      sequenceStartPerf = performance.now();
+      pausedElapsedMs = startAtMs;
+      sequenceStartPerf = performance.now() - startAtMs;
       flyStarted = introTriggered = burstTriggered = halfTriggered = lockHalfTriggered = scale01Triggered = false;
       isPaused = false;
       statusIndicator.classList.remove('paused');
-      statusText.textContent = 'চলছে (FLY)';
+      statusText.textContent = startAtMs >= T_SCENE2_START ? 'সিন 2 (SVG)' : 'চলছে (FLY)';
       setMapLabelOpacity(0);
       hideAllGridsToZero();
       gridStage.classList.remove('stage-zero');
-      timeDisplay.textContent = '00:00 / 00:32';
+      resetScene2();
+      timeDisplay.textContent = formatTime(startAtMs);
       map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
       rafId = requestAnimationFrame(tick);
     }
@@ -886,11 +729,11 @@
         cancelAnimationFrame(rafId);
         map.stop();
       } else if (pausedElapsedMs >= TOTAL_DURATION_MS) {
-        startSequence();
+        startSequence(0);
       } else {
         isPaused = false;
         statusIndicator.classList.remove('paused');
-        statusText.textContent = 'চলছে (FLY)';
+        statusText.textContent = pausedElapsedMs >= T_SCENE2_START ? 'সিন 2 (SVG)' : 'চলছে (FLY)';
         sequenceStartPerf = performance.now() - pausedElapsedMs;
         flyStarted = false;
         rafId = requestAnimationFrame(tick);
@@ -906,13 +749,8 @@
       if (!flyStarted && elapsed < FLY_DURATION_MS) {
         flyStarted = true;
         map.flyTo({
-          center: SHALBAN_COORDS,
-          zoom: SHALBAN_ZOOM,
-          bearing: 0,
-          pitch: 0,
-          duration: Math.max(200, FLY_DURATION_MS - elapsed),
-          essential: true,
-          curve: 1.35,
+          center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM, bearing: 0, pitch: 0,
+          duration: Math.max(200, FLY_DURATION_MS - elapsed), essential: true, curve: 1.35,
           easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
         });
       }
@@ -920,54 +758,49 @@
       if (elapsed >= FLY_DURATION_MS && elapsed < T_INTRO_START) {
         const t = (elapsed - FLY_DURATION_MS) / 6000;
         const wave = Math.sin(Math.PI * t);
-        map.jumpTo({
-          center: SHALBAN_COORDS,
-          zoom: SHALBAN_ZOOM,
-          bearing: wave * 35,
-          pitch: easeInOutSine(Math.min(1, t * 1.4)) * 22
-        });
+        map.jumpTo({ center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM, bearing: wave * 35, pitch: easeInOutSine(Math.min(1, t * 1.4)) * 22 });
       }
 
-      if (elapsed >= T_INTRO_START && elapsed < T_BURST_START) {
-        if (!introTriggered) {
-          introTriggered = true;
-          showIntroGrid();
+      if (elapsed < T_SCENE2_START) {
+        resetScene2();
+        if (elapsed >= T_INTRO_START && elapsed < T_BURST_START) {
+          if (!introTriggered) { introTriggered = true; showIntroGrid(); }
+        } else if (elapsed >= T_BURST_START && elapsed < T_HALF_START) {
+          if (!burstTriggered) { burstTriggered = true; morphToManikBurst(); }
+        } else if (elapsed >= T_HALF_START && elapsed < T_LOCK_HALF_START) {
+          if (!halfTriggered) { halfTriggered = true; playHalfSnapZoomOut(); }
+        } else if (elapsed >= T_LOCK_HALF_START && elapsed < T_SCALE_01_START) {
+          if (!lockHalfTriggered) { lockHalfTriggered = true; lockHalfWithRef1AndMeta(); }
+        } else if (elapsed >= T_SCALE_01_START && elapsed < T_MAP_RETURN_START) {
+          if (!scale01Triggered) { scale01Triggered = true; playScale01Close(); }
+        } else if (elapsed >= T_MAP_RETURN_START) {
+          hideAllGridsToZero();
+          const postSec = (elapsed - T_MAP_RETURN_START) / 1000;
+          map.jumpTo({
+            center: SHALBAN_COORDS,
+            zoom: Math.max(12.2, SHALBAN_ZOOM - Math.min(3.6, postSec * 0.6)),
+            bearing: Math.sin(postSec * 0.5) * 18,
+            pitch: Math.min(28, 12 + postSec * 2.5)
+          });
         }
-      } else if (elapsed >= T_BURST_START && elapsed < T_HALF_START) {
-        if (!burstTriggered) {
-          burstTriggered = true;
-          morphToManikBurst();
-        }
-      } else if (elapsed >= T_HALF_START && elapsed < T_LOCK_HALF_START) {
-        if (!halfTriggered) {
-          halfTriggered = true;
-          playHalfSnapZoomOut();
-        }
-      } else if (elapsed >= T_LOCK_HALF_START && elapsed < T_SCALE_01_START) {
-        if (!lockHalfTriggered) {
-          lockHalfTriggered = true;
-          lockHalfWithRef1AndMeta();
-        }
-      } else if (elapsed >= T_SCALE_01_START && elapsed < T_MAP_RETURN_START) {
-        if (!scale01Triggered) {
-          scale01Triggered = true;
-          playScale01Close();
-        }
-      } else if (elapsed >= T_MAP_RETURN_START) {
+      } else {
+        // সিন 2: SVG গ্রিড সিকোয়েন্স
         hideAllGridsToZero();
-        const postSec = (elapsed - T_MAP_RETURN_START) / 1000;
-        const zoomOut = Math.max(12.2, SHALBAN_ZOOM - Math.min(3.6, postSec * 0.6));
-        const orbitBearing = Math.sin(postSec * 0.5) * 18;
-        map.jumpTo({
-          center: SHALBAN_COORDS,
-          zoom: zoomOut,
-          bearing: orbitBearing,
-          pitch: Math.min(28, 12 + postSec * 2.5)
-        });
+        statusText.textContent = 'সিন 2 (SVG)';
+        scene2Stage.classList.add('active');
+        cardTopManik.classList.add('show');
+
+        if (elapsed >= T_SCENE2_DUAL_MS) {
+          cardLeftLady.classList.add('show');
+          cardRightWoman.classList.add('show');
+        }
+        if (elapsed >= T_SCENE2_LIFT_MS) {
+          scene2Container.classList.add('lifted');
+        }
       }
 
       const labelStart = FLY_DURATION_MS + LABEL_DELAY_MS;
-      setMapLabelOpacity(elapsed >= labelStart ? Math.min(1, (elapsed - labelStart) / 500) : 0);
+      setMapLabelOpacity(elapsed < T_SCENE2_START && elapsed >= labelStart ? Math.min(1, (elapsed - labelStart) / 500) : 0);
 
       if (elapsed < TOTAL_DURATION_MS) {
         rafId = requestAnimationFrame(tick);
@@ -979,10 +812,9 @@
     }
 
     workArea.addEventListener('click', togglePlayPause);
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
-    });
-    restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(); });
+    window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); } });
+    restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
+    jumpScene2Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE2_START); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
