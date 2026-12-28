@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (Scene 2 SVG Grid)</title>
+  <title>শালবন বিহার - videoanimation4 (Scene 2 Grid Box SVG)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -249,7 +249,7 @@
     .ref2-frame-wrap.scale-01 .ref2-lock-title { transform: scale(10); }
 
     /* ==========================================================
-       সিন 2: SVG রেফারেন্স গ্রিড + manik01.png, lady.png, woman.png
+       সিন 2: Grid box copy.svg রেফারেন্স গ্রিড + পপ-ইন ট্রানজিশন
        ========================================================== */
     #scene2Stage {
       position: absolute;
@@ -257,7 +257,7 @@
       z-index: 60;
       pointer-events: none;
       opacity: 0;
-      background: rgba(7, 10, 18, 0.72);
+      background: rgba(7, 10, 18, 0.78);
       backdrop-filter: blur(4px);
       transition: opacity 0.35s ease;
     }
@@ -271,12 +271,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 22px;
+      gap: 24px;
       transform: translateY(0px);
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .scene2-container.lifted {
-      transform: translateY(-48px);
+      transform: translateY(-44px);
     }
 
     .svg-grid-card {
@@ -284,20 +284,40 @@
       width: 192px; /* ~2x2 ইঞ্চি রেফারেন্স গ্রিড স্কেল */
       height: 192px;
       opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 0.35s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: scale(0.25) translateY(18px);
+      transition:
+        opacity 0.28s ease-out,
+        transform 0.52s cubic-bezier(0.18, 1.35, 0.32, 1);
     }
-    .svg-grid-card.show {
+    .svg-grid-card.pop-in {
       opacity: 1;
-      transform: scale(1);
+      transform: scale(1) translateY(0px);
+    }
+
+    /* চার কোণে বর্ধিত গ্রিড লাইন (প্রথম সিনের মত) */
+    .svg-grid-card::before,
+    .svg-grid-card::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 3;
+      background: rgba(203, 213, 225, 0.75);
+    }
+    .svg-grid-card::before {
+      left: -26px; right: -26px; top: 0; height: 1.2px;
+      box-shadow: 0 192px 0 rgba(203, 213, 225, 0.75);
+    }
+    .svg-grid-card::after {
+      top: -26px; bottom: -26px; left: 0; width: 1.2px;
+      box-shadow: 192px 0 0 rgba(203, 213, 225, 0.75);
     }
 
     .svg-grid-card svg.ref-svg-overlay {
       position: absolute;
-      inset: -14px;
-      width: calc(100% + 28px);
-      height: calc(100% + 28px);
-      z-index: 3;
+      inset: -26px;
+      width: calc(100% + 52px);
+      height: calc(100% + 52px);
+      z-index: 4;
       pointer-events: none;
     }
 
@@ -307,30 +327,31 @@
       height: 100%;
       overflow: hidden;
       background: #141c28;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      z-index: 1;
+      border: 1.5px solid rgba(226, 232, 240, 0.9);
+      z-index: 2;
     }
     .svg-card-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 4.5s ease-out;
+      transform: scale(1.12);
+      transition: transform 3.8s ease-out;
     }
-    .svg-grid-card.show .svg-card-media img {
-      transform: scale(1.06);
+    .svg-grid-card.pop-in .svg-card-media img {
+      transform: scale(1);
     }
 
     .svg-card-tag {
       position: absolute;
       bottom: 6px;
       left: 6px;
-      z-index: 4;
+      z-index: 5;
       padding: 2px 7px;
       border-radius: 4px;
-      background: rgba(7, 10, 18, 0.82);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      color: #fef08a;
+      background: rgba(7, 10, 18, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      color: #facc15;
       font-family: 'Oswald', sans-serif;
       font-size: 10px;
       letter-spacing: 0.8px;
@@ -340,7 +361,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 28px;
+      gap: 32px;
     }
 
     /* ওয়ার্ক এরিয়ার বাইরে কন্ট্রোল */
@@ -420,19 +441,20 @@
       </div>
     </div>
 
-    <!-- সিন 2: SVG রেফারেন্স গ্রিড + manik01.png, lady.png, woman.png -->
+    <!-- সিন 2: Grid box copy.svg রেফারেন্স গ্রিড + manik01.png, lady.png, woman.png -->
     <div id="scene2Stage">
       <div id="scene2Container" class="scene2-container">
         <!-- উপরের 2x2 ইঞ্চি SVG গ্রিড: manik01.png -->
         <div id="cardTopManik" class="svg-grid-card">
-          <svg class="ref-svg-overlay" viewBox="0 0 220 220" fill="none">
-            <rect x="14" y="14" width="192" height="192" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-            <line x1="110" y1="0" x2="110" y2="220" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
-            <line x1="0" y1="110" x2="220" y2="110" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
-            <rect x="12" y="12" width="4" height="4" fill="#facc15" />
-            <rect x="204" y="12" width="4" height="4" fill="#facc15" />
-            <rect x="12" y="204" width="4" height="4" fill="#facc15" />
-            <rect x="204" y="204" width="4" height="4" fill="#facc15" />
+          <svg class="ref-svg-overlay" viewBox="0 0 244 244" fill="none">
+            <line x1="26" y1="0" x2="26" y2="244" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+            <line x1="218" y1="0" x2="218" y2="244" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+            <line x1="0" y1="26" x2="244" y2="26" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+            <line x1="0" y1="218" x2="244" y2="218" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+            <circle cx="26" cy="26" r="5" fill="#facc15" />
+            <circle cx="218" cy="26" r="5" fill="#facc15" />
+            <circle cx="26" cy="218" r="5" fill="#facc15" />
+            <circle cx="218" cy="218" r="5" fill="#facc15" />
           </svg>
           <div class="svg-card-media">
             <img src="manik01.png" alt="manik01" />
@@ -443,14 +465,15 @@
         <!-- নিচের দুটি সমান SVG গ্রিড: বামে lady.png, ডানে woman.png -->
         <div class="scene2-lower-row">
           <div id="cardLeftLady" class="svg-grid-card">
-            <svg class="ref-svg-overlay" viewBox="0 0 220 220" fill="none">
-              <rect x="14" y="14" width="192" height="192" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-              <line x1="110" y1="0" x2="110" y2="220" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
-              <line x1="0" y1="110" x2="220" y2="110" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
-              <rect x="12" y="12" width="4" height="4" fill="#facc15" />
-              <rect x="204" y="12" width="4" height="4" fill="#facc15" />
-              <rect x="12" y="204" width="4" height="4" fill="#facc15" />
-              <rect x="204" y="204" width="4" height="4" fill="#facc15" />
+            <svg class="ref-svg-overlay" viewBox="0 0 244 244" fill="none">
+              <line x1="26" y1="0" x2="26" y2="244" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+              <line x1="218" y1="0" x2="218" y2="244" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+              <line x1="0" y1="26" x2="244" y2="26" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+              <line x1="0" y1="218" x2="244" y2="218" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+              <circle cx="26" cy="26" r="5" fill="#facc15" />
+              <circle cx="218" cy="26" r="5" fill="#facc15" />
+              <circle cx="26" cy="218" r="5" fill="#facc15" />
+              <circle cx="218" cy="218" r="5" fill="#facc15" />
             </svg>
             <div class="svg-card-media">
               <img src="lady.png" alt="lady" />
@@ -459,14 +482,15 @@
           </div>
 
           <div id="cardRightWoman" class="svg-grid-card">
-            <svg class="ref-svg-overlay" viewBox="0 0 220 220" fill="none">
-              <rect x="14" y="14" width="192" height="192" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-              <line x1="110" y1="0" x2="110" y2="220" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
-              <line x1="0" y1="110" x2="220" y2="110" stroke="rgba(148,163,184,0.45)" stroke-width="1" stroke-dasharray="4 4" />
-              <rect x="12" y="12" width="4" height="4" fill="#facc15" />
-              <rect x="204" y="12" width="4" height="4" fill="#facc15" />
-              <rect x="12" y="204" width="4" height="4" fill="#facc15" />
-              <rect x="204" y="204" width="4" height="4" fill="#facc15" />
+            <svg class="ref-svg-overlay" viewBox="0 0 244 244" fill="none">
+              <line x1="26" y1="0" x2="26" y2="244" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+              <line x1="218" y1="0" x2="218" y2="244" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+              <line x1="0" y1="26" x2="244" y2="26" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+              <line x1="0" y1="218" x2="244" y2="218" stroke="rgba(148,163,184,0.85)" stroke-width="1.2" />
+              <circle cx="26" cy="26" r="5" fill="#facc15" />
+              <circle cx="218" cy="26" r="5" fill="#facc15" />
+              <circle cx="26" cy="218" r="5" fill="#facc15" />
+              <circle cx="218" cy="218" r="5" fill="#facc15" />
             </svg>
             <div class="svg-card-media">
               <img src="woman.png" alt="woman" />
@@ -490,7 +514,7 @@
   <div class="side-right">
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 00:44</span>
+      <span id="timeDisplay">00:00 / 00:46</span>
     </button>
   </div>
 
@@ -504,7 +528,7 @@
     const FLY_DURATION_MS = 4000;
     const LABEL_DELAY_MS = 3000;
 
-    // সিন 1 (0 - 32s) + সিন 2 (32 - 44s)
+    // সিন 1 (0 - 32s) + সিন 2 (32 - 46s)
     const T_INTRO_START      = 10000;
     const T_BURST_START      = 12000;
     const T_HALF_START       = 18000;
@@ -512,10 +536,11 @@
     const T_SCALE_01_START   = 25000;
     const T_MAP_RETURN_START = 26000;
 
-    const T_SCENE2_START     = 32000; // 32s: সিন 2 শুরু -> উপরে manik01.png
-    const T_SCENE2_DUAL_MS   = 37000; // 37s (5s পর): নিচে বামে lady.png ও ডানে woman.png
-    const T_SCENE2_LIFT_MS   = 42000; // 42s (5s পর): লিফট করে হালকা ওপরে উঠে নিচের দুটি গ্রিডে লক
-    const TOTAL_DURATION_MS  = 44000;
+    const T_SCENE2_START     = 32000; // 32s: manik01.png পপ-ইন
+    const T_SCENE2_LADY_MS   = 34500; // 34.5s: lady.png পপ-ইন
+    const T_SCENE2_WOMAN_MS  = 37000; // 37s: woman.png পপ-ইন
+    const T_SCENE2_LIFT_MS   = 42000; // 42s: লিফট করে হালকা ওপরে লক
+    const TOTAL_DURATION_MS  = 46000;
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -619,9 +644,9 @@
     function resetScene2() {
       scene2Stage.classList.remove('active');
       scene2Container.classList.remove('lifted');
-      cardTopManik.classList.remove('show');
-      cardLeftLady.classList.remove('show');
-      cardRightWoman.classList.remove('show');
+      cardTopManik.classList.remove('pop-in');
+      cardLeftLady.classList.remove('pop-in');
+      cardRightWoman.classList.remove('pop-in');
     }
 
     function showIntroGrid() {
@@ -697,8 +722,8 @@
     let introTriggered = false, burstTriggered = false, halfTriggered = false, lockHalfTriggered = false, scale01Triggered = false;
 
     function formatTime(ms) {
-      const sec = Math.min(44, Math.floor(ms / 1000));
-      return `00:${String(sec).padStart(2, '0')} / 00:44`;
+      const sec = Math.min(46, Math.floor(ms / 1000));
+      return `00:${String(sec).padStart(2, '0')} / 00:46`;
     }
 
     function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
@@ -784,19 +809,15 @@
           });
         }
       } else {
-        // সিন 2: SVG গ্রিড সিকোয়েন্স
+        // সিন 2: Grid box copy.svg পপ-ইন সিকোয়েন্স (manik01 -> lady -> woman -> lift)
         hideAllGridsToZero();
         statusText.textContent = 'সিন 2 (SVG)';
         scene2Stage.classList.add('active');
-        cardTopManik.classList.add('show');
+        cardTopManik.classList.add('pop-in');
 
-        if (elapsed >= T_SCENE2_DUAL_MS) {
-          cardLeftLady.classList.add('show');
-          cardRightWoman.classList.add('show');
-        }
-        if (elapsed >= T_SCENE2_LIFT_MS) {
-          scene2Container.classList.add('lifted');
-        }
+        if (elapsed >= T_SCENE2_LADY_MS) cardLeftLady.classList.add('pop-in');
+        if (elapsed >= T_SCENE2_WOMAN_MS) cardRightWoman.classList.add('pop-in');
+        if (elapsed >= T_SCENE2_LIFT_MS) scene2Container.classList.add('lifted');
       }
 
       const labelStart = FLY_DURATION_MS + LABEL_DELAY_MS;
