@@ -157,6 +157,7 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
+      overflow: visible;
     }
 
     .ref-arrow-pulse-ring {
@@ -195,41 +196,39 @@
       display: block;
     }
 
-    /* ব্যাকগ্রাউন্ড ও শেডিং ছাড়া আইসোমেট্রিক লেখা — Baloo Da 2, 20px */
-    .iso-text-mask {
+    /* ব্যাকগ্রাউন্ড ও শেডিং ছাড়া সাদা আইসোমেট্রিক লেখা — Baloo Da 2, 15px */
+    .iso-text-slot {
       position: absolute;
-      left: 50%;
+      left: calc(50% + 22px);
       top: 50%;
       transform: translateY(-50%);
-      height: 44px;
-      padding-left: 16px;
       display: flex;
       align-items: center;
-      overflow: hidden;
-      z-index: 2;
+      z-index: 4;
       pointer-events: none;
+      overflow: visible;
     }
 
     .iso-text-only {
       display: inline-block;
       white-space: nowrap;
       font-family: 'Baloo Da 2', sans-serif;
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.4px;
-      color: #fde047;
+      color: #ffffff;
       background: none;
       border: none;
       box-shadow: none;
       text-shadow: none;
       transform-origin: left center;
-      transform: translateX(-115%) perspective(320px) rotateY(-18deg) skewX(-14deg);
+      transform: translateX(-12px) perspective(420px) rotateX(18deg) rotateY(-16deg) skewX(-12deg);
       opacity: 0;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
 
     .ref-arrow-wrapper.show-label .iso-text-only {
-      transform: translateX(0) perspective(320px) rotateY(-18deg) skewX(-14deg);
+      transform: translateX(0) perspective(420px) rotateX(18deg) rotateY(-16deg) skewX(-12deg);
       opacity: 1;
     }
   </style>
@@ -310,12 +309,12 @@
       attributionControl: false
     });
 
-    // সাদা বৃত্তে অ্যারো মার্কার + ব্যাকগ্রাউন্ড ও শেডিং ছাড়া আইসোমেট্রিক লেখা
+    // সাদা বৃত্তে অ্যারো মার্কার + ব্যাকগ্রাউন্ড ও শেডিং ছাড়া সাদা আইসোমেট্রিক লেখা
     const refArrowWrapper = document.createElement('div');
     refArrowWrapper.className = 'ref-arrow-wrapper';
     refArrowWrapper.innerHTML = `
       <div class="ref-arrow-pulse-ring"></div>
-      <div class="iso-text-mask">
+      <div class="iso-text-slot">
         <span class="iso-text-only">শালবন বিহার</span>
       </div>
       <div class="ref-arrow-circle">
@@ -425,7 +424,6 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      // ১. বাংলাদেশ থেকে শালবন বিহারে ফ্লাই-জুম
       if (!flyStarted) {
         flyStarted = true;
         const remainingFly = Math.max(200, FLY_DURATION_MS - elapsed);
@@ -443,13 +441,11 @@
         }
       }
 
-      // ২. ফ্লাই-জুম শেষ হওয়ার পর টিল + রোটেশন + ব্যাক-রোটেশন (10s পর্যন্ত)
       if (elapsed >= FLY_DURATION_MS) {
         const postElapsed = elapsed - FLY_DURATION_MS;
         const postTotal = Math.max(1, ROT_WINDOW_MS - FLY_DURATION_MS);
         const t = Math.min(1, postElapsed / postTotal);
 
-        // 0 -> 1 -> 0 স্মুথ পেন্ডুলাম (রোটেশন ও ব্যাক-রোটেশন)
         const wave = Math.sin(Math.PI * t);
         const bearing = wave * 35;
         const pitch = easeInOutSine(Math.min(1, t * 1.4)) * 22;
@@ -462,7 +458,6 @@
         });
       }
 
-      // ৩. ফ্লাই-জুম শেষ হওয়ার 3 সেকেন্ড পর অ্যারো থেকে আইসোমেট্রিক লেখা
       if (elapsed >= FLY_DURATION_MS + LABEL_DELAY_MS) {
         refArrowWrapper.classList.add('show-label');
       } else {
