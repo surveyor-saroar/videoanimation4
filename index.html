@@ -207,15 +207,24 @@
       z-index: 6;
     }
 
+    /* 11s - 18s: ফুল বার্স্ট scale(1) */
     .ref2-media-box.burst {
       opacity: 1;
       transform: scale(1);
     }
 
-    .ref2-media-box.zero-close {
-      opacity: 0;
-      transform: scale(0);
-      transition: transform 0.28s ease-in, opacity 0.22s ease;
+    /* 18s - 25s: scale(0) -> scale(0.5) snap/burst ছোট হওয়া */
+    .ref2-media-box.burst-half {
+      opacity: 1;
+      transform: scale(0.5);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
+    }
+
+    /* 25s - 26s: scale(0.1) হয়ে ক্লোজ */
+    .ref2-media-box.scale-01 {
+      opacity: 0.2;
+      transform: scale(0.1);
+      transition: transform 0.35s ease-in, opacity 0.3s ease;
     }
 
     .ref2-media-box img {
@@ -227,8 +236,15 @@
       transition: transform 7s ease-out;
     }
 
+    /* 11s - 18s: হালকা জুম-ইন */
     .ref2-media-box.burst img {
       transform: scale(1.12);
+    }
+
+    /* 18s - 25s: হালকা Ken Burns জুম-আউট (1.12 -> 1.0) */
+    .ref2-media-box.ken-burns-out img {
+      transform: scale(1.0);
+      transition: transform 5s ease-out;
     }
 
     .manik-fallback {
@@ -253,7 +269,7 @@
       display: flex;
     }
 
-    /* চারটি কোণে হলুদ পিক্সেল (2x2 -> 1x1 রিটার্ন মোড) */
+    /* চারটি কোণে হলুদ পিক্সেল (2x2 -> 1.5x1.5) */
     .corner-pixel {
       position: absolute;
       width: 2px;
@@ -264,10 +280,10 @@
       transition: all 0.25s ease;
     }
 
-    .ref2-layer.pixel-1x1 .corner-pixel {
-      width: 1px;
-      height: 1px;
-      box-shadow: 0 0 0 1px #facc15, 0 0 5px rgba(250, 204, 21, 0.85);
+    .ref2-layer.pixel-1-5 .corner-pixel {
+      width: 1.5px;
+      height: 1.5px;
+      box-shadow: 0 0 0 1.5px #facc15, 0 0 6px rgba(250, 204, 21, 0.9);
     }
 
     .cp-tl { left: 19%; top: 26%; transform: translate(-50%, -50%); }
@@ -460,7 +476,7 @@
   <div class="side-right">
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 00:26</span>
+      <span id="timeDisplay">00:00 / 00:30</span>
     </button>
   </div>
 
@@ -474,13 +490,13 @@
     const FLY_DURATION_MS = 4000;
     const LABEL_DELAY_MS = 3000;
 
-    // নতুন টাইমলাইন (ms)
-    const T_INTRO_START   = 10000; // 10s: প্রথম 1s ref1Layer ক্রসহেয়ার গ্রিড ইন্ট্রো
-    const T_PHOTO_START   = 11000; // 11s: 7s সেন্টার গ্রিড বার্স্ট (ref2Layer + manik01.png + 2x2)
-    const T_PHOTO_END     = 18000; // 18s: রিটার্ন শুরু (4 কোণে 1x1 পিক্সেল)
-    const T_RETURN_1X1_END = 20000; // 20s: 2s রিটার্ন শেষ
-    const T_ZERO_CLOSE_END = 21000; // 21s: সেন্টার পজিশনে 0 পপ ফ্রেম ক্লোজ -> ম্যাপে ফিরে যাওয়া
-    const TOTAL_DURATION_MS = 26000;
+    // টাইমলাইন (ms)
+    const T_INTRO_START     = 10000; // 10s: 1s ক্রসহেয়ার গ্রিড ইন্ট্রো (ref1Layer)
+    const T_BURST_START     = 11000; // 11s: 7s সেন্টার গ্রিড বার্স্ট (ref2Layer + manik01.png + 2x2)
+    const T_HALF_START      = 18000; // 18s: ref1 সরে গিয়ে 1.5x1.5 পিক্সেল + scale(0)->scale(0.5) snap/burst
+    const T_HALF_END        = 25000; // 20s-25s (5s): হালকা Ken Burns জুম-আউট হয়ে থাকা
+    const T_SCALE_01_END    = 26000; // 25s-26s: scale(0.1) হয়ে ক্লোজ -> ম্যাপে অটো ফিরে যাওয়া
+    const TOTAL_DURATION_MS = 30000;
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -641,8 +657,8 @@
     });
 
     function showIntroGrid() {
-      ref2MediaBox.classList.remove('burst', 'zero-close');
-      ref2Layer.classList.remove('show', 'pixel-1x1');
+      ref2MediaBox.classList.remove('burst', 'burst-half', 'scale-01', 'ken-burns-out');
+      ref2Layer.classList.remove('show', 'pixel-1-5');
       gridStage.classList.add('active');
       ref1Layer.classList.add('show');
     }
@@ -651,24 +667,35 @@
       gridStage.classList.add('active');
       ref1Layer.classList.add('show');
       ref2Layer.classList.add('show');
-      ref2Layer.classList.remove('pixel-1x1');
-      ref2MediaBox.classList.remove('zero-close', 'burst');
+      ref2Layer.classList.remove('pixel-1-5');
+      ref2MediaBox.classList.remove('burst-half', 'scale-01', 'ken-burns-out', 'burst');
       void ref2MediaBox.offsetWidth;
       ref2MediaBox.classList.add('burst');
     }
 
-    function returnPixel1x1() {
+    function playHalfSnapZoomOut() {
       gridStage.classList.add('active');
-      ref1Layer.classList.remove('show');
-      ref2Layer.classList.add('show', 'pixel-1x1');
-      ref2MediaBox.classList.remove('burst');
-      ref2MediaBox.classList.add('zero-close');
+      ref1Layer.classList.remove('show'); // ক্রসহেয়ার গ্রিড ইন্ট্রো সরে যাবে
+      ref2Layer.classList.add('show', 'pixel-1-5'); // ৪ কোণে 1.5x1.5 হলুদ পিক্সেল
+      ref2MediaBox.classList.remove('burst', 'scale-01', 'burst-half', 'ken-burns-out');
+      // scale(0) থেকে snap করে scale(0.5) + Ken Burns জুম-আউট
+      ref2MediaBox.style.transform = 'scale(0)';
+      ref2MediaBox.style.opacity = '0';
+      void ref2MediaBox.offsetWidth;
+      ref2MediaBox.style.transform = '';
+      ref2MediaBox.style.opacity = '';
+      ref2MediaBox.classList.add('burst-half', 'ken-burns-out');
+    }
+
+    function playScale01Close() {
+      ref2MediaBox.classList.remove('burst', 'burst-half');
+      ref2MediaBox.classList.add('scale-01');
     }
 
     function hideAllGrids() {
-      ref2MediaBox.classList.remove('burst', 'zero-close');
+      ref2MediaBox.classList.remove('burst', 'burst-half', 'scale-01', 'ken-burns-out');
       ref1Layer.classList.remove('show');
-      ref2Layer.classList.remove('show', 'pixel-1x1');
+      ref2Layer.classList.remove('show', 'pixel-1-5');
       gridStage.classList.remove('active');
     }
 
@@ -679,13 +706,13 @@
     let flyStarted = false;
     let secondFlyStarted = false;
     let introTriggered = false;
-    let photoTriggered = false;
-    let returnTriggered = false;
-    let closeTriggered = false;
+    let burstTriggered = false;
+    let halfTriggered = false;
+    let scale01Triggered = false;
 
     function formatTime(ms) {
-      const sec = Math.min(26, Math.floor(ms / 1000));
-      return `00:${String(sec).padStart(2, '0')} / 00:26`;
+      const sec = Math.min(30, Math.floor(ms / 1000));
+      return `00:${String(sec).padStart(2, '0')} / 00:30`;
     }
 
     function easeInOutSine(t) {
@@ -697,13 +724,13 @@
       map.stop();
       pausedElapsedMs = 0;
       sequenceStartPerf = performance.now();
-      flyStarted = secondFlyStarted = introTriggered = photoTriggered = returnTriggered = closeTriggered = false;
+      flyStarted = secondFlyStarted = introTriggered = burstTriggered = halfTriggered = scale01Triggered = false;
       isPaused = false;
       statusIndicator.classList.remove('paused');
       statusText.textContent = 'চলছে (FLY)';
       setMapLabelOpacity(0);
       hideAllGrids();
-      timeDisplay.textContent = '00:00 / 00:26';
+      timeDisplay.textContent = '00:00 / 00:30';
       map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
       rafId = requestAnimationFrame(tick);
     }
@@ -759,30 +786,29 @@
         });
       }
 
-      if (elapsed >= T_INTRO_START && elapsed < T_PHOTO_START) {
+      if (elapsed >= T_INTRO_START && elapsed < T_BURST_START) {
         if (!introTriggered) {
           introTriggered = true;
           showIntroGrid();
         }
-      } else if (elapsed >= T_PHOTO_START && elapsed < T_PHOTO_END) {
-        if (!photoTriggered) {
-          photoTriggered = true;
+      } else if (elapsed >= T_BURST_START && elapsed < T_HALF_START) {
+        if (!burstTriggered) {
+          burstTriggered = true;
           playManikBurst();
         }
-      } else if (elapsed >= T_PHOTO_END && elapsed < T_RETURN_1X1_END) {
-        if (!returnTriggered) {
-          returnTriggered = true;
-          returnPixel1x1();
+      } else if (elapsed >= T_HALF_START && elapsed < T_HALF_END) {
+        if (!halfTriggered) {
+          halfTriggered = true;
+          playHalfSnapZoomOut();
         }
-      } else if (elapsed >= T_RETURN_1X1_END && elapsed < T_ZERO_CLOSE_END) {
-        if (!closeTriggered) {
-          closeTriggered = true;
-          ref2MediaBox.classList.add('zero-close');
-          ref1Layer.classList.remove('show');
+      } else if (elapsed >= T_HALF_END && elapsed < T_SCALE_01_END) {
+        if (!scale01Triggered) {
+          scale01Triggered = true;
+          playScale01Close();
         }
-      } else {
+      } else if (elapsed >= T_SCALE_01_END) {
         hideAllGrids();
-        if (elapsed >= T_ZERO_CLOSE_END && !secondFlyStarted) {
+        if (!secondFlyStarted) {
           secondFlyStarted = true;
           map.jumpTo({ center: BANGLADESH_CENTER, zoom: 8.5, bearing: 0, pitch: 0 });
           map.flyTo({
@@ -790,7 +816,7 @@
             zoom: SHALBAN_ZOOM,
             bearing: -12,
             pitch: 18,
-            duration: 4500,
+            duration: 3800,
             essential: true,
             curve: 1.35,
             easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
