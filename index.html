@@ -60,7 +60,7 @@
       pointer-events: none;
     }
 
-    /* স্বচ্ছ গ্রিড স্টেজ (index (8).html থেকে সংগৃহীত) */
+    /* স্বচ্ছ গ্রিড স্টেজ */
     #gridStage {
       position: absolute;
       inset: 0;
@@ -76,7 +76,7 @@
       opacity: 1;
     }
 
-    /* ref1Layer — ক্রসহেয়ার গ্রিড ইন্ট্রো */
+    /* ১. ref1Layer — ক্রসহেয়ার গ্রিড ইন্ট্রো */
     .ref1-layer {
       position: absolute;
       inset: 0;
@@ -157,7 +157,7 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
-    /* ref2Layer — গ্রিড বক্স + 4 কোণে 2x2 হলুদ পিক্সেল + manik01.png অ্যানিমেশন */
+    /* ২. ref2Layer — সেন্টার গ্রিড বার্স্ট + manik01.png */
     .ref2-layer {
       position: absolute;
       inset: 0;
@@ -212,6 +212,12 @@
       transform: scale(1);
     }
 
+    .ref2-media-box.zero-close {
+      opacity: 0;
+      transform: scale(0);
+      transition: transform 0.28s ease-in, opacity 0.22s ease;
+    }
+
     .ref2-media-box img {
       width: 100%;
       height: 100%;
@@ -247,7 +253,7 @@
       display: flex;
     }
 
-    /* চারটি কোণে হলুদ ২×২ পিক্সেল */
+    /* চারটি কোণে হলুদ পিক্সেল (2x2 -> 1x1 রিটার্ন মোড) */
     .corner-pixel {
       position: absolute;
       width: 2px;
@@ -255,7 +261,15 @@
       background: #facc15;
       box-shadow: 0 0 0 2px #facc15, 0 0 8px rgba(250, 204, 21, 0.95);
       z-index: 12;
+      transition: all 0.25s ease;
     }
+
+    .ref2-layer.pixel-1x1 .corner-pixel {
+      width: 1px;
+      height: 1px;
+      box-shadow: 0 0 0 1px #facc15, 0 0 5px rgba(250, 204, 21, 0.85);
+    }
+
     .cp-tl { left: 19%; top: 26%; transform: translate(-50%, -50%); }
     .cp-tr { right: 19%; top: 26%; transform: translate(50%, -50%); }
     .cp-bl { left: 19%; bottom: 26%; transform: translate(-50%, 50%); }
@@ -460,11 +474,12 @@
     const FLY_DURATION_MS = 4000;
     const LABEL_DELAY_MS = 3000;
 
-    // 12s: ক্রসহেয়ার গ্রিড ইন্ট্রো -> 13s-20s: manik01.png অ্যানিমেশন -> 20s-21s: ক্রসহেয়ার গ্রিড -> 21s+: ম্যাপ
-    const T_INTRO_START = 12000;
-    const T_PHOTO_START = 13000;
-    const T_PHOTO_END   = 20000;
-    const T_OUTRO_END   = 21000;
+    // নতুন টাইমলাইন (ms)
+    const T_INTRO_START   = 10000; // 10s: প্রথম 1s ref1Layer ক্রসহেয়ার গ্রিড ইন্ট্রো
+    const T_PHOTO_START   = 11000; // 11s: 7s সেন্টার গ্রিড বার্স্ট (ref2Layer + manik01.png + 2x2)
+    const T_PHOTO_END     = 18000; // 18s: রিটার্ন শুরু (4 কোণে 1x1 পিক্সেল)
+    const T_RETURN_1X1_END = 20000; // 20s: 2s রিটার্ন শেষ
+    const T_ZERO_CLOSE_END = 21000; // 21s: সেন্টার পজিশনে 0 পপ ফ্রেম ক্লোজ -> ম্যাপে ফিরে যাওয়া
     const TOTAL_DURATION_MS = 26000;
 
     const map = new maplibregl.Map({
@@ -570,6 +585,7 @@
               id: 'bgd-border-line',
               type: 'line',
               source: 'bgd-border',
+              layout: { 'line-join': 'round', 'line-cap': 'round' },
               paint: { 'line-color': '#f5b942', 'line-width': 1.2, 'line-opacity': 0.75 }
             });
           }
@@ -625,25 +641,34 @@
     });
 
     function showIntroGrid() {
-      ref2MediaBox.classList.remove('burst');
-      ref2Layer.classList.remove('show');
+      ref2MediaBox.classList.remove('burst', 'zero-close');
+      ref2Layer.classList.remove('show', 'pixel-1x1');
       gridStage.classList.add('active');
       ref1Layer.classList.add('show');
     }
 
-    function playManikWithIntroGrid() {
+    function playManikBurst() {
       gridStage.classList.add('active');
       ref1Layer.classList.add('show');
       ref2Layer.classList.add('show');
-      ref2MediaBox.classList.remove('burst');
+      ref2Layer.classList.remove('pixel-1x1');
+      ref2MediaBox.classList.remove('zero-close', 'burst');
       void ref2MediaBox.offsetWidth;
       ref2MediaBox.classList.add('burst');
     }
 
-    function hideAllGrids() {
-      ref2MediaBox.classList.remove('burst');
+    function returnPixel1x1() {
+      gridStage.classList.add('active');
       ref1Layer.classList.remove('show');
-      ref2Layer.classList.remove('show');
+      ref2Layer.classList.add('show', 'pixel-1x1');
+      ref2MediaBox.classList.remove('burst');
+      ref2MediaBox.classList.add('zero-close');
+    }
+
+    function hideAllGrids() {
+      ref2MediaBox.classList.remove('burst', 'zero-close');
+      ref1Layer.classList.remove('show');
+      ref2Layer.classList.remove('show', 'pixel-1x1');
       gridStage.classList.remove('active');
     }
 
@@ -653,9 +678,10 @@
     let pausedElapsedMs = 0;
     let flyStarted = false;
     let secondFlyStarted = false;
-    let photoTriggered = false;
     let introTriggered = false;
-    let outroTriggered = false;
+    let photoTriggered = false;
+    let returnTriggered = false;
+    let closeTriggered = false;
 
     function formatTime(ms) {
       const sec = Math.min(26, Math.floor(ms / 1000));
@@ -671,7 +697,7 @@
       map.stop();
       pausedElapsedMs = 0;
       sequenceStartPerf = performance.now();
-      flyStarted = secondFlyStarted = photoTriggered = introTriggered = outroTriggered = false;
+      flyStarted = secondFlyStarted = introTriggered = photoTriggered = returnTriggered = closeTriggered = false;
       isPaused = false;
       statusIndicator.classList.remove('paused');
       statusText.textContent = 'চলছে (FLY)';
@@ -722,7 +748,7 @@
         });
       }
 
-      if (elapsed >= FLY_DURATION_MS && elapsed < 10000) {
+      if (elapsed >= FLY_DURATION_MS && elapsed < T_INTRO_START) {
         const t = (elapsed - FLY_DURATION_MS) / 6000;
         const wave = Math.sin(Math.PI * t);
         map.jumpTo({
@@ -741,16 +767,22 @@
       } else if (elapsed >= T_PHOTO_START && elapsed < T_PHOTO_END) {
         if (!photoTriggered) {
           photoTriggered = true;
-          playManikWithIntroGrid();
+          playManikBurst();
         }
-      } else if (elapsed >= T_PHOTO_END && elapsed < T_OUTRO_END) {
-        if (!outroTriggered) {
-          outroTriggered = true;
-          showIntroGrid();
+      } else if (elapsed >= T_PHOTO_END && elapsed < T_RETURN_1X1_END) {
+        if (!returnTriggered) {
+          returnTriggered = true;
+          returnPixel1x1();
+        }
+      } else if (elapsed >= T_RETURN_1X1_END && elapsed < T_ZERO_CLOSE_END) {
+        if (!closeTriggered) {
+          closeTriggered = true;
+          ref2MediaBox.classList.add('zero-close');
+          ref1Layer.classList.remove('show');
         }
       } else {
         hideAllGrids();
-        if (elapsed >= T_OUTRO_END && !secondFlyStarted) {
+        if (elapsed >= T_ZERO_CLOSE_END && !secondFlyStarted) {
           secondFlyStarted = true;
           map.jumpTo({ center: BANGLADESH_CENTER, zoom: 8.5, bearing: 0, pitch: 0 });
           map.flyTo({
