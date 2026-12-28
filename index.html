@@ -68,12 +68,20 @@
       background: transparent;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transform: scale(1);
+      transform-origin: center center;
+      transition: opacity 0.25s ease, transform 0.35s ease;
       font-family: 'Oswald', 'Baloo Da 2', sans-serif;
     }
 
     #gridStage.active {
       opacity: 1;
+      transform: scale(1);
+    }
+
+    #gridStage.stage-zero {
+      opacity: 0;
+      transform: scale(0);
     }
 
     /* ১. ref1Layer — ক্রসহেয়ার গ্রিড ইন্ট্রো */
@@ -81,11 +89,15 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.16s ease;
     }
 
     .ref1-layer.show {
       opacity: 1;
+    }
+
+    .ref1-layer.backdrop-dim {
+      opacity: 0.42;
     }
 
     .ref1-v {
@@ -176,6 +188,17 @@
       transform-origin: center center;
       transform: scale(1);
       transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    .ref2-frame-wrap.morph-in {
+      transform: scale(1.06);
+      animation: ref2MorphSettle 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes ref2MorphSettle {
+      0% { transform: scale(0.92); filter: blur(2px); }
+      60% { transform: scale(1.03); filter: blur(0px); }
+      100% { transform: scale(1); filter: blur(0px); }
     }
 
     .ref2-frame-wrap.scale-half {
@@ -340,7 +363,7 @@
       transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* লকড WILL ও শালবন বিহার লেবেল (ref2-frame-wrap-এর ভেতরে) */
+    /* লকড WILL ও শালবন বিহার লেবেল */
     .ref2-lock-will {
       position: absolute;
       top: calc(26% - 28px);
@@ -581,14 +604,14 @@
     const FLY_DURATION_MS = 4000;
     const LABEL_DELAY_MS = 3000;
 
-    // টাইমলাইন (ms)
-    const T_INTRO_START     = 10000; // 10s - 11s: ref1Layer ক্রসহেয়ার গ্রিড ইন্ট্রো
-    const T_BURST_START     = 11000; // 11s - 18s: ref2Layer + manik01.png + 2x2 (scale 1)
-    const T_HALF_START      = 18000; // 18s - 20s: ref1 সরে গিয়ে 1.5x1.5 + scale(0)->scale(0.5) snap/burst + Ken Burns zoom-out
-    const T_LOCK_HALF_START = 20000; // 20s - 25s: scale(0.5) + 2x2 লক + WILL ও শালবন বিহার লক + Ken Burns zoom-out
-    const T_SCALE_01_START  = 25000; // 25s - 26s: scale(0.1) হয়ে ক্লোজ
-    const T_MAP_RETURN_START = 26000; // 26s+: ম্যাপে অটো ফিরে যাওয়া (জুম-আউট ও অরবিট/ফ্লাই)
-    const TOTAL_DURATION_MS = 32000;
+    // আপডেটেড টাইমলাইন (ms)
+    const T_INTRO_START      = 10000; // 10s - 12s (2s): ref1Layer ক্রসহেয়ার গ্রিড ইন্ট্রো
+    const T_BURST_START      = 12000; // 12s - 18s: ref1 থেকে ref2 সেন্টার গ্রিড বার্স্ট + scale(1) মরফিং
+    const T_HALF_START       = 18000; // 18s - 20s (2s): 1.5x1.5 পিক্সেল + scale(0)->scale(0.5) snap/burst + Ken Burns zoom-out
+    const T_LOCK_HALF_START  = 20000; // 20s - 25s (5s): scale(0.5) + ref1 ব্যাকড্রপ + 2x2 লক + WILL ও শালবন বিহার লক
+    const T_SCALE_01_START   = 25000; // 25s - 26s (1s): scale(0.1) হয়ে ক্লোজ
+    const T_MAP_RETURN_START = 26000; // 26s+: গ্রিডসহ স্কেল 0 হয়ে ম্যাপে অটো ফিরে যাওয়া
+    const TOTAL_DURATION_MS  = 32000;
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -750,29 +773,35 @@
     });
 
     function showIntroGrid() {
-      ref2FrameWrap.classList.remove('scale-half', 'scale-01');
+      gridStage.classList.remove('stage-zero');
+      ref2FrameWrap.classList.remove('scale-half', 'scale-01', 'morph-in');
       ref2MediaBox.classList.remove('burst', 'burst-half', 'scale-01', 'ken-burns-out');
       ref2Layer.classList.remove('show', 'pixel-1-5', 'pixel-2-2', 'locked-meta');
+      ref1Layer.classList.remove('backdrop-dim');
       gridStage.classList.add('active');
       ref1Layer.classList.add('show');
     }
 
-    function playManikBurst() {
+    function morphToManikBurst() {
+      gridStage.classList.remove('stage-zero');
       gridStage.classList.add('active');
-      ref1Layer.classList.add('show');
+      ref1Layer.classList.remove('show', 'backdrop-dim');
       ref2Layer.classList.add('show', 'pixel-2-2');
       ref2Layer.classList.remove('pixel-1-5', 'locked-meta');
-      ref2FrameWrap.classList.remove('scale-half', 'scale-01');
+      ref2FrameWrap.classList.remove('scale-half', 'scale-01', 'morph-in');
+      void ref2FrameWrap.offsetWidth;
+      ref2FrameWrap.classList.add('morph-in');
       ref2MediaBox.classList.remove('burst-half', 'scale-01', 'ken-burns-out', 'burst');
       void ref2MediaBox.offsetWidth;
       ref2MediaBox.classList.add('burst');
     }
 
     function playHalfSnapZoomOut() {
+      gridStage.classList.remove('stage-zero');
       gridStage.classList.add('active');
-      ref1Layer.classList.remove('show');
+      ref1Layer.classList.remove('show', 'backdrop-dim');
       ref2Layer.classList.add('show', 'pixel-1-5');
-      ref2Layer.classList.remove('pixel-2-2', 'locked-meta');
+      ref2Layer.classList.remove('pixel-2-2', 'locked-meta', 'morph-in');
       ref2FrameWrap.classList.remove('scale-01');
       ref2FrameWrap.style.transform = 'scale(0)';
       void ref2FrameWrap.offsetWidth;
@@ -782,9 +811,10 @@
       ref2MediaBox.classList.add('burst-half', 'ken-burns-out');
     }
 
-    function lockHalfWithMeta() {
+    function lockHalfWithRef1AndMeta() {
+      gridStage.classList.remove('stage-zero');
       gridStage.classList.add('active');
-      ref1Layer.classList.remove('show');
+      ref1Layer.classList.add('show', 'backdrop-dim');
       ref2Layer.classList.add('show', 'pixel-2-2', 'locked-meta');
       ref2Layer.classList.remove('pixel-1-5');
       ref2FrameWrap.classList.remove('scale-01');
@@ -793,6 +823,7 @@
     }
 
     function playScale01Close() {
+      ref1Layer.classList.remove('backdrop-dim');
       ref2Layer.classList.remove('locked-meta');
       ref2FrameWrap.classList.remove('scale-half');
       ref2FrameWrap.classList.add('scale-01');
@@ -800,13 +831,14 @@
       ref2MediaBox.classList.add('scale-01');
     }
 
-    function hideAllGrids() {
-      ref2FrameWrap.classList.remove('scale-half', 'scale-01');
+    function hideAllGridsToZero() {
+      ref2FrameWrap.classList.remove('scale-half', 'scale-01', 'morph-in');
       ref2FrameWrap.style.transform = '';
       ref2MediaBox.classList.remove('burst', 'burst-half', 'scale-01', 'ken-burns-out');
-      ref1Layer.classList.remove('show');
+      ref1Layer.classList.remove('show', 'backdrop-dim');
       ref2Layer.classList.remove('show', 'pixel-1-5', 'pixel-2-2', 'locked-meta');
       gridStage.classList.remove('active');
+      gridStage.classList.add('stage-zero');
     }
 
     let rafId = null;
@@ -839,7 +871,8 @@
       statusIndicator.classList.remove('paused');
       statusText.textContent = 'চলছে (FLY)';
       setMapLabelOpacity(0);
-      hideAllGrids();
+      hideAllGridsToZero();
+      gridStage.classList.remove('stage-zero');
       timeDisplay.textContent = '00:00 / 00:32';
       map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
       rafId = requestAnimationFrame(tick);
@@ -903,7 +936,7 @@
       } else if (elapsed >= T_BURST_START && elapsed < T_HALF_START) {
         if (!burstTriggered) {
           burstTriggered = true;
-          playManikBurst();
+          morphToManikBurst();
         }
       } else if (elapsed >= T_HALF_START && elapsed < T_LOCK_HALF_START) {
         if (!halfTriggered) {
@@ -913,7 +946,7 @@
       } else if (elapsed >= T_LOCK_HALF_START && elapsed < T_SCALE_01_START) {
         if (!lockHalfTriggered) {
           lockHalfTriggered = true;
-          lockHalfWithMeta();
+          lockHalfWithRef1AndMeta();
         }
       } else if (elapsed >= T_SCALE_01_START && elapsed < T_MAP_RETURN_START) {
         if (!scale01Triggered) {
@@ -921,7 +954,7 @@
           playScale01Close();
         }
       } else if (elapsed >= T_MAP_RETURN_START) {
-        hideAllGrids();
+        hideAllGridsToZero();
         const postSec = (elapsed - T_MAP_RETURN_START) / 1000;
         const zoomOut = Math.max(12.2, SHALBAN_ZOOM - Math.min(3.6, postSec * 0.6));
         const orbitBearing = Math.sin(postSec * 0.5) * 18;
