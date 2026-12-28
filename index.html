@@ -211,6 +211,58 @@
       color: #facc15;
     }
 
+    /* সেন্টারে manik01.png স্লট (12s থেকে 7 সেকেন্ড পর্যন্ত) */
+    .center-photo-slot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.94);
+      width: min(56vw, 390px);
+      aspect-ratio: 4 / 3;
+      z-index: 22;
+      opacity: 0;
+      pointer-events: none;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(15, 23, 42, 0.92);
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .center-photo-slot.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .center-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .center-photo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fde047;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .center-photo-slot.missing img {
+      display: none;
+    }
+
+    .center-photo-slot.missing .center-photo-fallback {
+      display: flex;
+    }
+
     /* হরিজনটাল ব্যানার: উপরে ডানে হলুদ ডটের বরাবর "কোটবাড়ী" */
     .kotbari-banner {
       position: fixed;
@@ -403,6 +455,12 @@
         </div>
       </div>
     </div>
+
+    <!-- সেন্টারে manik01.png (12s থেকে 7 সেকেন্ড পর্যন্ত) -->
+    <div id="centerPhotoSlot" class="center-photo-slot">
+      <img id="manikPhoto" src="manik01.png" alt="manik01" />
+      <div class="center-photo-fallback">manik01.png (রিপোজিটরির রুটে রাখুন)</div>
+    </div>
   </div>
 
   <!-- উপরে ডানে হলুদ ডটের বরাবর হরিজনটাল "কোটবাড়ী" -->
@@ -426,7 +484,7 @@
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
       <span class="time-label">টোটাল টাইম</span>
-      <span id="timeDisplay" class="time-value">00:00 / 00:12</span>
+      <span id="timeDisplay" class="time-value">00:00 / 00:26</span>
     </button>
   </div>
 
@@ -440,7 +498,13 @@
 
     const FLY_DURATION_MS = 4000;
     const LABEL_DELAY_MS = 3000;
-    const TOTAL_DURATION_MS = 12000;
+
+    // নতুন টাইমলাইন (ms)
+    const GRID_12S_START = 12000;      // 12s: ref1Layer + ref2Layer + manik01.png শুরু
+    const PHOTO_END_MS = 19000;        // 19s: 7s পর manik01.png শেষ
+    const RE_GRID_END_MS = 20000;      // 19s - 20s: আবার ref1Layer ক্রসহেয়ার সেন্টারে
+    const RE_MAP_START_MS = 20000;     // 20s (1s পর): ম্যাপে পুনরায় অ্যানিমেশন চালু
+    const TOTAL_DURATION_MS = 26000;
 
     const mapStyle = {
       version: 8,
@@ -591,13 +655,18 @@
     const gridStage = document.getElementById('gridStage');
     const ref1Layer = document.getElementById('ref1Layer');
     const ref2Layer = document.getElementById('ref2Layer');
+    const centerPhotoSlot = document.getElementById('centerPhotoSlot');
+    const manikPhoto = document.getElementById('manikPhoto');
     const kotbariBanner = document.getElementById('kotbariBanner');
     const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
     const restartBtn = document.getElementById('restartBtn');
     const timeDisplay = document.getElementById('timeDisplay');
 
-    // রেফারেন্স অনুযায়ী গ্রিড ফাংশনসমূহ
+    manikPhoto.addEventListener('error', () => {
+      centerPhotoSlot.classList.add('missing');
+    });
+
     function showIntroGrid() {
       gridStage.classList.add('active');
       ref1Layer.classList.add('show');
@@ -621,10 +690,11 @@
     let sequenceStartPerf = 0;
     let pausedElapsedMs = 0;
     let flyStarted = false;
+    let secondFlyStarted = false;
 
     function formatTime(ms) {
-      const sec = Math.min(12, Math.floor(ms / 1000));
-      return `00:${String(sec).padStart(2, '0')} / 00:12`;
+      const sec = Math.min(26, Math.floor(ms / 1000));
+      return `00:${String(sec).padStart(2, '0')} / 00:26`;
     }
 
     function easeInOutSine(t) {
@@ -637,13 +707,15 @@
       pausedElapsedMs = 0;
       sequenceStartPerf = performance.now();
       flyStarted = false;
+      secondFlyStarted = false;
       isPaused = false;
       statusIndicator.classList.remove('paused');
       statusText.textContent = 'চলছে (FLY)';
       setMapLabelOpacity(0);
       hideAllGrids();
+      centerPhotoSlot.classList.remove('show');
       kotbariBanner.classList.remove('show');
-      timeDisplay.textContent = '00:00 / 00:12';
+      timeDisplay.textContent = '00:00 / 00:26';
 
       map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
       rafId = requestAnimationFrame(tick);
@@ -664,6 +736,7 @@
         statusText.textContent = 'চলছে (FLY)';
         sequenceStartPerf = performance.now() - pausedElapsedMs;
         flyStarted = false;
+        secondFlyStarted = false;
         rafId = requestAnimationFrame(tick);
       }
     }
@@ -674,6 +747,7 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
+      // 0 - 4s: প্রথম ফ্লাই-জুম
       if (!flyStarted && elapsed < FLY_DURATION_MS) {
         flyStarted = true;
         map.flyTo({
@@ -688,6 +762,7 @@
         });
       }
 
+      // 4s - 10s: রোটেশন ও ব্যাক-রোটেশন
       if (elapsed >= FLY_DURATION_MS && elapsed < 10000) {
         const t = (elapsed - FLY_DURATION_MS) / 6000;
         const wave = Math.sin(Math.PI * t);
@@ -699,18 +774,40 @@
         });
       }
 
-      // 0 - 1s: শুধু ref1Layer; 1 - 2s: ref1Layer + ref2Layer; 2s+: গ্রিড বন্ধ, কোটবাড়ী ব্যানার চালু
-      if (elapsed < 1000) {
-        showIntroGrid();
-      } else if (elapsed < 2000) {
+      // 12s - 19s: ref1Layer + ref2Layer + সেন্টারে manik01.png (7s)
+      if (elapsed >= GRID_12S_START && elapsed < PHOTO_END_MS) {
         playVideoWithIntroGrid();
-      } else {
+        centerPhotoSlot.classList.add('show');
+      }
+      // 19s - 20s: আবার ref1Layer ক্রসহেয়ার সেন্টারে
+      else if (elapsed >= PHOTO_END_MS && elapsed < RE_GRID_END_MS) {
+        centerPhotoSlot.classList.remove('show');
+        showIntroGrid();
+      }
+      // 20s+: গ্রিড বন্ধ, ম্যাপে পুনরায় অ্যানিমেশন চালু
+      else {
+        centerPhotoSlot.classList.remove('show');
         hideAllGrids();
+
+        if (elapsed >= RE_MAP_START_MS && !secondFlyStarted) {
+          secondFlyStarted = true;
+          map.jumpTo({ center: BANGLADESH_CENTER, zoom: 8.5, bearing: 0, pitch: 0 });
+          map.flyTo({
+            center: SHALBAN_COORDS,
+            zoom: SHALBAN_ZOOM,
+            bearing: -12,
+            pitch: 18,
+            duration: 4500,
+            essential: true,
+            curve: 1.35,
+            easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+          });
+        }
       }
 
       const labelStart = FLY_DURATION_MS + LABEL_DELAY_MS;
       setMapLabelOpacity(elapsed >= labelStart ? Math.min(1, (elapsed - labelStart) / 500) : 0);
-      kotbariBanner.classList.toggle('show', elapsed >= 2000);
+      kotbariBanner.classList.toggle('show', elapsed >= 12000);
 
       if (elapsed < TOTAL_DURATION_MS) {
         rafId = requestAnimationFrame(tick);
