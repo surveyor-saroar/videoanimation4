@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh Map - videoanimation4</title>
+
+  <!-- MapLibre GL JS v4.7.1 CSS -->
+  <link
+    href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #1b222c;
+    }
+
+    #map {
+      width: 100vw;
+      height: 100vh;
+      background-color: #1b222c;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- MapLibre GL JS v4.7.1 JS -->
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    // বাংলাদেশের আনুমানিক কেন্দ্র ও জুম (ভিডিও অ্যানিমেশনের জন্য সুবিধামতো পরিবর্তন করতে পারেন)
+    const BANGLADESH_CENTER = [90.3563, 23.685];
+    const INITIAL_ZOOM = 6.3;
+
+    // ম্যাপ স্টাইল (version: 8, raster style)
+    const mapStyle = {
+      version: 8,
+      sources: {
+        'esri-satellite': {
+          type: 'raster',
+          tiles: [
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+          ],
+          tileSize: 256,
+          maxzoom: 19,
+          attribution: 'Tiles &copy; Esri'
+        }
+      },
+      layers: [
+        {
+          id: 'esri-satellite-layer',
+          type: 'raster',
+          source: 'esri-satellite',
+          paint: {
+            'raster-fade-duration': 0,
+            'raster-opacity': 1
+          }
+        }
+      ]
+    };
+
+    // ম্যাপ ইনিশিয়ালাইজেশন
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: mapStyle,
+      center: BANGLADESH_CENTER,
+      zoom: INITIAL_ZOOM,
+      interactive: false,
+      renderWorldCopies: false,
+      pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      attributionControl: false
+    });
+
+    // geoBoundaries থেকে বাংলাদেশের ADM0 বর্ডার লোড করা
+    const BGD_GEOBOUNDARIES_API =
+      'https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM0/';
+
+    map.on('load', async () => {
+      try {
+        const metaRes = await fetch(BGD_GEOBOUNDARIES_API);
+        if (!metaRes.ok) {
+          throw new Error(`geoBoundaries API error: ${metaRes.status}`);
+        }
+        const metaData = await metaRes.json();
+        const geoJsonUrl = metaData.gjDownloadURL;
+
+        const geoRes = await fetch(geoJsonUrl);
+        if (!geoRes.ok) {
+          throw new Error(`GeoJSON download error: ${geoRes.status}`);
+        }
+        const bgdGeoJson = await geoRes.json();
+
+        // বর্ডার সোর্স (bgd-border) যুক্ত করা
+        map.addSource('bgd-border', {
+          type: 'geojson',
+          data: bgdGeoJson
+        });
+
+        // বর্ডার লাইন লেয়ার যুক্ত করা
+        map.addLayer({
+          id: 'bgd-border-line',
+          type: 'line',
+          source: 'bgd-border',
+          layout: {
+            'line-join': 'round',
+            'line-cap': 'round'
+          },
+          paint: {
+            'line-color': '#f5b942',
+            'line-width': 1.2,
+            'line-opacity': 0.75
+          }
+        });
+      } catch (err) {
+        console.error('বাংলাদেশের বর্ডার লোড করতে সমস্যা হয়েছে:', err);
+      }
+    });
+  </script>
+</body>
+</html>
