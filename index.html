@@ -157,7 +157,6 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      overflow: visible;
     }
 
     .ref-arrow-pulse-ring {
@@ -194,42 +193,6 @@
       width: 18px;
       height: 18px;
       display: block;
-    }
-
-    /* একদম সমান্তরাল সাদা লেখা (কোনো কাত, বক্স বা শেডিং নেই) */
-    .iso-text-slot {
-      position: absolute;
-      left: 52px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      align-items: center;
-      z-index: 4;
-      pointer-events: none;
-      overflow: visible;
-    }
-
-    .iso-text-only {
-      display: inline-block;
-      white-space: nowrap;
-      line-height: 1;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: #ffffff;
-      background: none;
-      border: none;
-      box-shadow: none;
-      text-shadow: none;
-      transform: translateX(-10px);
-      opacity: 0;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    }
-
-    .ref-arrow-wrapper.show-label .iso-text-only {
-      transform: translateX(0);
-      opacity: 1;
     }
   </style>
 </head>
@@ -309,14 +272,11 @@
       attributionControl: false
     });
 
-    // সাদা বৃত্তে অ্যারো মার্কার + সমান্তরাল সাদা লেখা
+    // শুধু সাদা বৃত্তে অ্যারো মার্কার
     const refArrowWrapper = document.createElement('div');
     refArrowWrapper.className = 'ref-arrow-wrapper';
     refArrowWrapper.innerHTML = `
       <div class="ref-arrow-pulse-ring"></div>
-      <div class="iso-text-slot">
-        <span class="iso-text-only">শালবন বিহার</span>
-      </div>
       <div class="ref-arrow-circle">
         <svg class="ref-arrow-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <polygon points="12,3 20,19 12,15.5 4,19" fill="#dc2626" stroke="#991b1b" stroke-width="2" stroke-linejoin="round" />
@@ -331,8 +291,43 @@
       .setLngLat(SHALBAN_COORDS)
       .addTo(map);
 
-    // geoBoundaries ADM0 বর্ডার
+    // ফন্ট লোড হওয়ার পর ক্যানভাসে "শালবন বিহার" এঁকে ম্যাপে ইমেজ হিসেবে বসানো
+    // এতে এটি সরাসরি ম্যাপের সমতলে (WebGL লেয়ারে) ১০০% সমানতালে শুয়ে থাকবে
+    function createFlatTextImage(text, callback) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const dpr = 2;
+      const fontSize = 18;
+      const fontStr = `800 ${fontSize * dpr}px "Baloo Da 2", sans-serif`;
+
+      ctx.font = fontStr;
+      const metrics = ctx.measureText(text);
+      const textWidth = Math.ceil(metrics.width);
+      const textHeight = Math.ceil(fontSize * 1.8 * dpr);
+
+      canvas.width = textWidth + 20 * dpr;
+      canvas.height = textHeight;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = fontStr;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff'; // একদম সাদা, কোনো শেডিং নেই
+      ctx.fillText(text, 6 * dpr, canvas.height / 2);
+
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      callback(imageData, dpr);
+    }
+
+    let labelLayerReady = false;
+
+    function setMapLabelOpacity(opacity) {
+      if (!labelLayerReady || !map.getLayer('shalban-flat-label')) return;
+      map.setPaintProperty('shalban-flat-label', 'icon-opacity', opacity);
+    }
+
     map.on('load', async () => {
+      // geoBoundaries ADM0 বর্ডার
       try {
         const metaRes = await fetch('https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM0/');
         if (metaRes.ok) {
@@ -353,6 +348,56 @@
       } catch (err) {
         console.error('বর্ডার লোড হয়নি:', err);
       }
+
+      // Baloo Da 2 ফন্ট লোড নিশ্চিত করে ম্যাপে ফ্ল্যাট টেক্সট লেয়ার যুক্ত করা
+      try {
+        await document.fonts.ready;
+      } catch (e) {}
+
+      createFlatTextImage('শালবন বিহার', (imageData, dpr) => {
+        if (!map.hasImage('shalban-text-img')) {
+          map.addImage('shalban-text-img', imageData, { pixelRatio: dpr });
+        }
+
+        // অ্যারোর ডান পাশে বসানোর জন্য সামান্য পূর্ব দিকে (East) স্থানাঙ্ক অফসেট
+        const labelCoords = [SHALBAN_COORDS[0] + 0.00055, SHALBAN_COORDS[1]];
+
+        map.addSource('shalban-label-src', {
+          type: 'geojson',
+          data: {
+            type: 'FeatureCollection',
+            features: [
+              {
+                type: 'Feature',
+                geometry: {
+                  type: 'Point',
+                  coordinates: labelCoords
+                }
+              }
+            ]
+          }
+        });
+
+        map.addLayer({
+          id: 'shalban-flat-label',
+          type: 'symbol',
+          source: 'shalban-label-src',
+          layout: {
+            'icon-image': 'shalban-text-img',
+            'icon-anchor': 'left',
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
+            // এই দুটি প্রপার্টি লেখাটিকে ১০০% ম্যাপের সমতলে শুইয়ে রাখে
+            'icon-pitch-alignment': 'map',
+            'icon-rotation-alignment': 'map'
+          },
+          paint: {
+            'icon-opacity': 0
+          }
+        });
+
+        labelLayerReady = true;
+      });
 
       startSequence();
     });
@@ -392,7 +437,7 @@
       sequenceStartPerf = performance.now();
       flyStarted = false;
       setPausedUI(false);
-      refArrowWrapper.classList.remove('show-label');
+      setMapLabelOpacity(0);
       timeDisplay.textContent = '00:00 / 00:10';
 
       map.jumpTo({
@@ -463,9 +508,10 @@
 
       const labelStart = FLY_DURATION_MS + LABEL_DELAY_MS;
       if (elapsed >= labelStart) {
-        refArrowWrapper.classList.add('show-label');
+        const fade = Math.min(1, (elapsed - labelStart) / 500);
+        setMapLabelOpacity(fade);
       } else {
-        refArrowWrapper.classList.remove('show-label');
+        setMapLabelOpacity(0);
       }
 
       if (elapsed < TOTAL_DURATION_MS) {
