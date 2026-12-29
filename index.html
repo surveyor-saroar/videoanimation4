@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (15s Duplicate Dashed Grid + Drag & Media)</title>
+  <title>শালবন বিহার - videoanimation4 (Locked 2s Duplicate Grid Pull)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -244,55 +244,53 @@
     .ae-guide-v { position: absolute; top: 14%; bottom: 14%; width: 0; border-left: 1.875px dashed #94a3b8; }
     .ae-guide-v.left { left: 16%; }
     .ae-guide-v.right { right: 16%; }
-    .ae-mask-box { position: relative; width: 68%; height: 64px; border: 1.875px dashed #94a3b8; background: rgba(148, 163, 184, 0.12); transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
-    .ae-mask-box.expanded { height: 190px; }
+    .ae-mask-box { position: relative; width: 68%; height: 190px; border: 1.875px dashed #94a3b8; background: rgba(148, 163, 184, 0.12); transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+    .ae-mask-box.compact { height: 64px; }
     .ae-handle { position: absolute; width: 11px; height: 11px; background: #facc15; border: 1.5px solid #fef08a; box-sizing: border-box; }
     .ae-handle.tl { left: -5.5px; top: -5.5px; }
     .ae-handle.tr { right: -5.5px; top: -5.5px; }
     .ae-handle.bl { left: -5.5px; bottom: -5.5px; }
     .ae-handle.br { right: -5.5px; bottom: -5.5px; }
 
-    /* ডুপলিকেট ড্যাশড গ্রিড সিন ২ (15s: 1s পর পপ-ইন + 5s ড্র্যাগ অ্যানিমেশন + woman.png & lady.png) */
-    #aeGridStage2 .ae-handle {
+    /* ডুপলিকেট ড্যাশড গ্রিড সিন ২:
+       0-1s মূল গ্রিড বসে; 1-3s (2s ease-in-out) বাম-উপরের হলুদ কর্নার থেকে বাকি ৩ গ্রিড/হ্যান্ডেল
+       ও লকড দুটি ছবি (woman.png, lady.png) একসাথে ডান-নিচের দিকে টানে বসে */
+    #aeGridStage2 .ae-handle.tr,
+    #aeGridStage2 .ae-handle.bl,
+    #aeGridStage2 .ae-handle.br {
+      transform: translate(calc(var(--dx, 0px)), calc(var(--dy, 0px)));
       opacity: 0;
-      transform: scale(0.2);
-      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    #aeGridStage2.dots-pop .ae-handle {
-      opacity: 1;
-      transform: scale(1);
+    #aeGridStage2 .ae-handle.tr { --dx: -100%; --dy: 0px; }
+    #aeGridStage2 .ae-handle.bl { --dx: 0px; --dy: -100%; }
+    #aeGridStage2 .ae-handle.br { --dx: -100%; --dy: -100%; }
+
+    #aeGridStage2.pull-2s .ae-handle.tr { animation: handlePullTr 2s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+    #aeGridStage2.pull-2s .ae-handle.bl { animation: handlePullBl 2s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+    #aeGridStage2.pull-2s .ae-handle.br { animation: handlePullBr 2s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+
+    @keyframes handlePullTr {
+      0% { transform: translate(-100%, 0px); opacity: 0.35; }
+      100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+    @keyframes handlePullBl {
+      0% { transform: translate(0px, -100%); opacity: 0.35; }
+      100% { transform: translate(0px, 0px); opacity: 1; }
+    }
+    @keyframes handlePullBr {
+      0% { transform: translate(-100%, -100%); opacity: 0.35; }
+      100% { transform: translate(0px, 0px); opacity: 1; }
     }
 
-    /* হাত দিয়ে টেনে আনার মতো হলুদ ড্র্যাগ ইন্ডিকেটর */
-    .drag-cursor-hand {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: rgba(250, 204, 21, 0.25);
-      border: 2px solid #facc15;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 20;
-      transform: translate(-50%, -50%) scale(0.6);
-    }
-    .drag-cursor-hand.dragging {
+    #aeGridStage2.pull-done .ae-handle.tr,
+    #aeGridStage2.pull-done .ae-handle.bl,
+    #aeGridStage2.pull-done .ae-handle.br {
+      transform: translate(0px, 0px);
       opacity: 1;
-      animation: handDragTlToBr 5s cubic-bezier(0.45, 0, 0.55, 1) forwards;
-    }
-    @keyframes handDragTlToBr {
-      0%   { left: 0%;   top: 0%;   transform: translate(-50%, -50%) scale(1.1); }
-      18%  { left: 22%;  top: 24%;  transform: translate(-50%, -50%) scale(0.95); }
-      52%  { left: 62%;  top: 64%;  transform: translate(-50%, -50%) scale(1); }
-      88%  { left: 96%;  top: 96%;  transform: translate(-50%, -50%) scale(0.95); }
-      100% { left: 100%; top: 100%; transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
     }
 
-    /* বাম-উপর থেকে আসা woman.png ও lady.png (মাঝখানে স্কেল অনুপাতে ফাঁকা) */
-    .dup-media-row {
+    /* বাম-উপরের কর্নারে লক হয়ে একসাথে ডান-নিচে আসা দুটি ছবি (মাঝখানে স্কেল অনুপাতে ফাঁকা) */
+    .dup-locked-pair {
       position: absolute;
       left: 50%;
       top: 50%;
@@ -300,43 +298,37 @@
       width: 82%;
       display: flex;
       justify-content: space-between;
-      gap: 26px; /* মাঝখানে স্কেল অনুপাতে ফাঁকা */
+      gap: 24px;
       pointer-events: none;
       z-index: 15;
     }
-    .dup-photo-card {
-      width: calc(50% - 13px);
+    .dup-locked-card {
+      width: calc(50% - 12px);
       aspect-ratio: 4 / 3;
-      border: 1.875px solid rgba(250, 204, 21, 0.9);
+      border: 1.875px solid rgba(250, 204, 21, 0.92);
       background: rgba(15, 23, 42, 0.72);
       overflow: hidden;
       opacity: 0;
-      transform: translate(-110px, -110px) scale(0.72);
+      transform: translate(-34%, -34%) scale(0.55);
+      transform-origin: top left;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
-    .dup-photo-card img {
+    .dup-locked-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .dup-photo-card.woman.pull-in {
-      animation: pullWomanFromTl 5s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+    #aeGridStage2.pull-2s .dup-locked-card {
+      animation: lockedPairPull2s 2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
     }
-    .dup-photo-card.lady.pull-in {
-      animation: pullLadyFromTl 5s cubic-bezier(0.45, 0, 0.55, 1) 0.12s forwards;
+    @keyframes lockedPairPull2s {
+      0% { opacity: 0.25; transform: translate(-34%, -34%) scale(0.55); }
+      100% { opacity: 1; transform: translate(0%, 0%) scale(1); }
     }
-    @keyframes pullWomanFromTl {
-      0%   { opacity: 0; transform: translate(-130px, -120px) scale(0.68); }
-      20%  { opacity: 1; transform: translate(-55px, -45px) scale(0.84); }
-      75%  { opacity: 1; transform: translate(-8px, -4px) scale(0.98); }
-      100% { opacity: 1; transform: translate(0, 0) scale(1); }
-    }
-    @keyframes pullLadyFromTl {
-      0%   { opacity: 0; transform: translate(-90px, -120px) scale(0.68); }
-      20%  { opacity: 1; transform: translate(-25px, -45px) scale(0.84); }
-      75%  { opacity: 1; transform: translate(4px, -4px) scale(0.98); }
-      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    #aeGridStage2.pull-done .dup-locked-card {
+      opacity: 1;
+      transform: translate(0%, 0%) scale(1);
     }
 
     /* কন্ট্রোল ও ৫০% বড় টাইম কার্ড */
@@ -441,24 +433,23 @@
     <div id="aeGridStage" class="ae-grid-stage">
       <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
       <div class="ae-guide-v left"></div><div class="ae-guide-v right"></div>
-      <div id="aeMaskBox" class="ae-mask-box">
+      <div id="aeMaskBox" class="ae-mask-box compact">
         <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
         <span class="ae-handle bl"></span><span class="ae-handle br"></span>
       </div>
     </div>
 
-    <!-- ডুপলিকেট ড্যাশড গ্রিড সিন ২ (15s) -->
+    <!-- ডুপলিকেট ড্যাশড গ্রিড সিন ২ (15s: 0-1s বেস, 1-3s একসাথে টানে পজিশন) -->
     <div id="aeGridStage2" class="ae-grid-stage">
       <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
       <div class="ae-guide-v left"></div><div class="ae-guide-v right"></div>
       <div id="aeMaskBox2" class="ae-mask-box">
         <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
         <span class="ae-handle bl"></span><span class="ae-handle br"></span>
-        <div id="dragCursorHand" class="drag-cursor-hand"></div>
       </div>
-      <div class="dup-media-row">
-        <div id="dupWomanCard" class="dup-photo-card woman"><img src="woman.png" alt="woman" /></div>
-        <div id="dupLadyCard" class="dup-photo-card lady"><img src="lady.png" alt="lady" /></div>
+      <div class="dup-locked-pair">
+        <div class="dup-locked-card"><img src="woman.png" alt="woman" /></div>
+        <div class="dup-locked-card"><img src="lady.png" alt="lady" /></div>
       </div>
     </div>
   </div>
@@ -498,9 +489,9 @@
     const T_TRANS2_MID        = 30500;
     const T_FLASH_END         = 31000;
     const T_GRID1_END         = 35500;
-    const T_GRID_TRANS_MID    = 36000; // 35.5-36.5s মাঝামাঝি ট্রানজিশন
+    const T_GRID_TRANS_MID    = 36000;
     const T_GRID_TRANS_END    = 36500;
-    const T_DASH_GRID_END     = 51000; // ডুপলিকেট সিন 15s (36s -> 51s)
+    const T_DASH_GRID_END     = 51000;
     const TOTAL_DURATION_MS   = 51000;
 
     const map = new maplibregl.Map({
@@ -597,10 +588,6 @@
     const aeGridStage = document.getElementById('aeGridStage');
     const aeMaskBox = document.getElementById('aeMaskBox');
     const aeGridStage2 = document.getElementById('aeGridStage2');
-    const aeMaskBox2 = document.getElementById('aeMaskBox2');
-    const dragCursorHand = document.getElementById('dragCursorHand');
-    const dupWomanCard = document.getElementById('dupWomanCard');
-    const dupLadyCard = document.getElementById('dupLadyCard');
 
     const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
@@ -610,7 +597,7 @@
     const timeDisplay = document.getElementById('timeDisplay');
 
     let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0, flyStarted = false;
-    let liftBurstTriggered = false, dupDragTriggered = false;
+    let liftBurstTriggered = false, dupPullStarted = false;
 
     function formatTime(ms) {
       const s = Math.min(51, Math.floor(ms / 1000));
@@ -629,11 +616,7 @@
       cardRightWoman.classList.remove('pop-in', 'burst-zoom');
       aeGridStage.classList.remove('active');
       aeMaskBox.classList.remove('expanded');
-      aeGridStage2.classList.remove('active', 'dots-pop');
-      aeMaskBox2.classList.remove('expanded');
-      dragCursorHand.classList.remove('dragging');
-      dupWomanCard.classList.remove('pull-in');
-      dupLadyCard.classList.remove('pull-in');
+      aeGridStage2.classList.remove('active', 'pull-2s', 'pull-done');
     }
 
     function triggerLiftAndEqualThreeGrid() {
@@ -651,16 +634,6 @@
       });
     }
 
-    function triggerDupDragSequence() {
-      dragCursorHand.classList.remove('dragging');
-      dupWomanCard.classList.remove('pull-in');
-      dupLadyCard.classList.remove('pull-in');
-      void dragCursorHand.offsetWidth;
-      dragCursorHand.classList.add('dragging');
-      dupWomanCard.classList.add('pull-in');
-      dupLadyCard.classList.add('pull-in');
-    }
-
     function startSequence(startAtMs = 0) {
       cancelAnimationFrame(rafId);
       map.stop();
@@ -668,7 +641,7 @@
       sequenceStartPerf = performance.now() - startAtMs;
       flyStarted = false;
       liftBurstTriggered = false;
-      dupDragTriggered = false;
+      dupPullStarted = false;
       isPaused = false;
       statusIndicator.classList.remove('paused');
       clearAllOverlays();
@@ -769,20 +742,29 @@
         aeGridStage.classList.add('active');
         const sec = Math.max(0, (elapsed - T_FLASH_END) / 1000);
         aeMaskBox.classList.toggle('expanded', (sec >= 1.2 && sec < 3.4) || (sec >= 4.0 && sec < 4.5));
-        dupDragTriggered = false;
+        dupPullStarted = false;
         statusText.textContent = 'ড্যাশড গ্রিড ১';
       } else if (elapsed >= T_GRID_TRANS_MID && elapsed < T_DASH_GRID_END) {
         aeGridStage.classList.remove('active');
         aeGridStage2.classList.add('active');
         const dupElapsed = elapsed - T_GRID_TRANS_MID; // 0 -> 15000ms
-        aeGridStage2.classList.toggle('dots-pop', dupElapsed >= 1000);
-        aeMaskBox2.classList.toggle('expanded', dupElapsed >= 1000 && dupElapsed < 6000);
 
-        if (dupElapsed >= 1000 && !dupDragTriggered) {
-          dupDragTriggered = true;
-          triggerDupDragSequence();
+        if (dupElapsed < 1000) {
+          aeGridStage2.classList.remove('pull-2s', 'pull-done');
+          statusText.textContent = 'ডুপলিকেট গ্রিড বেস (0–1s)';
+        } else if (dupElapsed < 3000) {
+          if (!dupPullStarted) {
+            dupPullStarted = true;
+            aeGridStage2.classList.remove('pull-done');
+            void aeGridStage2.offsetWidth;
+            aeGridStage2.classList.add('pull-2s');
+          }
+          statusText.textContent = 'একসাথে 2s টানে পজিশন (1–3s)';
+        } else {
+          aeGridStage2.classList.remove('pull-2s');
+          aeGridStage2.classList.add('pull-done');
+          statusText.textContent = 'ডুপলিকেট গ্রিড হোল্ড (3–15s)';
         }
-        statusText.textContent = dupElapsed < 1000 ? 'ডুপলিকেট গ্রিড বেস (0–1s)' : (dupElapsed < 6000 ? 'ড্র্যাগ + woman/lady (1–6s)' : 'ডুপলিকেট গ্রিড হোল্ড (15s)');
       }
 
       if (elapsed < TOTAL_DURATION_MS) {
