@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (Corrected 00:50 Timeline)</title>
+  <title>শালবন বিহার - videoanimation4 (New Correction 00:50)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,17 +52,35 @@
       z-index: 1;
     }
 
-    /* সায়ান/সাদা ফ্ল্যাশ ট্রানজিশন */
+    /* সায়ান ও সাদা ফ্ল্যাশ + উইগল (রঙের পরিমাণ 50% কমানো) */
     #aeFlashOverlay {
       position: fixed;
       inset: 0;
       z-index: 75;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(circle at center, rgba(255,255,255,0.97) 0%, rgba(165,243,252,0.86) 45%, rgba(6,182,212,0.34) 100%);
+      background: radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.48) 0%,
+        rgba(165, 243, 252, 0.42) 45%,
+        rgba(6, 182, 212, 0.17) 100%
+      );
       transition: opacity 0.14s ease-out;
     }
-    #aeFlashOverlay.flash { opacity: 1; }
+    #aeFlashOverlay.flash {
+      opacity: 1;
+    }
+    #aeFlashOverlay.wiggle {
+      opacity: 1;
+      animation: flashWiggle 0.36s ease-in-out infinite;
+    }
+    @keyframes flashWiggle {
+      0% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(-7px, 4px) scale(1.015); }
+      50% { transform: translate(7px, -4px) scale(0.99); }
+      75% { transform: translate(-5px, -3px) scale(1.01); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
 
     /* ১২:১৬ স্বচ্ছ কাজের এরিয়া */
     #workArea {
@@ -91,7 +109,7 @@
     #gridStage.active { opacity: 1; transform: scale(1); }
     #gridStage.stage-zero { opacity: 0; transform: scale(0); }
 
-    /* ১. ref1Layer (14-16s ক্রসহেয়ার গ্রিড ইন্ট্রো) */
+    /* ১. ref1Layer (13-15s ক্রসহেয়ার গ্রিড) */
     .ref1-layer {
       position: absolute;
       inset: 0;
@@ -130,28 +148,29 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
-    /* ২. ref2Layer (17-20s বড়, 21-22s ছোট) */
+    /* ২. ref2Layer (15-18s বড় + 7px হলুদ ডট, 18-25s ছোট স্কেল) */
     .ref2-layer {
       position: absolute;
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ref2-layer.show { opacity: 1; }
+    .ref2-layer.lift-up { transform: translateY(-132px); }
 
     .ref2-frame-wrap {
       position: absolute;
       inset: 0;
       transform-origin: center center;
       transform: scale(1);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
     }
     .ref2-frame-wrap.burst-in {
-      animation: ref2BurstIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: ref2BurstIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes ref2BurstIn {
-      0% { transform: scale(0.25); opacity: 0.2; }
+      0% { transform: scale(0.28); opacity: 0.2; }
       75% { transform: scale(1.04); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
@@ -184,9 +203,20 @@
       transform: scale(1.1); transition: transform 3s ease-out;
     }
 
+    /* 4 কোণের হলুদ ডট: 15-18s এ 7px বড় */
     .corner-pixel {
-      position: absolute; width: 1px; height: 1px; background: #facc15;
-      box-shadow: 0 0 0 1px #facc15, 0 0 4px rgba(250, 204, 21, 0.9); z-index: 12;
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: #facc15;
+      box-shadow: 0 0 6px rgba(250, 204, 21, 0.85);
+      z-index: 12;
+      transition: all 0.25s ease;
+    }
+    .ref2-layer.dot-7px .corner-pixel {
+      width: 7px;
+      height: 7px;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
     }
     .cp-tl { left: 19%; top: 26%; transform: translate(-50%, -50%); }
     .cp-tr { right: 19%; top: 26%; transform: translate(50%, -50%); }
@@ -208,7 +238,7 @@
       transform: scale(2);
     }
 
-    /* 23–27s: সেন্টারে ৩টি সমান গ্রিড বক্স (200x200px) + 50% ছোট হলুদ ডট */
+    /* 26-30s: নিচের দুটি ছবি গ্রিডসহ সেন্টার বার্স্ট অ্যানিমেশনে এসে ৩টি সমান স্কেলে */
     #scene2Stage {
       position: absolute;
       inset: 0;
@@ -242,8 +272,8 @@
       width: 200px;
       height: 200px;
       opacity: 0;
-      transform: scale(0.2) translateY(18px);
-      transition: opacity 0.22s ease-out, transform 0.42s cubic-bezier(0.18, 1.35, 0.32, 1);
+      transform: scale(0.15) translateY(16px);
+      transition: opacity 0.24s ease-out, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .equal-grid-card.pop-in {
       opacity: 1;
@@ -261,7 +291,7 @@
     }
     .equal-card-media img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transform: scale(1.1); transition: transform 4s ease-out;
+      transform: scale(1.16); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .equal-grid-card.burst-zoom .equal-card-media img { transform: scale(1); }
     .equal-card-tag {
@@ -270,7 +300,7 @@
       color: #facc15; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 0.8px;
     }
 
-    /* 29–40s: ট্রান্সপারেন্ট ড্যাশড গ্রিড অ্যানিমেশন */
+    /* 31-40s: ড্যাশড গ্রিড লাইন গ্রে ও মোটা + কালো হ্যান্ডেল বক্সগুলোর রঙ হলুদ */
     #aeGridStage {
       position: absolute;
       inset: 0;
@@ -286,14 +316,14 @@
 
     .ae-guide-h {
       position: absolute; left: 6%; right: 6%; height: 0;
-      border-top: 1.5px dashed rgba(226, 232, 240, 0.75);
+      border-top: 2.5px dashed #94a3b8;
     }
     .ae-guide-h.top { top: 35%; }
     .ae-guide-h.bottom { bottom: 35%; }
 
     .ae-guide-v {
       position: absolute; top: 14%; bottom: 14%; width: 0;
-      border-left: 1.5px dashed rgba(226, 232, 240, 0.75);
+      border-left: 2.5px dashed #94a3b8;
     }
     .ae-guide-v.left { left: 16%; }
     .ae-guide-v.right { right: 16%; }
@@ -302,20 +332,22 @@
       position: relative;
       width: 68%;
       height: 64px;
-      border: 1.5px dashed rgba(56, 189, 248, 0.92);
-      background: rgba(14, 165, 233, 0.14);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
+      border: 2.5px dashed #94a3b8;
+      background: rgba(148, 163, 184, 0.12);
       transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
     #aeMaskBox.expanded { height: 190px; }
 
+    /* কালো হ্যান্ডেল বক্সগুলোর রঙ হলুদ */
     .ae-handle {
-      position: absolute; width: 9px; height: 9px; background: #09090b; border: 1.5px solid #e2e8f0;
+      position: absolute; width: 11px; height: 11px;
+      background: #facc15;
+      border: 1.5px solid #fef08a;
     }
-    .ae-handle.tl { left: -5px; top: -5px; }
-    .ae-handle.tr { right: -5px; top: -5px; }
-    .ae-handle.bl { left: -5px; bottom: -5px; }
-    .ae-handle.br { right: -5px; bottom: -5px; }
+    .ae-handle.tl { left: -6px; top: -6px; }
+    .ae-handle.tr { right: -6px; top: -6px; }
+    .ae-handle.bl { left: -6px; bottom: -6px; }
+    .ae-handle.br { right: -6px; bottom: -6px; }
 
     /* কন্ট্রোল ও বড় টাইম কার্ড */
     .side-left {
@@ -464,8 +496,8 @@
       <span class="status-dot"></span>
       <span id="statusText">ম্যাপ অ্যানিমেশন</span>
     </div>
-    <button id="jumpPopBtn" class="jump-btn" type="button">▶ 23s ৩-ছবি পপ-ইন</button>
-    <button id="jumpGridBtn" class="jump-btn" type="button">▶ 29s ড্যাশড গ্রিড</button>
+    <button id="jumpLiftBtn" class="jump-btn" type="button">▶ 26s লিফট + ৩-গ্রিড</button>
+    <button id="jumpGridBtn" class="jump-btn" type="button">▶ 31s ড্যাশড গ্রিড</button>
   </div>
 
   <div class="side-right">
@@ -482,21 +514,17 @@
     const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
     const SHALBAN_ZOOM = 15.8;
 
-    // কারেকশন অনুযায়ী টাইমলাইন (ms)
-    const T_MAP_END       = 10000;  // 0-10s ম্যাপ অ্যানিমেশন
-    const T_LABEL_END     = 13000;  // 10-13s ম্যাপ টেক্সট লেবেল
-    const T_FLASH1_END    = 14000;  // 13-14s ফ্ল্যাশ
-    const T_INTRO_END     = 16000;  // 14-16s ক্রসহেয়ার গ্রিড ইন্ট্রো
-    const T_FLASH2_END    = 17000;  // 16-17s ফ্ল্যাশ
-    const T_BURST_END     = 20000;  // 17-20s সেন্টার থেকে বড় হয়ে আসা
-    const T_FLASH3_END    = 21000;  // 20-21s ফ্ল্যাশ
-    const T_SHRINK_END    = 22000;  // 21-22s হঠাৎ ছোট হওয়া
-    const T_FLASH4_END    = 23000;  // 22-23s ফ্ল্যাশ
-    const T_POPIN_END     = 27000;  // 23-24s পপ-ইন (27s পর্যন্ত সেন্টার ৩-গ্রিড)
-    const T_FLASH5_END    = 28000;  // 27-28s ফ্ল্যাশ
-    const T_FLASH6_END    = 29000;  // 28-29s ফ্ল্যাশ
-    const T_TRANS_GRID_END= 40000;  // 29-40s ট্রান্সপারেন্ট গ্রিড অ্যানিমেশন
-    const TOTAL_DURATION_MS = 50000;  // 40-50s রিপিট ম্যাপ অ্যানিমেশন
+    // নতুন কারেকশন টাইমলাইন (ms)
+    const T_MAP_END       = 10000; // 0-10s ম্যাপ অ্যানিমেশন
+    const T_LABEL_END     = 13000; // 10-13s ম্যাপ টেক্সট লেবেল (বামের ডট 7px)
+    const T_INTRO_END     = 15000; // 13-15s ক্রসহেয়ার গ্রিড
+    const T_BURST_END     = 18000; // 15-18s হঠাৎ ফ্রেম গ্রিড + মানিক png + 4 কোণের হলুদ ডট 7px
+    const T_SHRINK_END    = 25000; // 18-25s হঠাৎ গ্রিডসহ স্কেল ছোট হয়ে স্ক্রিনে আসা
+    const T_WIGGLE_END    = 26000; // 25-26s সায়ান/সাদা ফ্ল্যাশ ও উইগল (50% কম রঙ)
+    const T_LIFT_END      = 30000; // 26-30s লিফট + নিচের ২ ছবি সেন্টার বার্স্ট + ৩টি সমান স্কেলে
+    const T_FLASH_END     = 31000; // 30-31s সায়ান/সাদা ফ্ল্যাশ
+    const T_DASH_GRID_END = 40000; // 31-40s গ্রে মোটা ড্যাশড গ্রিড + হলুদ হ্যান্ডেল বক্স
+    const TOTAL_DURATION_MS = 50000; // 40-50s রিপিট ম্যাপ অ্যানিমেশন
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -523,7 +551,8 @@
     function createFlatDotAndTextImage(text, callback) {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
-      const dpr = 2, fontSize = 18, dotSizeCss = 3.75, gapCss = 8;
+      // 10-13s ম্যাপ টেক্সট লেবেলের বামের ডট 7px
+      const dpr = 2, fontSize = 18, dotSizeCss = 7, gapCss = 8;
       const fontStr = `800 ${fontSize * dpr}px "Baloo Da 2", sans-serif`;
       ctx.font = fontStr;
       const textWidth = Math.ceil(ctx.measureText(text).width);
@@ -594,12 +623,12 @@
     const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
     const restartBtn = document.getElementById('restartBtn');
-    const jumpPopBtn = document.getElementById('jumpPopBtn');
+    const jumpLiftBtn = document.getElementById('jumpLiftBtn');
     const jumpGridBtn = document.getElementById('jumpGridBtn');
     const timeDisplay = document.getElementById('timeDisplay');
 
     let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0, flyStarted = false;
-    let popTriggered = false;
+    let liftBurstTriggered = false;
 
     function formatTime(ms) {
       const s = Math.min(50, Math.floor(ms / 1000));
@@ -610,7 +639,7 @@
     function clearAllOverlays() {
       gridStage.classList.remove('active', 'stage-zero');
       ref1Layer.classList.remove('show', 'backdrop-dim');
-      ref2Layer.classList.remove('show');
+      ref2Layer.classList.remove('show', 'dot-7px', 'lift-up');
       ref2FrameWrap.classList.remove('burst-in', 'shrink-small');
       scene2Stage.classList.remove('active');
       cardTopManik.classList.remove('pop-in', 'burst-zoom');
@@ -620,12 +649,16 @@
       aeMaskBox.classList.remove('expanded');
     }
 
-    function triggerPopInThreeGrid() {
+    function triggerLiftAndEqualThreeGrid() {
       scene2Stage.classList.add('active');
+      cardTopManik.classList.add('pop-in', 'burst-zoom');
       requestAnimationFrame(() => {
-        cardTopManik.classList.add('pop-in');
-        setTimeout(() => { cardTopManik.classList.add('burst-zoom'); cardLeftLady.classList.add('pop-in'); }, 140);
-        setTimeout(() => { cardLeftLady.classList.add('burst-zoom'); cardRightWoman.classList.add('pop-in'); cardRightWoman.classList.add('burst-zoom'); }, 280);
+        cardLeftLady.classList.add('pop-in');
+        cardRightWoman.classList.add('pop-in');
+        setTimeout(() => {
+          cardLeftLady.classList.add('burst-zoom');
+          cardRightWoman.classList.add('burst-zoom');
+        }, 120);
       });
     }
 
@@ -635,11 +668,11 @@
       pausedElapsedMs = startAtMs;
       sequenceStartPerf = performance.now() - startAtMs;
       flyStarted = false;
-      popTriggered = false;
+      liftBurstTriggered = false;
       isPaused = false;
       statusIndicator.classList.remove('paused');
       clearAllOverlays();
-      flashEl.classList.remove('flash');
+      flashEl.classList.remove('flash', 'wiggle');
       setMapLabelOpacity(0);
       timeDisplay.textContent = formatTime(startAtMs);
       map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
@@ -670,7 +703,7 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      // 0-10s ম্যাপ অ্যানিমেশন
+      // 0-10s ম্যাপ অ্যানিমেশন (বহাল)
       if (!flyStarted && elapsed < 4000) {
         flyStarted = true;
         map.flyTo({
@@ -688,59 +721,59 @@
         });
       }
 
-      // 10-13s ম্যাপ টেক্সট লেবেল
+      // 10-13s ম্যাপ টেক্সট লেবেল (বামের ডট 7px)
       setMapLabelOpacity(elapsed >= T_MAP_END && elapsed < T_LABEL_END ? Math.min(1, (elapsed - T_MAP_END) / 400) : 0);
 
-      // ফ্ল্যাশ উইন্ডোসমূহ
-      const isFlash =
-        (elapsed >= T_LABEL_END && elapsed < T_FLASH1_END) ||
-        (elapsed >= T_INTRO_END && elapsed < T_FLASH2_END) ||
-        (elapsed >= T_BURST_END && elapsed < T_FLASH3_END) ||
-        (elapsed >= T_SHRINK_END && elapsed < T_FLASH4_END) ||
-        (elapsed >= T_POPIN_END && elapsed < T_FLASH5_END) ||
-        (elapsed >= T_FLASH5_END && elapsed < T_FLASH6_END);
-      flashEl.classList.toggle('flash', isFlash);
+      // ফ্ল্যাশ ও উইগল স্টেট
+      const isWiggleFlash = elapsed >= T_SHRINK_END && elapsed < T_WIGGLE_END;
+      const isNormalFlash = elapsed >= T_LIFT_END && elapsed < T_FLASH_END;
+      flashEl.classList.toggle('wiggle', isWiggleFlash);
+      flashEl.classList.toggle('flash', isNormalFlash);
 
-      // স্টেজ কন্ট্রোল
       if (elapsed < T_LABEL_END) {
         clearAllOverlays();
-        statusText.textContent = elapsed < T_MAP_END ? 'ম্যাপ অ্যানিমেশন' : 'ম্যাপ টেক্সট লেবেল';
-      } else if (isFlash) {
-        clearAllOverlays();
-        statusText.textContent = 'ফ্ল্যাশ ট্রানজিশন';
-        popTriggered = false;
-      } else if (elapsed >= T_FLASH1_END && elapsed < T_INTRO_END) {
+        statusText.textContent = elapsed < T_MAP_END ? 'ম্যাপ অ্যানিমেশন' : 'ম্যাপ টেক্সট লেবেল (7px ডট)';
+      } else if (elapsed >= T_LABEL_END && elapsed < T_INTRO_END) {
         clearAllOverlays();
         gridStage.classList.add('active');
         ref1Layer.classList.add('show');
-        statusText.textContent = 'ক্রসহেয়ার গ্রিড ইন্ট্রো';
-      } else if (elapsed >= T_FLASH2_END && elapsed < T_BURST_END) {
+        statusText.textContent = 'ক্রসহেয়ার গ্রিড';
+      } else if (elapsed >= T_INTRO_END && elapsed < T_BURST_END) {
         clearAllOverlays();
         gridStage.classList.add('active');
-        ref2Layer.classList.add('show');
+        ref2Layer.classList.add('show', 'dot-7px');
         ref2FrameWrap.classList.add('burst-in');
-        statusText.textContent = 'ফ্রেম/গ্রিড বড় হচ্ছে';
-      } else if (elapsed >= T_FLASH3_END && elapsed < T_SHRINK_END) {
+        statusText.textContent = 'মানিক PNG + 7px ডট';
+      } else if (elapsed >= T_BURST_END && elapsed < T_SHRINK_END) {
         clearAllOverlays();
         gridStage.classList.add('active');
         ref2Layer.classList.add('show');
         ref2FrameWrap.classList.add('shrink-small');
-        statusText.textContent = 'ফ্রেম/গ্রিড ছোট হচ্ছে';
-      } else if (elapsed >= T_FLASH4_END && elapsed < T_POPIN_END) {
+        statusText.textContent = 'ছোট স্কেলে গ্রিড';
+      } else if (isWiggleFlash) {
         clearAllOverlays();
-        statusText.textContent = '৩-ছবি পপ-ইন';
-        if (!popTriggered) { popTriggered = true; triggerPopInThreeGrid(); }
-      } else if (elapsed >= T_FLASH6_END && elapsed < T_TRANS_GRID_END) {
+        liftBurstTriggered = false;
+        statusText.textContent = 'ফ্ল্যাশ + উইগল (50%)';
+      } else if (elapsed >= T_WIGGLE_END && elapsed < T_LIFT_END) {
+        clearAllOverlays();
+        statusText.textContent = 'লিফট + ৩-ছবি বার্স্ট';
+        if (!liftBurstTriggered) {
+          liftBurstTriggered = true;
+          triggerLiftAndEqualThreeGrid();
+        }
+      } else if (isNormalFlash) {
+        clearAllOverlays();
+        statusText.textContent = 'ফ্ল্যাশ ট্রানজিশন';
+      } else if (elapsed >= T_FLASH_END && elapsed < T_DASH_GRID_END) {
         clearAllOverlays();
         aeGridStage.classList.add('active');
-        const sec = (elapsed - T_FLASH6_END) / 1000;
-        aeMaskBox.classList.toggle('expanded', (sec >= 1.5 && sec < 4.5) || (sec >= 6.5 && sec <= 11));
-        statusText.textContent = 'ট্রান্সপারেন্ট গ্রিড';
+        const sec = (elapsed - T_FLASH_END) / 1000;
+        aeMaskBox.classList.toggle('expanded', (sec >= 1.2 && sec < 4.2) || (sec >= 5.5 && sec <= 9.0));
+        statusText.textContent = 'গ্রে ড্যাশড গ্রিড';
       } else {
-        // 40-50s রিপিট ম্যাপ অ্যানিমেশন
         clearAllOverlays();
         statusText.textContent = 'রিপিট ম্যাপ অ্যানিমেশন';
-        const rSec = (elapsed - T_TRANS_GRID_END) / 1000;
+        const rSec = (elapsed - T_DASH_GRID_END) / 1000;
         map.jumpTo({
           center: SHALBAN_COORDS,
           zoom: Math.max(11.8, SHALBAN_ZOOM - Math.min(4.0, rSec * 0.35)),
@@ -761,8 +794,8 @@
     workArea.addEventListener('click', togglePlayPause);
     window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); } });
     restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
-    jumpPopBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_FLASH4_END); });
-    jumpGridBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_FLASH6_END); });
+    jumpLiftBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_WIGGLE_END); });
+    jumpGridBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_FLASH_END); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
