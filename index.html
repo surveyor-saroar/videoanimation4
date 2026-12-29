@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (Locked Dashed Grid Handles)</title>
+  <title>শালবন বিহার - videoanimation4 (15s Duplicate Dashed Grid + Drag & Media)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -176,305 +176,178 @@
       font-family: 'Oswald', 'Baloo Da 2', sans-serif;
     }
     #gridStage.active { opacity: 1; transform: scale(1); }
-    #gridStage.stage-zero { opacity: 0; transform: scale(0); }
 
-    /* ১. ref1Layer (13-15s ক্রসহেয়ার গ্রিড) */
-    .ref1-layer {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.16s ease;
-    }
+    /* ১. ref1Layer */
+    .ref1-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.16s ease; }
     .ref1-layer.show { opacity: 1; }
-    .ref1-layer.backdrop-dim { opacity: 0.35; }
+    .ref1-v { position: absolute; left: 50%; top: 10%; bottom: 10%; width: 1.5px; background: rgba(148, 163, 184, 0.85); transform: translateX(-50%); }
+    .ref1-h { position: absolute; top: 50%; left: 4%; right: 4%; height: 1.5px; background: rgba(148, 163, 184, 0.85); transform: translateY(-50%); }
+    .ref1-stillness { position: absolute; right: calc(50% + 10px); bottom: calc(50% + 6px); color: #f8fafc; font-size: 46px; font-weight: 700; line-height: 0.9; letter-spacing: -1px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); }
+    .ref1-sub-top { position: absolute; left: calc(50% + 10px); bottom: calc(50% + 8px); color: #cbd5e1; font-size: 11px; line-height: 1.15; letter-spacing: 0.8px; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
+    .ref1-horizon { position: absolute; left: calc(50% + 10px); top: calc(50% + 6px); color: #f8fafc; font-size: 46px; font-weight: 700; line-height: 0.9; letter-spacing: -1px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); }
+    .ref1-sub-bot { position: absolute; right: calc(50% + 10px); top: calc(50% + 10px); color: #cbd5e1; font-size: 11px; line-height: 1.15; text-align: right; letter-spacing: 0.8px; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
 
-    .ref1-v {
-      position: absolute; left: 50%; top: 10%; bottom: 10%; width: 1.5px;
-      background: rgba(148, 163, 184, 0.85); transform: translateX(-50%);
-    }
-    .ref1-h {
-      position: absolute; top: 50%; left: 4%; right: 4%; height: 1.5px;
-      background: rgba(148, 163, 184, 0.85); transform: translateY(-50%);
-    }
-    .ref1-stillness {
-      position: absolute; right: calc(50% + 10px); bottom: calc(50% + 6px);
-      color: #f8fafc; font-size: 46px; font-weight: 700; line-height: 0.9; letter-spacing: -1px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
-    .ref1-sub-top {
-      position: absolute; left: calc(50% + 10px); bottom: calc(50% + 8px);
-      color: #cbd5e1; font-size: 11px; line-height: 1.15; letter-spacing: 0.8px; text-transform: uppercase;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-    }
-    .ref1-horizon {
-      position: absolute; left: calc(50% + 10px); top: calc(50% + 6px);
-      color: #f8fafc; font-size: 46px; font-weight: 700; line-height: 0.9; letter-spacing: -1px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
-    .ref1-sub-bot {
-      position: absolute; right: calc(50% + 10px); top: calc(50% + 10px);
-      color: #cbd5e1; font-size: 11px; line-height: 1.15; text-align: right; letter-spacing: 0.8px; text-transform: uppercase;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-    }
-
-    /* ২. ref2Layer (15-18s বড় + 7px হলুদ ডট, 18-20s ইজি-ইজি স্মুথলি ছোট, 20-25s স্থির) */
-    .ref2-layer {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    /* ২. ref2Layer */
+    .ref2-layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
     .ref2-layer.show { opacity: 1; }
+    .ref2-frame-wrap { position: absolute; inset: 0; transform-origin: center center; transform: scale(1); }
+    .ref2-frame-wrap.burst-in { animation: ref2BurstIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes ref2BurstIn { 0% { transform: scale(0.28); opacity: 0.2; } 75% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    .ref2-frame-wrap.shrink-smooth { animation: ref2ShrinkSmooth 2s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+    @keyframes ref2ShrinkSmooth { 0% { transform: scale(1); } 100% { transform: scale(0.5); } }
+    .ref2-frame-wrap.shrink-hold { transform: scale(0.5); }
 
-    .ref2-frame-wrap {
-      position: absolute;
-      inset: 0;
-      transform-origin: center center;
-      transform: scale(1);
-    }
-    .ref2-frame-wrap.burst-in {
-      animation: ref2BurstIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes ref2BurstIn {
-      0% { transform: scale(0.28); opacity: 0.2; }
-      75% { transform: scale(1.04); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .ref2-frame-wrap.shrink-smooth {
-      animation: ref2ShrinkSmooth 2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
-    }
-    @keyframes ref2ShrinkSmooth {
-      0% { transform: scale(1); }
-      100% { transform: scale(0.5); }
-    }
-
-    .ref2-frame-wrap.shrink-hold {
-      transform: scale(0.5);
-    }
-
-    .ref2-grid-line-v1, .ref2-grid-line-v2 {
-      position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(148, 163, 184, 0.78);
-    }
+    .ref2-grid-line-v1, .ref2-grid-line-v2 { position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(148, 163, 184, 0.78); }
     .ref2-grid-line-v1 { left: 19%; }
     .ref2-grid-line-v2 { right: 19%; }
-
-    .ref2-grid-line-h1, .ref2-grid-line-h2 {
-      position: absolute; left: 0; right: 0; height: 1.5px; background: rgba(148, 163, 184, 0.78);
-    }
+    .ref2-grid-line-h1, .ref2-grid-line-h2 { position: absolute; left: 0; right: 0; height: 1.5px; background: rgba(148, 163, 184, 0.78); }
     .ref2-grid-line-h1 { top: 26%; }
     .ref2-grid-line-h2 { bottom: 26%; }
 
-    .ref2-media-box {
-      position: absolute;
-      left: 19%; right: 19%; top: 26%; bottom: 26%;
-      border: 1.5px solid rgba(203, 213, 225, 0.92);
-      background: rgba(15, 23, 42, 0.55);
-      overflow: hidden;
-      z-index: 6;
-    }
-    .ref2-media-box img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transform: scale(1.1); transition: transform 3s ease-out;
-    }
+    .ref2-media-box { position: absolute; left: 19%; right: 19%; top: 26%; bottom: 26%; border: 1.5px solid rgba(203, 213, 225, 0.92); background: rgba(15, 23, 42, 0.55); overflow: hidden; z-index: 6; }
+    .ref2-media-box img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.1); }
 
-    .corner-pixel {
-      position: absolute;
-      width: 3px; height: 3px;
-      border-radius: 50%;
-      background: #facc15;
-      box-shadow: 0 0 6px rgba(250, 204, 21, 0.85);
-      z-index: 12;
-      transition: all 0.25s ease;
-    }
-    .ref2-layer.dot-7px .corner-pixel {
-      width: 7px;
-      height: 7px;
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
-    }
+    .corner-pixel { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #facc15; box-shadow: 0 0 6px rgba(250, 204, 21, 0.85); z-index: 12; }
+    .ref2-layer.dot-7px .corner-pixel { width: 7px; height: 7px; box-shadow: 0 0 10px rgba(250, 204, 21, 0.95); }
     .cp-tl { left: 19%; top: 26%; transform: translate(-50%, -50%); }
     .cp-tr { right: 19%; top: 26%; transform: translate(50%, -50%); }
     .cp-bl { left: 19%; bottom: 26%; transform: translate(-50%, 50%); }
     .cp-br { right: 19%; bottom: 26%; transform: translate(50%, 50%); }
 
-    .ref2-text-wild {
-      position: absolute; right: 6%; bottom: calc(74% + 8px); color: #f8fafc;
-      font-size: 46px; font-weight: 700; line-height: 0.9; letter-spacing: -1px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88); transform-origin: bottom right;
-    }
-    .ref2-text-small {
-      position: absolute; left: 5%; top: calc(26% + 8px); color: #e2e8f0;
-      font-family: 'Baloo Da 2', sans-serif; font-size: 13px; font-weight: 700;
-      line-height: 1.25; text-align: right; width: 12%; transform-origin: top right;
-    }
-    .ref2-frame-wrap.shrink-hold .ref2-text-wild,
-    .ref2-frame-wrap.shrink-hold .ref2-text-small {
-      transform: scale(2);
-    }
-    .ref2-frame-wrap.shrink-smooth .ref2-text-wild,
-    .ref2-frame-wrap.shrink-smooth .ref2-text-small {
-      animation: ref2TextCounterScale 2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
-    }
-    @keyframes ref2TextCounterScale {
-      0% { transform: scale(1); }
-      100% { transform: scale(2); }
-    }
+    .ref2-text-wild { position: absolute; right: 6%; bottom: calc(74% + 8px); color: #f8fafc; font-size: 46px; font-weight: 700; line-height: 0.9; letter-spacing: -1px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88); transform-origin: bottom right; }
+    .ref2-text-small { position: absolute; left: 5%; top: calc(26% + 8px); color: #e2e8f0; font-family: 'Baloo Da 2', sans-serif; font-size: 13px; font-weight: 700; line-height: 1.25; text-align: right; width: 12%; transform-origin: top right; }
+    .ref2-frame-wrap.shrink-hold .ref2-text-wild, .ref2-frame-wrap.shrink-hold .ref2-text-small { transform: scale(2); }
+    .ref2-frame-wrap.shrink-smooth .ref2-text-wild, .ref2-frame-wrap.shrink-smooth .ref2-text-small { animation: ref2TextCounterScale 2s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+    @keyframes ref2TextCounterScale { 0% { transform: scale(1); } 100% { transform: scale(2); } }
 
-    /* 25.5-30s: ফ্রেম/গ্রিডসহ manik01.png লিফট + নিচের ২ ছবি বার্স্ট */
-    #scene2Stage {
-      position: absolute;
-      inset: 0;
-      z-index: 60;
-      pointer-events: none;
-      opacity: 0;
-      background: transparent;
-      transition: opacity 0.22s ease;
-    }
+    /* 25.5-30s: ৩-ছবি বার্স্ট */
+    #scene2Stage { position: absolute; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: transparent; transition: opacity 0.22s ease; }
     #scene2Stage.active { opacity: 1; }
-
-    .scene2-container {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      row-gap: 36px;
-    }
-    .scene2-lower-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      column-gap: 36px;
-    }
-
-    .equal-grid-card {
-      position: relative;
-      width: 200px;
-      height: 200px;
-      opacity: 0;
-      transform: scale(0.15) translateY(16px);
-      transition: opacity 0.24s ease-out, transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    #cardTopManik.lift-from-center {
-      opacity: 1;
-      animation: manikLiftToTop 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes manikLiftToTop {
-      0% { transform: translateY(118px) scale(1); }
-      100% { transform: translateY(0) scale(1); }
-    }
-    .equal-grid-card.pop-in {
-      opacity: 1;
-      transform: scale(1) translateY(0px);
-    }
-    .equal-grid-card svg.grid-ext-svg {
-      position: absolute;
-      left: -40px; top: -40px;
-      width: calc(100% + 80px); height: calc(100% + 80px);
-      z-index: 7; pointer-events: none; overflow: visible;
-    }
-    .equal-card-media {
-      position: relative; width: 100%; height: 100%; overflow: hidden;
-      background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(203, 213, 225, 0.92); z-index: 2;
-    }
-    .equal-card-media img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transform: scale(1.16); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    .scene2-container { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: 36px; }
+    .scene2-lower-row { display: flex; align-items: center; justify-content: center; column-gap: 36px; }
+    .equal-grid-card { position: relative; width: 200px; height: 200px; opacity: 0; transform: scale(0.15) translateY(16px); transition: opacity 0.24s ease-out, transform 0.52s cubic-bezier(0.16, 1, 0.3, 1); }
+    #cardTopManik.lift-from-center { opacity: 1; animation: manikLiftToTop 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes manikLiftToTop { 0% { transform: translateY(118px) scale(1); } 100% { transform: translateY(0) scale(1); } }
+    .equal-grid-card.pop-in { opacity: 1; transform: scale(1) translateY(0px); }
+    .equal-grid-card svg.grid-ext-svg { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); z-index: 7; pointer-events: none; overflow: visible; }
+    .equal-card-media { position: relative; width: 100%; height: 100%; overflow: hidden; background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(203, 213, 225, 0.92); z-index: 2; }
+    .equal-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.16); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .equal-grid-card.burst-zoom .equal-card-media img { transform: scale(1); }
-    .equal-card-tag {
-      position: absolute; bottom: 6px; left: 6px; z-index: 8; padding: 2px 7px; border-radius: 4px;
-      background: rgba(7, 10, 18, 0.85); border: 1px solid rgba(250, 204, 21, 0.65);
-      color: #facc15; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 0.8px;
-    }
+    .equal-card-tag { position: absolute; bottom: 6px; left: 6px; z-index: 8; padding: 2px 7px; border-radius: 4px; background: rgba(7, 10, 18, 0.85); border: 1px solid rgba(250, 204, 21, 0.65); color: #facc15; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 0.8px; }
 
-    /* ড্যাশড গ্রিড সিন (১ ও ২ ডুপলিকেট — কোনো rotate/scale নেই, হ্যান্ডেলগুলো লাইনে লকড) */
-    .ae-grid-stage {
-      position: absolute;
-      inset: 0;
-      z-index: 65;
-      pointer-events: none;
-      opacity: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.25s ease;
-    }
+    /* ড্যাশড গ্রিড সিন ১ (লকড) */
+    .ae-grid-stage { position: absolute; inset: 0; z-index: 65; pointer-events: none; opacity: 0; display: flex; align-items: center; justify-content: center; transition: opacity 0.25s ease; }
     .ae-grid-stage.active { opacity: 1; }
-
-    .ae-guide-h {
-      position: absolute; left: 6%; right: 6%; height: 0;
-      border-top: 1.875px dashed #94a3b8;
-    }
+    .ae-guide-h { position: absolute; left: 6%; right: 6%; height: 0; border-top: 1.875px dashed #94a3b8; }
     .ae-guide-h.top { top: 35%; }
     .ae-guide-h.bottom { bottom: 35%; }
-
-    .ae-guide-v {
-      position: absolute; top: 14%; bottom: 14%; width: 0;
-      border-left: 1.875px dashed #94a3b8;
-    }
+    .ae-guide-v { position: absolute; top: 14%; bottom: 14%; width: 0; border-left: 1.875px dashed #94a3b8; }
     .ae-guide-v.left { left: 16%; }
     .ae-guide-v.right { right: 16%; }
-
-    .ae-mask-box {
-      position: relative;
-      width: 68%;
-      height: 64px;
-      border: 1.875px dashed #94a3b8;
-      background: rgba(148, 163, 184, 0.12);
-      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-    }
+    .ae-mask-box { position: relative; width: 68%; height: 64px; border: 1.875px dashed #94a3b8; background: rgba(148, 163, 184, 0.12); transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
     .ae-mask-box.expanded { height: 190px; }
-
-    /* ৪ কোণের হলুদ হ্যান্ডেল ঠিক বর্ডার লাইনের ইন্টারসেকশনে লকড */
-    .ae-handle {
-      position: absolute;
-      width: 11px;
-      height: 11px;
-      background: #facc15;
-      border: 1.5px solid #fef08a;
-      box-sizing: border-box;
-    }
+    .ae-handle { position: absolute; width: 11px; height: 11px; background: #facc15; border: 1.5px solid #fef08a; box-sizing: border-box; }
     .ae-handle.tl { left: -5.5px; top: -5.5px; }
     .ae-handle.tr { right: -5.5px; top: -5.5px; }
     .ae-handle.bl { left: -5.5px; bottom: -5.5px; }
     .ae-handle.br { right: -5.5px; bottom: -5.5px; }
 
+    /* ডুপলিকেট ড্যাশড গ্রিড সিন ২ (15s: 1s পর পপ-ইন + 5s ড্র্যাগ অ্যানিমেশন + woman.png & lady.png) */
+    #aeGridStage2 .ae-handle {
+      opacity: 0;
+      transform: scale(0.2);
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #aeGridStage2.dots-pop .ae-handle {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* হাত দিয়ে টেনে আনার মতো হলুদ ড্র্যাগ ইন্ডিকেটর */
+    .drag-cursor-hand {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.25);
+      border: 2px solid #facc15;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+    .drag-cursor-hand.dragging {
+      opacity: 1;
+      animation: handDragTlToBr 5s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+    }
+    @keyframes handDragTlToBr {
+      0%   { left: 0%;   top: 0%;   transform: translate(-50%, -50%) scale(1.1); }
+      18%  { left: 22%;  top: 24%;  transform: translate(-50%, -50%) scale(0.95); }
+      52%  { left: 62%;  top: 64%;  transform: translate(-50%, -50%) scale(1); }
+      88%  { left: 96%;  top: 96%;  transform: translate(-50%, -50%) scale(0.95); }
+      100% { left: 100%; top: 100%; transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+    }
+
+    /* বাম-উপর থেকে আসা woman.png ও lady.png (মাঝখানে স্কেল অনুপাতে ফাঁকা) */
+    .dup-media-row {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 82%;
+      display: flex;
+      justify-content: space-between;
+      gap: 26px; /* মাঝখানে স্কেল অনুপাতে ফাঁকা */
+      pointer-events: none;
+      z-index: 15;
+    }
+    .dup-photo-card {
+      width: calc(50% - 13px);
+      aspect-ratio: 4 / 3;
+      border: 1.875px solid rgba(250, 204, 21, 0.9);
+      background: rgba(15, 23, 42, 0.72);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate(-110px, -110px) scale(0.72);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .dup-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dup-photo-card.woman.pull-in {
+      animation: pullWomanFromTl 5s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+    }
+    .dup-photo-card.lady.pull-in {
+      animation: pullLadyFromTl 5s cubic-bezier(0.45, 0, 0.55, 1) 0.12s forwards;
+    }
+    @keyframes pullWomanFromTl {
+      0%   { opacity: 0; transform: translate(-130px, -120px) scale(0.68); }
+      20%  { opacity: 1; transform: translate(-55px, -45px) scale(0.84); }
+      75%  { opacity: 1; transform: translate(-8px, -4px) scale(0.98); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes pullLadyFromTl {
+      0%   { opacity: 0; transform: translate(-90px, -120px) scale(0.68); }
+      20%  { opacity: 1; transform: translate(-25px, -45px) scale(0.84); }
+      75%  { opacity: 1; transform: translate(4px, -4px) scale(0.98); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+
     /* কন্ট্রোল ও ৫০% বড় টাইম কার্ড */
-    .side-left {
-      position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 8px;
-    }
-    .status-indicator {
-      display: flex; align-items: center; gap: 9px;
-      background: rgba(27, 34, 44, 0.92); border: 1px solid rgba(245, 185, 66, 0.4);
-      padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; pointer-events: none;
-    }
-    .status-dot {
-      width: 12px; height: 12px; border-radius: 50%; background-color: #22c55e; box-shadow: 0 0 8px #22c55e;
-    }
+    .side-left { position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
+    .status-indicator { display: flex; align-items: center; gap: 9px; background: rgba(27, 34, 44, 0.92); border: 1px solid rgba(245, 185, 66, 0.4); padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; pointer-events: none; }
+    .status-dot { width: 12px; height: 12px; border-radius: 50%; background-color: #22c55e; box-shadow: 0 0 8px #22c55e; }
     .status-indicator.paused .status-dot { background-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
-
-    .jump-btn {
-      padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(250, 204, 21, 0.45);
-      background: rgba(27, 34, 44, 0.94); color: #fde047;
-      font-family: 'Baloo Da 2', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;
-    }
-
-    .side-right {
-      position: fixed; top: 16px; right: 16px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
-    }
-    .ctrl-btn {
-      min-width: 168px; padding: 11px 17px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(27, 34, 44, 0.92); color: #f8fafc; font-family: 'Baloo Da 2', sans-serif;
-      font-size: 15px; font-weight: 700; cursor: pointer;
-    }
-    .time-btn {
-      min-width: 190px; padding: 13px 20px; cursor: default;
-      background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 16px; font-weight: 800;
-    }
+    .jump-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(250, 204, 21, 0.45); background: rgba(27, 34, 44, 0.94); color: #fde047; font-family: 'Baloo Da 2', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .side-right { position: fixed; top: 16px; right: 16px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .ctrl-btn { min-width: 168px; padding: 11px 17px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(27, 34, 44, 0.92); color: #f8fafc; font-family: 'Baloo Da 2', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .time-btn { min-width: 190px; padding: 13px 20px; cursor: default; background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 16px; font-weight: 800; }
 
     .ref-arrow-wrapper { position: relative; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
     .ref-arrow-pulse-ring { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.38); animation: refArrowPulse 1.35s ease-out infinite; }
@@ -488,7 +361,6 @@
   <div id="aeFlashOverlay"></div>
 
   <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন">
-    <!-- ১২:১৬ কাজের এরিয়ার ভেতরে মোশান টাইলস ও 45° ক্রসড ট্রানজিশন -->
     <div id="motionTilesOverlay">
       <div class="tiles-grid">
         <div class="motion-tile" style="--col:0"></div><div class="motion-tile" style="--col:1"></div><div class="motion-tile" style="--col:2"></div><div class="motion-tile" style="--col:3"></div>
@@ -502,8 +374,7 @@
 
     <div id="gridStage">
       <div id="ref1Layer" class="ref1-layer">
-        <div class="ref1-v"></div>
-        <div class="ref1-h"></div>
+        <div class="ref1-v"></div><div class="ref1-h"></div>
         <div class="ref1-stillness">STILLNESS</div>
         <div class="ref1-sub-top">STILLNESS<br>HAS ITS<br>OWN<br>SOUND.</div>
         <div class="ref1-sub-bot">SOME<br>JOURNEYS<br>MOVE SLOW</div>
@@ -512,22 +383,13 @@
 
       <div id="ref2Layer" class="ref2-layer">
         <div id="ref2FrameWrap" class="ref2-frame-wrap">
-          <div class="ref2-grid-line-v1"></div>
-          <div class="ref2-grid-line-v2"></div>
-          <div class="ref2-grid-line-h1"></div>
-          <div class="ref2-grid-line-h2"></div>
-
-          <div class="corner-pixel cp-tl"></div>
-          <div class="corner-pixel cp-tr"></div>
-          <div class="corner-pixel cp-bl"></div>
-          <div class="corner-pixel cp-br"></div>
-
+          <div class="ref2-grid-line-v1"></div><div class="ref2-grid-line-v2"></div>
+          <div class="ref2-grid-line-h1"></div><div class="ref2-grid-line-h2"></div>
+          <div class="corner-pixel cp-tl"></div><div class="corner-pixel cp-tr"></div>
+          <div class="corner-pixel cp-bl"></div><div class="corner-pixel cp-br"></div>
           <div class="ref2-text-small">শালবন<br>বিহার</div>
           <div class="ref2-text-wild">WILD.</div>
-
-          <div id="ref2MediaBox" class="ref2-media-box">
-            <img id="manikImg" src="manik01.png" alt="manik01" />
-          </div>
+          <div id="ref2MediaBox" class="ref2-media-box"><img src="manik01.png" alt="manik01" /></div>
         </div>
       </div>
     </div>
@@ -540,15 +402,12 @@
             <line x1="0" y1="240" x2="280" y2="240" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
             <line x1="40" y1="0" x2="40" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
             <line x1="240" y1="0" x2="240" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-            <circle cx="40" cy="40" r="2.5" fill="#facc15" />
-            <circle cx="240" cy="40" r="2.5" fill="#facc15" />
-            <circle cx="40" cy="240" r="2.5" fill="#facc15" />
-            <circle cx="240" cy="240" r="2.5" fill="#facc15" />
+            <circle cx="40" cy="40" r="2.5" fill="#facc15" /><circle cx="240" cy="40" r="2.5" fill="#facc15" />
+            <circle cx="40" cy="240" r="2.5" fill="#facc15" /><circle cx="240" cy="240" r="2.5" fill="#facc15" />
           </svg>
           <div class="equal-card-media"><img src="manik01.png" alt="manik01" /></div>
           <div class="equal-card-tag">MANIK01.PNG</div>
         </div>
-
         <div class="scene2-lower-row">
           <div id="cardLeftLady" class="equal-grid-card">
             <svg class="grid-ext-svg" viewBox="0 0 280 280" fill="none">
@@ -556,25 +415,20 @@
               <line x1="0" y1="240" x2="280" y2="240" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
               <line x1="40" y1="0" x2="40" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
               <line x1="240" y1="0" x2="240" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-              <circle cx="40" cy="40" r="2.5" fill="#facc15" />
-              <circle cx="240" cy="40" r="2.5" fill="#facc15" />
-              <circle cx="40" cy="240" r="2.5" fill="#facc15" />
-              <circle cx="240" cy="240" r="2.5" fill="#facc15" />
+              <circle cx="40" cy="40" r="2.5" fill="#facc15" /><circle cx="240" cy="40" r="2.5" fill="#facc15" />
+              <circle cx="40" cy="240" r="2.5" fill="#facc15" /><circle cx="240" cy="240" r="2.5" fill="#facc15" />
             </svg>
             <div class="equal-card-media"><img src="lady.png" alt="lady" /></div>
             <div class="equal-card-tag">LADY.PNG</div>
           </div>
-
           <div id="cardRightWoman" class="equal-grid-card">
             <svg class="grid-ext-svg" viewBox="0 0 280 280" fill="none">
               <line x1="0" y1="40" x2="280" y2="40" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
               <line x1="0" y1="240" x2="280" y2="240" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
               <line x1="40" y1="0" x2="40" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
               <line x1="240" y1="0" x2="240" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-              <circle cx="40" cy="40" r="2.5" fill="#facc15" />
-              <circle cx="240" cy="40" r="2.5" fill="#facc15" />
-              <circle cx="40" cy="240" r="2.5" fill="#facc15" />
-              <circle cx="240" cy="240" r="2.5" fill="#facc15" />
+              <circle cx="40" cy="40" r="2.5" fill="#facc15" /><circle cx="240" cy="40" r="2.5" fill="#facc15" />
+              <circle cx="40" cy="240" r="2.5" fill="#facc15" /><circle cx="240" cy="240" r="2.5" fill="#facc15" />
             </svg>
             <div class="equal-card-media"><img src="woman.png" alt="woman" /></div>
             <div class="equal-card-tag">WOMAN.PNG</div>
@@ -585,29 +439,26 @@
 
     <!-- ড্যাশড গ্রিড সিন ১ -->
     <div id="aeGridStage" class="ae-grid-stage">
-      <div class="ae-guide-h top"></div>
-      <div class="ae-guide-h bottom"></div>
-      <div class="ae-guide-v left"></div>
-      <div class="ae-guide-v right"></div>
+      <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
+      <div class="ae-guide-v left"></div><div class="ae-guide-v right"></div>
       <div id="aeMaskBox" class="ae-mask-box">
-        <span class="ae-handle tl"></span>
-        <span class="ae-handle tr"></span>
-        <span class="ae-handle bl"></span>
-        <span class="ae-handle br"></span>
+        <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
+        <span class="ae-handle bl"></span><span class="ae-handle br"></span>
       </div>
     </div>
 
-    <!-- ড্যাশড গ্রিড সিন ২ (ডুপলিকেট — হুবহু একই লাইনে লকড) -->
+    <!-- ডুপলিকেট ড্যাশড গ্রিড সিন ২ (15s) -->
     <div id="aeGridStage2" class="ae-grid-stage">
-      <div class="ae-guide-h top"></div>
-      <div class="ae-guide-h bottom"></div>
-      <div class="ae-guide-v left"></div>
-      <div class="ae-guide-v right"></div>
+      <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
+      <div class="ae-guide-v left"></div><div class="ae-guide-v right"></div>
       <div id="aeMaskBox2" class="ae-mask-box">
-        <span class="ae-handle tl"></span>
-        <span class="ae-handle tr"></span>
-        <span class="ae-handle bl"></span>
-        <span class="ae-handle br"></span>
+        <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
+        <span class="ae-handle bl"></span><span class="ae-handle br"></span>
+        <div id="dragCursorHand" class="drag-cursor-hand"></div>
+      </div>
+      <div class="dup-media-row">
+        <div id="dupWomanCard" class="dup-photo-card woman"><img src="woman.png" alt="woman" /></div>
+        <div id="dupLadyCard" class="dup-photo-card lady"><img src="lady.png" alt="lady" /></div>
       </div>
     </div>
   </div>
@@ -618,13 +469,13 @@
       <span id="statusText">ম্যাপ অ্যানিমেশন</span>
     </div>
     <button id="jumpGrid1Btn" class="jump-btn" type="button">▶ 30.5s ড্যাশড গ্রিড ১</button>
-    <button id="jumpGrid2Btn" class="jump-btn" type="button">▶ 36s ড্যাশড গ্রিড ২</button>
+    <button id="jumpGrid2Btn" class="jump-btn" type="button">▶ 36s ডুপলিকেট (15s)</button>
   </div>
 
   <div class="side-right">
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 00:50</span>
+      <span id="timeDisplay">00:00 / 00:51</span>
     </button>
   </div>
 
@@ -647,10 +498,10 @@
     const T_TRANS2_MID        = 30500;
     const T_FLASH_END         = 31000;
     const T_GRID1_END         = 35500;
-    const T_GRID_TRANS_MID    = 36000;
+    const T_GRID_TRANS_MID    = 36000; // 35.5-36.5s মাঝামাঝি ট্রানজিশন
     const T_GRID_TRANS_END    = 36500;
-    const T_DASH_GRID_END     = 40000;
-    const TOTAL_DURATION_MS   = 50000;
+    const T_DASH_GRID_END     = 51000; // ডুপলিকেট সিন 15s (36s -> 51s)
+    const TOTAL_DURATION_MS   = 51000;
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -747,6 +598,9 @@
     const aeMaskBox = document.getElementById('aeMaskBox');
     const aeGridStage2 = document.getElementById('aeGridStage2');
     const aeMaskBox2 = document.getElementById('aeMaskBox2');
+    const dragCursorHand = document.getElementById('dragCursorHand');
+    const dupWomanCard = document.getElementById('dupWomanCard');
+    const dupLadyCard = document.getElementById('dupLadyCard');
 
     const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
@@ -756,17 +610,17 @@
     const timeDisplay = document.getElementById('timeDisplay');
 
     let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0, flyStarted = false;
-    let liftBurstTriggered = false;
+    let liftBurstTriggered = false, dupDragTriggered = false;
 
     function formatTime(ms) {
-      const s = Math.min(50, Math.floor(ms / 1000));
-      return `00:${String(s).padStart(2, '0')} / 00:50`;
+      const s = Math.min(51, Math.floor(ms / 1000));
+      return `00:${String(s).padStart(2, '0')} / 00:51`;
     }
     function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
 
     function clearAllOverlays() {
-      gridStage.classList.remove('active', 'stage-zero');
-      ref1Layer.classList.remove('show', 'backdrop-dim');
+      gridStage.classList.remove('active');
+      ref1Layer.classList.remove('show');
       ref2Layer.classList.remove('show', 'dot-7px');
       ref2FrameWrap.classList.remove('burst-in', 'shrink-smooth', 'shrink-hold');
       scene2Stage.classList.remove('active');
@@ -775,8 +629,11 @@
       cardRightWoman.classList.remove('pop-in', 'burst-zoom');
       aeGridStage.classList.remove('active');
       aeMaskBox.classList.remove('expanded');
-      aeGridStage2.classList.remove('active');
+      aeGridStage2.classList.remove('active', 'dots-pop');
       aeMaskBox2.classList.remove('expanded');
+      dragCursorHand.classList.remove('dragging');
+      dupWomanCard.classList.remove('pull-in');
+      dupLadyCard.classList.remove('pull-in');
     }
 
     function triggerLiftAndEqualThreeGrid() {
@@ -794,6 +651,16 @@
       });
     }
 
+    function triggerDupDragSequence() {
+      dragCursorHand.classList.remove('dragging');
+      dupWomanCard.classList.remove('pull-in');
+      dupLadyCard.classList.remove('pull-in');
+      void dragCursorHand.offsetWidth;
+      dragCursorHand.classList.add('dragging');
+      dupWomanCard.classList.add('pull-in');
+      dupLadyCard.classList.add('pull-in');
+    }
+
     function startSequence(startAtMs = 0) {
       cancelAnimationFrame(rafId);
       map.stop();
@@ -801,6 +668,7 @@
       sequenceStartPerf = performance.now() - startAtMs;
       flyStarted = false;
       liftBurstTriggered = false;
+      dupDragTriggered = false;
       isPaused = false;
       statusIndicator.classList.remove('paused');
       clearAllOverlays();
@@ -888,36 +756,33 @@
         ref2Layer.classList.add('show');
         ref2FrameWrap.classList.add('shrink-hold');
         liftBurstTriggered = false;
-        statusText.textContent = elapsed >= T_SHRINK_HOLD_END ? 'ট্রানজিশন ১ (মাঝামাঝি পর্যন্ত)' : '0.5× স্কেলে স্থির (20–25s)';
+        statusText.textContent = elapsed >= T_SHRINK_HOLD_END ? 'ট্রানজিশন ১' : '0.5× স্কেলে স্থির (20–25s)';
       } else if (elapsed >= T_TRANS1_MID && elapsed < T_TRANS2_MID) {
         if (!liftBurstTriggered) {
           clearAllOverlays();
           liftBurstTriggered = true;
           triggerLiftAndEqualThreeGrid();
         }
-        statusText.textContent = isAnyTransition ? 'ট্রানজিশনের মাঝামাঝি সিন বদল' : 'লিফট + ৩-ছবি বার্স্ট';
+        statusText.textContent = 'লিফট + ৩-ছবি বার্স্ট';
       } else if (elapsed >= T_TRANS2_MID && elapsed < T_GRID_TRANS_MID) {
         clearAllOverlays();
         aeGridStage.classList.add('active');
         const sec = Math.max(0, (elapsed - T_FLASH_END) / 1000);
         aeMaskBox.classList.toggle('expanded', (sec >= 1.2 && sec < 3.4) || (sec >= 4.0 && sec < 4.5));
-        statusText.textContent = isTransition2 ? 'ট্রানজিশন ২ (ড্যাশড গ্রিড ১)' : 'ড্যাশড গ্রিড ১';
+        dupDragTriggered = false;
+        statusText.textContent = 'ড্যাশড গ্রিড ১';
       } else if (elapsed >= T_GRID_TRANS_MID && elapsed < T_DASH_GRID_END) {
-        clearAllOverlays();
+        aeGridStage.classList.remove('active');
         aeGridStage2.classList.add('active');
-        const sec2 = Math.max(0, (elapsed - T_GRID_TRANS_MID) / 1000);
-        aeMaskBox2.classList.toggle('expanded', (sec2 >= 0.8 && sec2 < 2.3) || (sec2 >= 2.8 && sec2 <= 4.0));
-        statusText.textContent = isGridMidTransition ? 'মাঝামাঝি ট্রানজিশন (ড্যাশড গ্রিড ২)' : 'ড্যাশড গ্রিড ২ (ডুপলিকেট)';
-      } else {
-        clearAllOverlays();
-        statusText.textContent = 'রিপিট ম্যাপ অ্যানিমেশন';
-        const rSec = (elapsed - T_DASH_GRID_END) / 1000;
-        map.jumpTo({
-          center: SHALBAN_COORDS,
-          zoom: Math.max(11.8, SHALBAN_ZOOM - Math.min(4.0, rSec * 0.35)),
-          bearing: Math.sin(rSec * 0.5) * 24,
-          pitch: Math.min(32, 12 + rSec * 2)
-        });
+        const dupElapsed = elapsed - T_GRID_TRANS_MID; // 0 -> 15000ms
+        aeGridStage2.classList.toggle('dots-pop', dupElapsed >= 1000);
+        aeMaskBox2.classList.toggle('expanded', dupElapsed >= 1000 && dupElapsed < 6000);
+
+        if (dupElapsed >= 1000 && !dupDragTriggered) {
+          dupDragTriggered = true;
+          triggerDupDragSequence();
+        }
+        statusText.textContent = dupElapsed < 1000 ? 'ডুপলিকেট গ্রিড বেস (0–1s)' : (dupElapsed < 6000 ? 'ড্র্যাগ + woman/lady (1–6s)' : 'ডুপলিকেট গ্রিড হোল্ড (15s)');
       }
 
       if (elapsed < TOTAL_DURATION_MS) {
