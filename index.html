@@ -281,10 +281,7 @@
       color: #fde047; font-size: 12px; font-weight: 700; z-index: 15;
     }
 
-    /* সিন-৫: সিন-৪-এর ডুপলিকেট কপি
-       - 0-2s: বাম-উপরের কর্নার থেকে একসাথে লকড টানে woman.png ও lady.png
-       - 2-7s: স্থায়ী
-       - 7-12s (5s পর): একই লকড টানে manik01.png 1s ease-in-out এ ডান-নিচের কোণায় এসে বসে */
+    /* সিন-৫: সিন-৪-এর ডুপলিকেট কপি */
     .scene5-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #facc15; background: rgba(148, 163, 184, 0.12);
@@ -494,7 +491,7 @@
   <div class="side-right">
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 01:16</span>
+      <span id="timeDisplay">00:00 / 01:17</span>
     </button>
   </div>
 
@@ -505,8 +502,9 @@
     const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
     const SHALBAN_ZOOM = 15.8;
 
+    const T_LABEL_START       = 3000;  // 3s: ম্যাপ লেবেল শুরু
+    const T_LABEL_END         = 9000;  // 9s: ম্যাপ লেবেল শেষ
     const T_MAP_END           = 10000;
-    const T_LABEL_END         = 13000;
     const T_INTRO_END         = 15000;
     const T_BURST_END         = 18000;
     const T_SHRINK_SMOOTH_END = 20000;
@@ -519,7 +517,8 @@
     const T_SCENE4_START      = 46500;
     const T_SCENE4_END        = 61000;
     const T_SCENE5_START      = 61500; // সিন-৫ শুরু
-    const TOTAL_DURATION_MS   = 76500; // সিন-৫ (15s) সহ মোট 01:16
+    const T_SCENE5_END        = 76500; // সিন-৫ (15s) শেষ, এরপর ট্রানজিশন
+    const TOTAL_DURATION_MS   = 77000; // মোট 01:17
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -630,10 +629,10 @@
     let liftBurstTriggered = false, scene3PullStarted = false, scene5PairStarted = false, scene5ManikStarted = false;
 
     function formatTime(ms) {
-      const s = Math.min(76, Math.floor(ms / 1000));
+      const s = Math.min(77, Math.floor(ms / 1000));
       const m = Math.floor(s / 60);
       const rem = s % 60;
-      return `0${m}:${String(rem).padStart(2, '0')} / 01:16`;
+      return `0${m}:${String(rem).padStart(2, '0')} / 01:17`;
     }
     function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
 
@@ -711,16 +710,16 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      if (!flyStarted && elapsed < 4000) {
+      if (!flyStarted && elapsed < 3000) {
         flyStarted = true;
         map.flyTo({
           center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM, bearing: 0, pitch: 0,
-          duration: Math.max(200, 4000 - elapsed), essential: true, curve: 1.35,
+          duration: Math.max(200, 3000 - elapsed), essential: true, curve: 1.35,
           easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
         });
       }
-      if (elapsed >= 4000 && elapsed < T_MAP_END) {
-        const t = (elapsed - 4000) / 6000;
+      if (elapsed >= 3000 && elapsed < T_MAP_END) {
+        const t = (elapsed - 3000) / 7000;
         map.jumpTo({
           center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM,
           bearing: Math.sin(Math.PI * t) * 35,
@@ -728,20 +727,29 @@
         });
       }
 
-      setMapLabelOpacity(elapsed >= T_MAP_END && elapsed < T_LABEL_END ? Math.min(1, (elapsed - T_MAP_END) / 400) : 0);
+      // 3-9s ম্যাপ লেবেল
+      setMapLabelOpacity(
+        elapsed >= T_LABEL_START && elapsed < T_LABEL_END
+          ? Math.min(1, (elapsed - T_LABEL_START) / 400)
+          : 0
+      );
 
+      // সিন-৩, সিন-৪ ও সিন-৫ শেষ হওয়ার পর ট্রানজিশনসহ সকল ট্রানজিশন
       const isTransition1 = elapsed >= T_SHRINK_HOLD_END && elapsed < T_TRANS1_END;
       const isTransition2 = elapsed >= T_SCENE2_END - 500 && elapsed < T_SCENE3_START;
       const isTransition3 = elapsed >= T_SCENE3_END && elapsed < T_SCENE4_START;
       const isTransition4 = elapsed >= T_SCENE4_END && elapsed < T_SCENE5_START;
-      const isAnyTransition = isTransition1 || isTransition2 || isTransition3 || isTransition4;
+      const isTransition5 = elapsed >= T_SCENE5_END && elapsed < TOTAL_DURATION_MS;
+      const isAnyTransition = isTransition1 || isTransition2 || isTransition3 || isTransition4 || isTransition5;
       flashEl.classList.toggle('flash', isAnyTransition);
       motionTilesEl.classList.toggle('active', isAnyTransition);
 
-      if (elapsed < T_LABEL_END) {
+      if (elapsed < T_MAP_END) {
         clearAllOverlays();
-        statusText.textContent = elapsed < T_MAP_END ? 'সিন-১: ম্যাপ অ্যানিমেশন' : 'সিন-১: ম্যাপ লেবেল';
-      } else if (elapsed >= T_LABEL_END && elapsed < T_INTRO_END) {
+        statusText.textContent = (elapsed >= T_LABEL_START && elapsed < T_LABEL_END)
+          ? 'সিন-১: ম্যাপ লেবেল (3–9s)'
+          : 'সিন-১: ম্যাপ অ্যানিমেশন';
+      } else if (elapsed >= T_MAP_END && elapsed < T_INTRO_END) {
         clearAllOverlays();
         scene1Stage.classList.add('active');
         ref1Layer.classList.add('show');
@@ -798,8 +806,8 @@
         scene4Stage.classList.add('active');
         scene5PairStarted = false;
         scene5ManikStarted = false;
-        statusText.textContent = 'সিন-৪: ডুপলিকেট';
-      } else if (elapsed >= T_SCENE4_END && elapsed < TOTAL_DURATION_MS) {
+        statusText.textContent = elapsed < T_SCENE4_START ? 'ট্রানজিশন ৩' : 'সিন-৪: ডুপলিকেট';
+      } else if (elapsed >= T_SCENE4_END && elapsed < T_SCENE5_END) {
         scene1Stage.classList.remove('active');
         scene2Stage.classList.remove('active');
         scene3Stage.classList.remove('active');
@@ -807,7 +815,9 @@
         scene5Stage.classList.add('active');
 
         const s5Elapsed = Math.max(0, elapsed - T_SCENE5_START);
-        if (s5Elapsed < 2000) {
+        if (elapsed < T_SCENE5_START) {
+          statusText.textContent = 'ট্রানজিশন ৪';
+        } else if (s5Elapsed < 2000) {
           if (!scene5PairStarted) {
             scene5PairStarted = true;
             scene5Stage.classList.remove('pair-ready', 'manik-pull', 'manik-done');
@@ -832,6 +842,9 @@
           scene5Stage.classList.add('pair-ready', 'manik-done');
           statusText.textContent = 'সিন-৫: হোল্ড (15s)';
         }
+      } else {
+        clearAllOverlays();
+        statusText.textContent = 'ট্রানজিশন ৫ (সিন-৫ সমাপ্ত)';
       }
 
       if (elapsed < TOTAL_DURATION_MS) {
@@ -846,7 +859,7 @@
     workArea.addEventListener('click', togglePlayPause);
     window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); } });
     restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
-    jumpScene1Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_LABEL_END); });
+    jumpScene1Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_LABEL_START); });
     jumpScene2Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_TRANS1_MID); });
     jumpScene3Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE3_START); });
     jumpScene4Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE4_START); });
