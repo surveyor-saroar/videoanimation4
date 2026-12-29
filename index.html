@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (Motion Tiles + Crossed Transition)</title>
+  <title>শালবন বিহার - videoanimation4 (Complete 12:16 Tiles + Crossed 45°)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,79 +71,6 @@
       opacity: 1;
     }
 
-    /* নতুন: মোশান টাইলস ও ক্রসড (Crossed) ট্রানজিশন ওভারলে */
-    #motionTilesOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 76;
-      pointer-events: none;
-      opacity: 0;
-      overflow: hidden;
-      transition: opacity 0.16s ease;
-    }
-    #motionTilesOverlay.active {
-      opacity: 1;
-    }
-    .tiles-grid {
-      position: absolute;
-      inset: -10%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .motion-tile {
-      background: linear-gradient(135deg, rgba(165, 243, 252, 0.22), rgba(255, 255, 255, 0.12));
-      border: 1px solid rgba(165, 243, 252, 0.35);
-      transform: scale(0.92) translateY(0);
-    }
-    #motionTilesOverlay.active .motion-tile:nth-child(odd) {
-      animation: tileSlideOdd 0.55s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
-    }
-    #motionTilesOverlay.active .motion-tile:nth-child(even) {
-      animation: tileSlideEven 0.55s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
-    }
-    @keyframes tileSlideOdd {
-      0% { transform: translate(-18px, -12px) scale(0.92); opacity: 0.25; }
-      100% { transform: translate(18px, 12px) scale(1.02); opacity: 0.85; }
-    }
-    @keyframes tileSlideEven {
-      0% { transform: translate(18px, 12px) scale(0.92); opacity: 0.25; }
-      100% { transform: translate(-18px, -12px) scale(1.02); opacity: 0.85; }
-    }
-
-    .cross-line {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 140vmax;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.88), rgba(103, 232, 249, 0.85), transparent);
-      transform-origin: center center;
-    }
-    .cross-line.d1 {
-      transform: translate(-50%, -50%) rotate(45deg) scaleX(0);
-    }
-    .cross-line.d2 {
-      transform: translate(-50%, -50%) rotate(-45deg) scaleX(0);
-    }
-    #motionTilesOverlay.active .cross-line.d1 {
-      animation: crossSweep1 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    #motionTilesOverlay.active .cross-line.d2 {
-      animation: crossSweep2 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes crossSweep1 {
-      0% { transform: translate(-50%, -50%) rotate(45deg) scaleX(0); opacity: 0; }
-      60% { transform: translate(-50%, -50%) rotate(45deg) scaleX(1.05); opacity: 1; }
-      100% { transform: translate(-50%, -50%) rotate(45deg) scaleX(1); opacity: 0.7; }
-    }
-    @keyframes crossSweep2 {
-      0% { transform: translate(-50%, -50%) rotate(-45deg) scaleX(0); opacity: 0; }
-      60% { transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.05); opacity: 1; }
-      100% { transform: translate(-50%, -50%) rotate(-45deg) scaleX(1); opacity: 0.7; }
-    }
-
     /* ১২:১৬ স্বচ্ছ কাজের এরিয়া */
     #workArea {
       position: relative;
@@ -153,6 +80,101 @@
       background: transparent;
       cursor: pointer;
       overflow: hidden;
+    }
+
+    /* ১২:১৬ এরিয়ার ভেতরে মোশান টাইলস ও 45° ক্রসড ডায়াগোনাল ট্রানজিশন */
+    #motionTilesOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 76;
+      pointer-events: none;
+      opacity: 0;
+      overflow: hidden;
+      transition: opacity 0.14s ease;
+    }
+    #motionTilesOverlay.active {
+      opacity: 1;
+    }
+
+    .tiles-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .motion-tile {
+      background: linear-gradient(135deg, rgba(165, 243, 252, 0.24), rgba(255, 255, 255, 0.12));
+      border: 1px solid rgba(165, 243, 252, 0.36);
+      opacity: 0;
+      transform: translateX(-28px) scale(0.92);
+    }
+
+    /* বাম থেকে ডানে (col 0 -> 3) ক্রমান্বয়ে মোশান টাইলস অ্যানিমেশন */
+    #motionTilesOverlay.active .motion-tile {
+      animation: tileLeftToRight 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--col, 0) * 0.085s);
+    }
+
+    @keyframes tileLeftToRight {
+      0% {
+        opacity: 0;
+        transform: translateX(-28px) scale(0.92);
+      }
+      55% {
+        opacity: 0.85;
+        transform: translateX(6px) scale(1.02);
+      }
+      100% {
+        opacity: 0.45;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    /* 45 ডিগ্রী ক্রসড ডায়াগোনাল স্ল্যাশ (বাম থেকে ডানে শুরু) */
+    .cross-line {
+      position: absolute;
+      left: -15%;
+      top: 50%;
+      width: 130%;
+      height: 2.2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(103, 232, 249, 0.9) 25%,
+        rgba(255, 255, 255, 0.95) 55%,
+        transparent 100%
+      );
+      transform-origin: left center;
+      opacity: 0;
+    }
+
+    .cross-line.d1 {
+      transform: translateY(-50%) rotate(45deg) scaleX(0);
+    }
+    .cross-line.d2 {
+      transform: translateY(-50%) rotate(-45deg) scaleX(0);
+    }
+
+    #motionTilesOverlay.active .cross-line.d1 {
+      animation: crossDiag45Pos 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+    }
+    #motionTilesOverlay.active .cross-line.d2 {
+      animation: crossDiag45Neg 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+    }
+
+    @keyframes crossDiag45Pos {
+      0% { transform: translateY(-50%) rotate(45deg) scaleX(0); opacity: 0; }
+      65% { transform: translateY(-50%) rotate(45deg) scaleX(1.04); opacity: 1; }
+      100% { transform: translateY(-50%) rotate(45deg) scaleX(1); opacity: 0.72; }
+    }
+
+    @keyframes crossDiag45Neg {
+      0% { transform: translateY(-50%) rotate(-45deg) scaleX(0); opacity: 0; }
+      65% { transform: translateY(-50%) rotate(-45deg) scaleX(1.04); opacity: 1; }
+      100% { transform: translateY(-50%) rotate(-45deg) scaleX(1); opacity: 0.72; }
     }
 
     /* স্বচ্ছ গ্রিড স্টেজ */
@@ -336,7 +358,6 @@
       transform: scale(0.15) translateY(16px);
       transition: opacity 0.24s ease-out, transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    /* manik01.png সেন্টার থেকে লিফট হয়ে ওপরে উঠবে */
     #cardTopManik.lift-from-center {
       opacity: 1;
       animation: manikLiftToTop 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -370,7 +391,7 @@
       color: #facc15; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 0.8px;
     }
 
-    /* 31-40s: ড্যাশড গ্রিডের লাইন থিকনেস ২৫% চিকন (2.5px -> 1.875px) + হলুদ হ্যান্ডেল বক্স */
+    /* 31-40s: ড্যাশড গ্রিডের লাইন থিকনেস ২৫% চিকন (1.875px) + হলুদ হ্যান্ডেল বক্স */
     #aeGridStage {
       position: absolute;
       inset: 0;
@@ -408,7 +429,6 @@
     }
     #aeMaskBox.expanded { height: 190px; }
 
-    /* কালো হ্যান্ডেল বক্সগুলোর রঙ হলুদ */
     .ae-handle {
       position: absolute; width: 11px; height: 11px;
       background: #facc15;
@@ -419,7 +439,7 @@
     .ae-handle.bl { left: -6px; bottom: -6px; }
     .ae-handle.br { right: -6px; bottom: -6px; }
 
-    /* কন্ট্রোল ও বড় টাইম কার্ড */
+    /* কন্ট্রোল ও ৫০% বড় টাইম কার্ড */
     .side-left {
       position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 8px;
     }
@@ -463,19 +483,19 @@
   <div id="map"></div>
   <div id="aeFlashOverlay"></div>
 
-  <!-- নতুন: মোশান টাইলস ও ক্রসড ট্রানজিশন -->
-  <div id="motionTilesOverlay">
-    <div class="tiles-grid">
-      <div class="motion-tile"></div><div class="motion-tile"></div><div class="motion-tile"></div><div class="motion-tile"></div>
-      <div class="motion-tile"></div><div class="motion-tile"></div><div class="motion-tile"></div><div class="motion-tile"></div>
-      <div class="motion-tile"></div><div class="motion-tile"></div><div class="motion-tile"></div><div class="motion-tile"></div>
-      <div class="motion-tile"></div><div class="motion-tile"></div><div class="motion-tile"></div><div class="motion-tile"></div>
-    </div>
-    <div class="cross-line d1"></div>
-    <div class="cross-line d2"></div>
-  </div>
-
   <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন">
+    <!-- ১২:১৬ কাজের এরিয়ার ভেতরে মোশান টাইলস ও 45° ক্রসড ট্রানজিশন -->
+    <div id="motionTilesOverlay">
+      <div class="tiles-grid">
+        <div class="motion-tile" style="--col:0"></div><div class="motion-tile" style="--col:1"></div><div class="motion-tile" style="--col:2"></div><div class="motion-tile" style="--col:3"></div>
+        <div class="motion-tile" style="--col:0"></div><div class="motion-tile" style="--col:1"></div><div class="motion-tile" style="--col:2"></div><div class="motion-tile" style="--col:3"></div>
+        <div class="motion-tile" style="--col:0"></div><div class="motion-tile" style="--col:1"></div><div class="motion-tile" style="--col:2"></div><div class="motion-tile" style="--col:3"></div>
+        <div class="motion-tile" style="--col:0"></div><div class="motion-tile" style="--col:1"></div><div class="motion-tile" style="--col:2"></div><div class="motion-tile" style="--col:3"></div>
+      </div>
+      <div class="cross-line d1"></div>
+      <div class="cross-line d2"></div>
+    </div>
+
     <div id="gridStage">
       <div id="ref1Layer" class="ref1-layer">
         <div class="ref1-v"></div>
@@ -596,15 +616,14 @@
     const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
     const SHALBAN_ZOOM = 15.8;
 
-    // টাইমলাইন (ms)
     const T_MAP_END       = 10000; // 0-10s ম্যাপ অ্যানিমেশন
     const T_LABEL_END     = 13000; // 10-13s ম্যাপ টেক্সট লেবেল (বামের ডট 7px)
     const T_INTRO_END     = 15000; // 13-15s ক্রসহেয়ার গ্রিড
     const T_BURST_END     = 18000; // 15-18s হঠাৎ ফ্রেম গ্রিড + মানিক png + 4 কোণের হলুদ ডট 7px
     const T_SHRINK_END    = 25000; // 18-25s হঠাৎ গ্রিডসহ স্কেল ছোট হয়ে স্ক্রিনে আসা
-    const T_TRANS1_END    = 26000; // 25-26s সায়ান/সাদা ফ্ল্যাশ + মোশান টাইলস ও ক্রসড ট্রানজিশন
+    const T_TRANS1_END    = 26000; // 25-26s ফ্ল্যাশ + মোশান টাইলস ও 45° ক্রসড ট্রানজিশন
     const T_LIFT_END      = 30000; // 26-30s manik01.png লিফট + নিচের ২ ছবি সেন্টার বার্স্ট + ৩টি সমান 200x200px
-    const T_FLASH_END     = 31000; // 30-31s সায়ান/সাদা ফ্ল্যাশ + মোশান টাইলস ও ক্রসড ট্রানজিশন
+    const T_FLASH_END     = 31000; // 30-31s ফ্ল্যাশ + মোশান টাইলস ও 45° ক্রসড ট্রানজিশন
     const T_DASH_GRID_END = 40000; // 31-40s গ্রে ড্যাশড গ্রিড (25% চিকন: 1.875px) + হলুদ হ্যান্ডেল বক্স
     const TOTAL_DURATION_MS = 50000; // 40-50s রিপিট ম্যাপ অ্যানিমেশন
 
@@ -788,7 +807,6 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      // 0-10s ম্যাপ অ্যানিমেশন
       if (!flyStarted && elapsed < 4000) {
         flyStarted = true;
         map.flyTo({
@@ -806,10 +824,8 @@
         });
       }
 
-      // 10-13s ম্যাপ টেক্সট লেবেল (বামের ডট 7px)
       setMapLabelOpacity(elapsed >= T_MAP_END && elapsed < T_LABEL_END ? Math.min(1, (elapsed - T_MAP_END) / 400) : 0);
 
-      // মোশান টাইলস ও ক্রসড ট্রানজিশন + সায়ান/সাদা ফ্ল্যাশ
       const isTransition1 = elapsed >= T_SHRINK_END && elapsed < T_TRANS1_END;
       const isTransition2 = elapsed >= T_LIFT_END && elapsed < T_FLASH_END;
       const isAnyTransition = isTransition1 || isTransition2;
@@ -839,7 +855,7 @@
       } else if (isTransition1) {
         clearAllOverlays();
         liftBurstTriggered = false;
-        statusText.textContent = 'মোশান টাইলস + ক্রসড';
+        statusText.textContent = 'মোশান টাইলস + 45° ক্রসড';
       } else if (elapsed >= T_TRANS1_END && elapsed < T_LIFT_END) {
         statusText.textContent = 'লিফট + ৩-ছবি বার্স্ট';
         if (!liftBurstTriggered) {
@@ -849,7 +865,7 @@
         }
       } else if (isTransition2) {
         clearAllOverlays();
-        statusText.textContent = 'মোশান টাইলস + ক্রসড';
+        statusText.textContent = 'মোশান টাইলস + 45° ক্রসড';
       } else if (elapsed >= T_FLASH_END && elapsed < T_DASH_GRID_END) {
         clearAllOverlays();
         aeGridStage.classList.add('active');
