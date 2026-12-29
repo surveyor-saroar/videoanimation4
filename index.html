@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (Complete 12:16 Tiles + Crossed 45°)</title>
+  <title>শালবন বিহার - videoanimation4 (Smooth 18-20s Shrink + Mid-Transition Scenes)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -112,28 +112,17 @@
       transform: translateX(-28px) scale(0.92);
     }
 
-    /* বাম থেকে ডানে (col 0 -> 3) ক্রমান্বয়ে মোশান টাইলস অ্যানিমেশন */
     #motionTilesOverlay.active .motion-tile {
       animation: tileLeftToRight 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-delay: calc(var(--col, 0) * 0.085s);
     }
 
     @keyframes tileLeftToRight {
-      0% {
-        opacity: 0;
-        transform: translateX(-28px) scale(0.92);
-      }
-      55% {
-        opacity: 0.85;
-        transform: translateX(6px) scale(1.02);
-      }
-      100% {
-        opacity: 0.45;
-        transform: translateX(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateX(-28px) scale(0.92); }
+      55% { opacity: 0.85; transform: translateX(6px) scale(1.02); }
+      100% { opacity: 0.45; transform: translateX(0) scale(1); }
     }
 
-    /* 45 ডিগ্রী ক্রসড ডায়াগোনাল স্ল্যাশ (বাম থেকে ডানে শুরু) */
     .cross-line {
       position: absolute;
       left: -15%;
@@ -151,12 +140,8 @@
       opacity: 0;
     }
 
-    .cross-line.d1 {
-      transform: translateY(-50%) rotate(45deg) scaleX(0);
-    }
-    .cross-line.d2 {
-      transform: translateY(-50%) rotate(-45deg) scaleX(0);
-    }
+    .cross-line.d1 { transform: translateY(-50%) rotate(45deg) scaleX(0); }
+    .cross-line.d2 { transform: translateY(-50%) rotate(-45deg) scaleX(0); }
 
     #motionTilesOverlay.active .cross-line.d1 {
       animation: crossDiag45Pos 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
@@ -232,7 +217,7 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
-    /* ২. ref2Layer (15-18s বড় + 7px হলুদ ডট, 18-25s ছোট স্কেল) */
+    /* ২. ref2Layer (15-18s বড় + 7px হলুদ ডট, 18-20s ইজি-ইজি স্মুথলি ছোট, 20-25s স্থির) */
     .ref2-layer {
       position: absolute;
       inset: 0;
@@ -247,7 +232,6 @@
       inset: 0;
       transform-origin: center center;
       transform: scale(1);
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
     }
     .ref2-frame-wrap.burst-in {
       animation: ref2BurstIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -257,7 +241,18 @@
       75% { transform: scale(1.04); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .ref2-frame-wrap.shrink-small {
+
+    /* 18-20s: ইজি-ইজি (ease-in-out) স্মুথলি 1 -> 0.5 স্কেল */
+    .ref2-frame-wrap.shrink-smooth {
+      animation: ref2ShrinkSmooth 2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+    }
+    @keyframes ref2ShrinkSmooth {
+      0% { transform: scale(1); }
+      100% { transform: scale(0.5); }
+    }
+
+    /* 20-25s: 0.5x স্কেলে সময় নিয়ে স্থির বসে থাকা */
+    .ref2-frame-wrap.shrink-hold {
       transform: scale(0.5);
     }
 
@@ -286,7 +281,6 @@
       transform: scale(1.1); transition: transform 3s ease-out;
     }
 
-    /* 4 কোণের হলুদ ডট: 15-18s এ 7px বড় */
     .corner-pixel {
       position: absolute;
       width: 3px; height: 3px;
@@ -316,12 +310,20 @@
       font-family: 'Baloo Da 2', sans-serif; font-size: 13px; font-weight: 700;
       line-height: 1.25; text-align: right; width: 12%; transform-origin: top right;
     }
-    .ref2-frame-wrap.shrink-small .ref2-text-wild,
-    .ref2-frame-wrap.shrink-small .ref2-text-small {
+    .ref2-frame-wrap.shrink-hold .ref2-text-wild,
+    .ref2-frame-wrap.shrink-hold .ref2-text-small {
       transform: scale(2);
     }
+    .ref2-frame-wrap.shrink-smooth .ref2-text-wild,
+    .ref2-frame-wrap.shrink-smooth .ref2-text-small {
+      animation: ref2TextCounterScale 2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+    }
+    @keyframes ref2TextCounterScale {
+      0% { transform: scale(1); }
+      100% { transform: scale(2); }
+    }
 
-    /* 26-30s: ফ্রেম/গ্রিডসহ manik01.png লিফট হয়ে ওপরে যাবে + নিচের ২ ছবি সেন্টার বার্স্টে এসে ৩টি সমান 200x200px গ্রিড */
+    /* 25.5-30s: ফ্রেম/গ্রিডসহ manik01.png লিফট হয়ে ওপরে যাবে + নিচের ২ ছবি সেন্টার বার্স্টে এসে ৩টি সমান 200x200px গ্রিড */
     #scene2Stage {
       position: absolute;
       inset: 0;
@@ -391,7 +393,7 @@
       color: #facc15; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 0.8px;
     }
 
-    /* 31-40s: ড্যাশড গ্রিডের লাইন থিকনেস ২৫% চিকন (1.875px) + হলুদ হ্যান্ডেল বক্স */
+    /* 30.5-40s: ড্যাশড গ্রিডের লাইন থিকনেস ২৫% চিকন (1.875px) + হলুদ হ্যান্ডেল বক্স */
     #aeGridStage {
       position: absolute;
       inset: 0;
@@ -598,8 +600,8 @@
       <span class="status-dot"></span>
       <span id="statusText">ম্যাপ অ্যানিমেশন</span>
     </div>
-    <button id="jumpLiftBtn" class="jump-btn" type="button">▶ 26s লিফট + ৩-গ্রিড</button>
-    <button id="jumpGridBtn" class="jump-btn" type="button">▶ 31s ড্যাশড গ্রিড</button>
+    <button id="jumpLiftBtn" class="jump-btn" type="button">▶ 25.5s লিফট + ৩-গ্রিড</button>
+    <button id="jumpGridBtn" class="jump-btn" type="button">▶ 30.5s ড্যাশড গ্রিড</button>
   </div>
 
   <div class="side-right">
@@ -616,16 +618,19 @@
     const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
     const SHALBAN_ZOOM = 15.8;
 
-    const T_MAP_END       = 10000; // 0-10s ম্যাপ অ্যানিমেশন
-    const T_LABEL_END     = 13000; // 10-13s ম্যাপ টেক্সট লেবেল (বামের ডট 7px)
-    const T_INTRO_END     = 15000; // 13-15s ক্রসহেয়ার গ্রিড
-    const T_BURST_END     = 18000; // 15-18s হঠাৎ ফ্রেম গ্রিড + মানিক png + 4 কোণের হলুদ ডট 7px
-    const T_SHRINK_END    = 25000; // 18-25s হঠাৎ গ্রিডসহ স্কেল ছোট হয়ে স্ক্রিনে আসা
-    const T_TRANS1_END    = 26000; // 25-26s ফ্ল্যাশ + মোশান টাইলস ও 45° ক্রসড ট্রানজিশন
-    const T_LIFT_END      = 30000; // 26-30s manik01.png লিফট + নিচের ২ ছবি সেন্টার বার্স্ট + ৩টি সমান 200x200px
-    const T_FLASH_END     = 31000; // 30-31s ফ্ল্যাশ + মোশান টাইলস ও 45° ক্রসড ট্রানজিশন
-    const T_DASH_GRID_END = 40000; // 31-40s গ্রে ড্যাশড গ্রিড (25% চিকন: 1.875px) + হলুদ হ্যান্ডেল বক্স
-    const TOTAL_DURATION_MS = 50000; // 40-50s রিপিট ম্যাপ অ্যানিমেশন
+    const T_MAP_END           = 10000; // 0-10s ম্যাপ অ্যানিমেশন
+    const T_LABEL_END         = 13000; // 10-13s ম্যাপ টেক্সট লেবেল (বামের ডট 7px)
+    const T_INTRO_END         = 15000; // 13-15s ক্রসহেয়ার গ্রিড
+    const T_BURST_END         = 18000; // 15-18s হঠাৎ ফ্রেম গ্রিড + মানিক png + 4 কোণের হলুদ ডট 7px
+    const T_SHRINK_SMOOTH_END = 20000; // 18-20s ইজি-ইজি স্মুথলি 0.5x ছোট হবে
+    const T_SHRINK_HOLD_END   = 25000; // 20-25s 0.5x স্কেলে স্থির হয়ে বসে থাকবে
+    const T_TRANS1_MID        = 25500; // 25.5s ট্রানজিশনের মাঝামাঝিতে পরের সিন ঢুকবে
+    const T_TRANS1_END        = 26000; // 26s ট্রানজিশন ১ শেষ
+    const T_LIFT_END          = 30000; // 26-30s manik01.png লিফট + নিচের ২ ছবি বার্স্ট
+    const T_TRANS2_MID        = 30500; // 30.5s ট্রানজিশনের মাঝামাঝিতে ড্যাশড গ্রিড ঢুকবে
+    const T_FLASH_END         = 31000; // 31s ট্রানজিশন ২ শেষ
+    const T_DASH_GRID_END     = 40000; // 31-40s গ্রে ড্যাশড গ্রিড (25% চিকন: 1.875px)
+    const TOTAL_DURATION_MS   = 50000; // 40-50s রিপিট ম্যাপ অ্যানিমেশন
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -741,7 +746,7 @@
       gridStage.classList.remove('active', 'stage-zero');
       ref1Layer.classList.remove('show', 'backdrop-dim');
       ref2Layer.classList.remove('show', 'dot-7px');
-      ref2FrameWrap.classList.remove('burst-in', 'shrink-small');
+      ref2FrameWrap.classList.remove('burst-in', 'shrink-smooth', 'shrink-hold');
       scene2Stage.classList.remove('active');
       cardTopManik.classList.remove('pop-in', 'burst-zoom', 'lift-from-center');
       cardLeftLady.classList.remove('pop-in', 'burst-zoom');
@@ -826,12 +831,14 @@
 
       setMapLabelOpacity(elapsed >= T_MAP_END && elapsed < T_LABEL_END ? Math.min(1, (elapsed - T_MAP_END) / 400) : 0);
 
-      const isTransition1 = elapsed >= T_SHRINK_END && elapsed < T_TRANS1_END;
+      // ট্রানজিশন ওভারলে (25-26s এবং 30-31s)
+      const isTransition1 = elapsed >= T_SHRINK_HOLD_END && elapsed < T_TRANS1_END;
       const isTransition2 = elapsed >= T_LIFT_END && elapsed < T_FLASH_END;
       const isAnyTransition = isTransition1 || isTransition2;
       flashEl.classList.toggle('flash', isAnyTransition);
       motionTilesEl.classList.toggle('active', isAnyTransition);
 
+      // মূল সিন লজিক: ট্রানজিশনের মাঝামাঝিতেই (25.5s ও 30.5s) পরের সিন ঢুকে পড়বে
       if (elapsed < T_LABEL_END) {
         clearAllOverlays();
         statusText.textContent = elapsed < T_MAP_END ? 'ম্যাপ অ্যানিমেশন' : 'ম্যাপ টেক্সট লেবেল (7px ডট)';
@@ -846,32 +853,34 @@
         ref2Layer.classList.add('show', 'dot-7px');
         ref2FrameWrap.classList.add('burst-in');
         statusText.textContent = 'মানিক PNG + 7px ডট';
-      } else if (elapsed >= T_BURST_END && elapsed < T_SHRINK_END) {
+      } else if (elapsed >= T_BURST_END && elapsed < T_SHRINK_SMOOTH_END) {
         clearAllOverlays();
         gridStage.classList.add('active');
         ref2Layer.classList.add('show');
-        ref2FrameWrap.classList.add('shrink-small');
-        statusText.textContent = 'ছোট স্কেলে গ্রিড';
-      } else if (isTransition1) {
+        ref2FrameWrap.classList.add('shrink-smooth');
+        statusText.textContent = 'ইজি-ইজি স্মুথলি ছোট হচ্ছে (18–20s)';
+      } else if (elapsed >= T_SHRINK_SMOOTH_END && elapsed < T_TRANS1_MID) {
+        // 20-25s স্থির বসে থাকবে এবং 25.0-25.5s ট্রানজিশনের প্রথম অর্ধেকেও নিচে থাকবে
         clearAllOverlays();
+        gridStage.classList.add('active');
+        ref2Layer.classList.add('show');
+        ref2FrameWrap.classList.add('shrink-hold');
         liftBurstTriggered = false;
-        statusText.textContent = 'মোশান টাইলস + 45° ক্রসড';
-      } else if (elapsed >= T_TRANS1_END && elapsed < T_LIFT_END) {
-        statusText.textContent = 'লিফট + ৩-ছবি বার্স্ট';
+        statusText.textContent = elapsed >= T_SHRINK_HOLD_END ? 'ট্রানজিশন ১ (মাঝামাঝি পর্যন্ত)' : '0.5× স্কেলে স্থির (20–25s)';
+      } else if (elapsed >= T_TRANS1_MID && elapsed < T_TRANS2_MID) {
+        // 25.5s (ট্রানজিশন ১ এর মাঝামাঝি) থেকে শুরু করে 30.5s (ট্রানজিশন ২ এর মাঝামাঝি) পর্যন্ত
         if (!liftBurstTriggered) {
           clearAllOverlays();
           liftBurstTriggered = true;
           triggerLiftAndEqualThreeGrid();
         }
-      } else if (isTransition2) {
-        clearAllOverlays();
-        statusText.textContent = 'মোশান টাইলস + 45° ক্রসড';
-      } else if (elapsed >= T_FLASH_END && elapsed < T_DASH_GRID_END) {
+        statusText.textContent = isAnyTransition ? 'ট্রানজিশনের মাঝামাঝি সিন বদল' : 'লিফট + ৩-ছবি বার্স্ট';
+      } else if (elapsed >= T_TRANS2_MID && elapsed < T_DASH_GRID_END) {
         clearAllOverlays();
         aeGridStage.classList.add('active');
-        const sec = (elapsed - T_FLASH_END) / 1000;
+        const sec = Math.max(0, (elapsed - T_FLASH_END) / 1000);
         aeMaskBox.classList.toggle('expanded', (sec >= 1.2 && sec < 4.2) || (sec >= 5.5 && sec <= 9.0));
-        statusText.textContent = 'গ্রে ড্যাশড গ্রিড (25% চিকন)';
+        statusText.textContent = isTransition2 ? 'ট্রানজিশন ২ (মাঝামাঝি ড্যাশড গ্রিড)' : 'গ্রে ড্যাশড গ্রিড (25% চিকন)';
       } else {
         clearAllOverlays();
         statusText.textContent = 'রিপিট ম্যাপ অ্যানিমেশন';
@@ -896,8 +905,8 @@
     workArea.addEventListener('click', togglePlayPause);
     window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); } });
     restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
-    jumpLiftBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_TRANS1_END); });
-    jumpGridBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_FLASH_END); });
+    jumpLiftBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_TRANS1_MID); });
+    jumpGridBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_TRANS2_MID); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
