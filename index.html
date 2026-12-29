@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (Smooth 18-20s Shrink + Mid-Transition Scenes)</title>
+  <title>শালবন বিহার - videoanimation4 (Duplicate Dashed Grid + Mid Transition)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -242,7 +242,6 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* 18-20s: ইজি-ইজি (ease-in-out) স্মুথলি 1 -> 0.5 স্কেল */
     .ref2-frame-wrap.shrink-smooth {
       animation: ref2ShrinkSmooth 2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
     }
@@ -251,7 +250,6 @@
       100% { transform: scale(0.5); }
     }
 
-    /* 20-25s: 0.5x স্কেলে সময় নিয়ে স্থির বসে থাকা */
     .ref2-frame-wrap.shrink-hold {
       transform: scale(0.5);
     }
@@ -323,7 +321,7 @@
       100% { transform: scale(2); }
     }
 
-    /* 25.5-30s: ফ্রেম/গ্রিডসহ manik01.png লিফট হয়ে ওপরে যাবে + নিচের ২ ছবি সেন্টার বার্স্টে এসে ৩টি সমান 200x200px গ্রিড */
+    /* 25.5-30s: ফ্রেম/গ্রিডসহ manik01.png লিফট + নিচের ২ ছবি বার্স্ট */
     #scene2Stage {
       position: absolute;
       inset: 0;
@@ -393,8 +391,8 @@
       color: #facc15; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 0.8px;
     }
 
-    /* 30.5-40s: ড্যাশড গ্রিডের লাইন থিকনেস ২৫% চিকন (1.875px) + হলুদ হ্যান্ডেল বক্স */
-    #aeGridStage {
+    /* ড্যাশড গ্রিড সিন (১ ও ২ ডুপলিকেট) */
+    .ae-grid-stage {
       position: absolute;
       inset: 0;
       z-index: 65;
@@ -405,7 +403,7 @@
       justify-content: center;
       transition: opacity 0.25s ease;
     }
-    #aeGridStage.active { opacity: 1; }
+    .ae-grid-stage.active { opacity: 1; }
 
     .ae-guide-h {
       position: absolute; left: 6%; right: 6%; height: 0;
@@ -421,15 +419,16 @@
     .ae-guide-v.left { left: 16%; }
     .ae-guide-v.right { right: 16%; }
 
-    #aeMaskBox {
+    .ae-mask-box {
       position: relative;
       width: 68%;
       height: 64px;
       border: 1.875px dashed #94a3b8;
       background: rgba(148, 163, 184, 0.12);
-      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #aeMaskBox.expanded { height: 190px; }
+    .ae-mask-box.expanded { height: 190px; }
+    .ae-mask-box.dup-shift { transform: scale(1.04) rotate(0.4deg); }
 
     .ae-handle {
       position: absolute; width: 11px; height: 11px;
@@ -581,12 +580,27 @@
       </div>
     </div>
 
-    <div id="aeGridStage">
+    <!-- ড্যাশড গ্রিড সিন ১ -->
+    <div id="aeGridStage" class="ae-grid-stage">
       <div class="ae-guide-h top"></div>
       <div class="ae-guide-h bottom"></div>
       <div class="ae-guide-v left"></div>
       <div class="ae-guide-v right"></div>
-      <div id="aeMaskBox">
+      <div id="aeMaskBox" class="ae-mask-box">
+        <span class="ae-handle tl"></span>
+        <span class="ae-handle tr"></span>
+        <span class="ae-handle bl"></span>
+        <span class="ae-handle br"></span>
+      </div>
+    </div>
+
+    <!-- ড্যাশড গ্রিড সিন ২ (ডুপলিকেট) -->
+    <div id="aeGridStage2" class="ae-grid-stage">
+      <div class="ae-guide-h top"></div>
+      <div class="ae-guide-h bottom"></div>
+      <div class="ae-guide-v left"></div>
+      <div class="ae-guide-v right"></div>
+      <div id="aeMaskBox2" class="ae-mask-box dup-shift">
         <span class="ae-handle tl"></span>
         <span class="ae-handle tr"></span>
         <span class="ae-handle bl"></span>
@@ -600,8 +614,8 @@
       <span class="status-dot"></span>
       <span id="statusText">ম্যাপ অ্যানিমেশন</span>
     </div>
-    <button id="jumpLiftBtn" class="jump-btn" type="button">▶ 25.5s লিফট + ৩-গ্রিড</button>
-    <button id="jumpGridBtn" class="jump-btn" type="button">▶ 30.5s ড্যাশড গ্রিড</button>
+    <button id="jumpGrid1Btn" class="jump-btn" type="button">▶ 30.5s ড্যাশড গ্রিড ১</button>
+    <button id="jumpGrid2Btn" class="jump-btn" type="button">▶ 36s ড্যাশড গ্রিড ২</button>
   </div>
 
   <div class="side-right">
@@ -627,9 +641,12 @@
     const T_TRANS1_MID        = 25500; // 25.5s ট্রানজিশনের মাঝামাঝিতে পরের সিন ঢুকবে
     const T_TRANS1_END        = 26000; // 26s ট্রানজিশন ১ শেষ
     const T_LIFT_END          = 30000; // 26-30s manik01.png লিফট + নিচের ২ ছবি বার্স্ট
-    const T_TRANS2_MID        = 30500; // 30.5s ট্রানজিশনের মাঝামাঝিতে ড্যাশড গ্রিড ঢুকবে
+    const T_TRANS2_MID        = 30500; // 30.5s ট্রানজিশনের মাঝামাঝিতে ড্যাশড গ্রিড ১ ঢুকবে
     const T_FLASH_END         = 31000; // 31s ট্রানজিশন ২ শেষ
-    const T_DASH_GRID_END     = 40000; // 31-40s গ্রে ড্যাশড গ্রিড (25% চিকন: 1.875px)
+    const T_GRID1_END         = 35500; // 30.5-35.5s ড্যাশড গ্রিড ১
+    const T_GRID_TRANS_MID    = 36000; // 35.5-36.5s মাঝামাঝি ট্রানজিশন -> 36.0s ড্যাশড গ্রিড ২ ঢুকবে
+    const T_GRID_TRANS_END    = 36500; // 36.5s ট্রানজিশন শেষ
+    const T_DASH_GRID_END     = 40000; // 36-40s ড্যাশড গ্রিড ২ (ডুপলিকেট)
     const TOTAL_DURATION_MS   = 50000; // 40-50s রিপিট ম্যাপ অ্যানিমেশন
 
     const map = new maplibregl.Map({
@@ -725,12 +742,14 @@
     const cardRightWoman = document.getElementById('cardRightWoman');
     const aeGridStage = document.getElementById('aeGridStage');
     const aeMaskBox = document.getElementById('aeMaskBox');
+    const aeGridStage2 = document.getElementById('aeGridStage2');
+    const aeMaskBox2 = document.getElementById('aeMaskBox2');
 
     const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
     const restartBtn = document.getElementById('restartBtn');
-    const jumpLiftBtn = document.getElementById('jumpLiftBtn');
-    const jumpGridBtn = document.getElementById('jumpGridBtn');
+    const jumpGrid1Btn = document.getElementById('jumpGrid1Btn');
+    const jumpGrid2Btn = document.getElementById('jumpGrid2Btn');
     const timeDisplay = document.getElementById('timeDisplay');
 
     let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0, flyStarted = false;
@@ -753,6 +772,8 @@
       cardRightWoman.classList.remove('pop-in', 'burst-zoom');
       aeGridStage.classList.remove('active');
       aeMaskBox.classList.remove('expanded');
+      aeGridStage2.classList.remove('active');
+      aeMaskBox2.classList.remove('expanded');
     }
 
     function triggerLiftAndEqualThreeGrid() {
@@ -831,14 +852,13 @@
 
       setMapLabelOpacity(elapsed >= T_MAP_END && elapsed < T_LABEL_END ? Math.min(1, (elapsed - T_MAP_END) / 400) : 0);
 
-      // ট্রানজিশন ওভারলে (25-26s এবং 30-31s)
       const isTransition1 = elapsed >= T_SHRINK_HOLD_END && elapsed < T_TRANS1_END;
       const isTransition2 = elapsed >= T_LIFT_END && elapsed < T_FLASH_END;
-      const isAnyTransition = isTransition1 || isTransition2;
+      const isGridMidTransition = elapsed >= T_GRID1_END && elapsed < T_GRID_TRANS_END;
+      const isAnyTransition = isTransition1 || isTransition2 || isGridMidTransition;
       flashEl.classList.toggle('flash', isAnyTransition);
       motionTilesEl.classList.toggle('active', isAnyTransition);
 
-      // মূল সিন লজিক: ট্রানজিশনের মাঝামাঝিতেই (25.5s ও 30.5s) পরের সিন ঢুকে পড়বে
       if (elapsed < T_LABEL_END) {
         clearAllOverlays();
         statusText.textContent = elapsed < T_MAP_END ? 'ম্যাপ অ্যানিমেশন' : 'ম্যাপ টেক্সট লেবেল (7px ডট)';
@@ -860,7 +880,6 @@
         ref2FrameWrap.classList.add('shrink-smooth');
         statusText.textContent = 'ইজি-ইজি স্মুথলি ছোট হচ্ছে (18–20s)';
       } else if (elapsed >= T_SHRINK_SMOOTH_END && elapsed < T_TRANS1_MID) {
-        // 20-25s স্থির বসে থাকবে এবং 25.0-25.5s ট্রানজিশনের প্রথম অর্ধেকেও নিচে থাকবে
         clearAllOverlays();
         gridStage.classList.add('active');
         ref2Layer.classList.add('show');
@@ -868,19 +887,24 @@
         liftBurstTriggered = false;
         statusText.textContent = elapsed >= T_SHRINK_HOLD_END ? 'ট্রানজিশন ১ (মাঝামাঝি পর্যন্ত)' : '0.5× স্কেলে স্থির (20–25s)';
       } else if (elapsed >= T_TRANS1_MID && elapsed < T_TRANS2_MID) {
-        // 25.5s (ট্রানজিশন ১ এর মাঝামাঝি) থেকে শুরু করে 30.5s (ট্রানজিশন ২ এর মাঝামাঝি) পর্যন্ত
         if (!liftBurstTriggered) {
           clearAllOverlays();
           liftBurstTriggered = true;
           triggerLiftAndEqualThreeGrid();
         }
         statusText.textContent = isAnyTransition ? 'ট্রানজিশনের মাঝামাঝি সিন বদল' : 'লিফট + ৩-ছবি বার্স্ট';
-      } else if (elapsed >= T_TRANS2_MID && elapsed < T_DASH_GRID_END) {
+      } else if (elapsed >= T_TRANS2_MID && elapsed < T_GRID_TRANS_MID) {
         clearAllOverlays();
         aeGridStage.classList.add('active');
         const sec = Math.max(0, (elapsed - T_FLASH_END) / 1000);
-        aeMaskBox.classList.toggle('expanded', (sec >= 1.2 && sec < 4.2) || (sec >= 5.5 && sec <= 9.0));
-        statusText.textContent = isTransition2 ? 'ট্রানজিশন ২ (মাঝামাঝি ড্যাশড গ্রিড)' : 'গ্রে ড্যাশড গ্রিড (25% চিকন)';
+        aeMaskBox.classList.toggle('expanded', (sec >= 1.2 && sec < 3.4) || (sec >= 4.0 && sec < 4.5));
+        statusText.textContent = isTransition2 ? 'ট্রানজিশন ২ (ড্যাশড গ্রিড ১)' : 'ড্যাশড গ্রিড ১';
+      } else if (elapsed >= T_GRID_TRANS_MID && elapsed < T_DASH_GRID_END) {
+        clearAllOverlays();
+        aeGridStage2.classList.add('active');
+        const sec2 = Math.max(0, (elapsed - T_GRID_TRANS_MID) / 1000);
+        aeMaskBox2.classList.toggle('expanded', (sec2 >= 0.8 && sec2 < 2.3) || (sec2 >= 2.8 && sec2 <= 4.0));
+        statusText.textContent = isGridMidTransition ? 'মাঝামাঝি ট্রানজিশন (ড্যাশড গ্রিড ২)' : 'ড্যাশড গ্রিড ২ (ডুপলিকেট)';
       } else {
         clearAllOverlays();
         statusText.textContent = 'রিপিট ম্যাপ অ্যানিমেশন';
@@ -905,8 +929,8 @@
     workArea.addEventListener('click', togglePlayPause);
     window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); } });
     restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
-    jumpLiftBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_TRANS1_MID); });
-    jumpGridBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_TRANS2_MID); });
+    jumpGrid1Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_TRANS2_MID); });
+    jumpGrid2Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_GRID_TRANS_MID); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
