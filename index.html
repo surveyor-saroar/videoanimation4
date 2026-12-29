@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (01:12 + Large Time Card + Flash/Dashed Grid)</title>
+  <title>শালবন বিহার - videoanimation4 (Corrected 00:50 Timeline)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,6 +52,18 @@
       z-index: 1;
     }
 
+    /* সায়ান/সাদা ফ্ল্যাশ ট্রানজিশন */
+    #aeFlashOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.97) 0%, rgba(165,243,252,0.86) 45%, rgba(6,182,212,0.34) 100%);
+      transition: opacity 0.14s ease-out;
+    }
+    #aeFlashOverlay.flash { opacity: 1; }
+
     /* ১২:১৬ স্বচ্ছ কাজের এরিয়া */
     #workArea {
       position: relative;
@@ -63,7 +75,7 @@
       overflow: hidden;
     }
 
-    /* স্বচ্ছ গ্রিড স্টেজ (ব্লার ছাড়া) */
+    /* স্বচ্ছ গ্রিড স্টেজ */
     #gridStage {
       position: absolute;
       inset: 0;
@@ -73,14 +85,13 @@
       opacity: 0;
       transform: scale(1);
       transform-origin: center center;
-      transition: opacity 0.25s ease, transform 0.35s ease;
+      transition: opacity 0.2s ease, transform 0.3s ease;
       font-family: 'Oswald', 'Baloo Da 2', sans-serif;
     }
-
     #gridStage.active { opacity: 1; transform: scale(1); }
     #gridStage.stage-zero { opacity: 0; transform: scale(0); }
 
-    /* ১. ref1Layer */
+    /* ১. ref1Layer (14-16s ক্রসহেয়ার গ্রিড ইন্ট্রো) */
     .ref1-layer {
       position: absolute;
       inset: 0;
@@ -88,7 +99,7 @@
       transition: opacity 0.16s ease;
     }
     .ref1-layer.show { opacity: 1; }
-    .ref1-layer.backdrop-dim { opacity: 0.42; }
+    .ref1-layer.backdrop-dim { opacity: 0.35; }
 
     .ref1-v {
       position: absolute; left: 50%; top: 10%; bottom: 10%; width: 1.5px;
@@ -119,13 +130,13 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
-    /* ২. ref2Layer */
+    /* ২. ref2Layer (17-20s বড়, 21-22s ছোট) */
     .ref2-layer {
       position: absolute;
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.2s ease;
     }
     .ref2-layer.show { opacity: 1; }
 
@@ -134,16 +145,19 @@
       inset: 0;
       transform-origin: center center;
       transform: scale(1);
-      transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
     }
-    .ref2-frame-wrap.morph-in { animation: ref2MorphSettle 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes ref2MorphSettle {
-      0% { transform: scale(0.92); }
-      60% { transform: scale(1.03); }
-      100% { transform: scale(1); }
+    .ref2-frame-wrap.burst-in {
+      animation: ref2BurstIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .ref2-frame-wrap.scale-half { transform: scale(0.5); }
-    .ref2-frame-wrap.scale-01 { transform: scale(0.1); opacity: 0.15; }
+    @keyframes ref2BurstIn {
+      0% { transform: scale(0.25); opacity: 0.2; }
+      75% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .ref2-frame-wrap.shrink-small {
+      transform: scale(0.5);
+    }
 
     .ref2-grid-line-v1, .ref2-grid-line-v2 {
       position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(148, 163, 184, 0.78);
@@ -160,41 +174,24 @@
     .ref2-media-box {
       position: absolute;
       left: 19%; right: 19%; top: 26%; bottom: 26%;
-      border: 1.5px solid rgba(203, 213, 225, 0.9);
+      border: 1.5px solid rgba(203, 213, 225, 0.92);
       background: rgba(15, 23, 42, 0.55);
       overflow: hidden;
-      opacity: 0;
-      transform: scale(0);
-      transition: transform 0.44s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
       z-index: 6;
     }
-    .ref2-media-box.burst, .ref2-media-box.burst-half { opacity: 1; transform: scale(1); }
-    .ref2-media-box.scale-01 { opacity: 0.2; transform: scale(0.85); }
     .ref2-media-box img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transform: scale(1); transition: transform 7s ease-out;
+      transform: scale(1.1); transition: transform 3s ease-out;
     }
-    .ref2-media-box.burst img { transform: scale(1.12); }
-    .ref2-media-box.ken-burns-out img { transform: scale(1.0); transition: transform 5s ease-out; }
 
     .corner-pixel {
       position: absolute; width: 1px; height: 1px; background: #facc15;
       box-shadow: 0 0 0 1px #facc15, 0 0 4px rgba(250, 204, 21, 0.9); z-index: 12;
-      transition: all 0.25s ease;
-    }
-    .ref2-layer.pixel-1-5 .corner-pixel {
-      width: 0.75px; height: 0.75px;
-      box-shadow: 0 0 0 0.75px #facc15, 0 0 3px rgba(250, 204, 21, 0.9);
     }
     .cp-tl { left: 19%; top: 26%; transform: translate(-50%, -50%); }
     .cp-tr { right: 19%; top: 26%; transform: translate(50%, -50%); }
     .cp-bl { left: 19%; bottom: 26%; transform: translate(-50%, 50%); }
     .cp-br { right: 19%; bottom: 26%; transform: translate(50%, 50%); }
-
-    .ref2-layer.pixel-1-5 .cp-tl { transform: translate(-50%, -50%) scale(0.75); }
-    .ref2-layer.pixel-1-5 .cp-tr { transform: translate(50%, -50%) scale(0.75); }
-    .ref2-layer.pixel-1-5 .cp-bl { transform: translate(-50%, 50%) scale(0.75); }
-    .ref2-layer.pixel-1-5 .cp-br { transform: translate(50%, 50%) scale(0.75); }
 
     .ref2-text-wild {
       position: absolute; right: 6%; bottom: calc(74% + 8px); color: #f8fafc;
@@ -206,33 +203,12 @@
       font-family: 'Baloo Da 2', sans-serif; font-size: 13px; font-weight: 700;
       line-height: 1.25; text-align: right; width: 12%; transform-origin: top right;
     }
-    .ref2-lock-will {
-      position: absolute; top: calc(26% - 28px); right: 19%; display: flex; align-items: center; gap: 5px;
-      font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 700; color: #ffffff; opacity: 0;
-      transform-origin: bottom right;
-      transition: opacity 0.25s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+    .ref2-frame-wrap.shrink-small .ref2-text-wild,
+    .ref2-frame-wrap.shrink-small .ref2-text-small {
+      transform: scale(2);
     }
-    .ref2-lock-will .lock-dot { width: 3.75px; height: 3.75px; border-radius: 50%; background: #facc15; }
-    .ref2-lock-title {
-      position: absolute; bottom: calc(26% - 28px); left: 19%;
-      font-family: 'Baloo Da 2', sans-serif; font-size: 15px; font-weight: 800; color: #ffffff; opacity: 0;
-      transform-origin: top left;
-      transition: opacity 0.25s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .ref2-layer.locked-meta .ref2-lock-will,
-    .ref2-layer.locked-meta .ref2-lock-title,
-    .ref2-layer.show-will .ref2-lock-will { opacity: 1; }
 
-    .ref2-frame-wrap.scale-half .ref2-text-wild,
-    .ref2-frame-wrap.scale-half .ref2-text-small,
-    .ref2-frame-wrap.scale-half .ref2-lock-will,
-    .ref2-frame-wrap.scale-half .ref2-lock-title { transform: scale(2); }
-    .ref2-frame-wrap.scale-01 .ref2-text-wild,
-    .ref2-frame-wrap.scale-01 .ref2-text-small,
-    .ref2-frame-wrap.scale-01 .ref2-lock-will,
-    .ref2-frame-wrap.scale-01 .ref2-lock-title { transform: scale(10); }
-
-    /* সেন্টার ৩-গ্রিড (200x200px) + ৫০% ছোট হলুদ ডট */
+    /* 23–27s: সেন্টারে ৩টি সমান গ্রিড বক্স (200x200px) + 50% ছোট হলুদ ডট */
     #scene2Stage {
       position: absolute;
       inset: 0;
@@ -240,7 +216,7 @@
       pointer-events: none;
       opacity: 0;
       background: transparent;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.22s ease;
     }
     #scene2Stage.active { opacity: 1; }
 
@@ -254,7 +230,6 @@
       justify-content: center;
       row-gap: 36px;
     }
-
     .scene2-lower-row {
       display: flex;
       align-items: center;
@@ -267,73 +242,35 @@
       width: 200px;
       height: 200px;
       opacity: 0;
-      transform: scale(0.18) translateY(20px);
-      transition:
-        opacity 0.24s ease-out,
-        transform 0.48s cubic-bezier(0.18, 1.35, 0.32, 1);
+      transform: scale(0.2) translateY(18px);
+      transition: opacity 0.22s ease-out, transform 0.42s cubic-bezier(0.18, 1.35, 0.32, 1);
     }
     .equal-grid-card.pop-in {
       opacity: 1;
       transform: scale(1) translateY(0px);
     }
-
     .equal-grid-card svg.grid-ext-svg {
       position: absolute;
-      left: -40px;
-      top: -40px;
-      width: calc(100% + 80px);
-      height: calc(100% + 80px);
-      z-index: 7;
-      pointer-events: none;
-      overflow: visible;
+      left: -40px; top: -40px;
+      width: calc(100% + 80px); height: calc(100% + 80px);
+      z-index: 7; pointer-events: none; overflow: visible;
     }
-
     .equal-card-media {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1.5px solid rgba(203, 213, 225, 0.92);
-      z-index: 2;
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+      background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(203, 213, 225, 0.92); z-index: 2;
     }
     .equal-card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform: scale(1.12);
-      transition: transform 7s ease-out;
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform: scale(1.1); transition: transform 4s ease-out;
     }
     .equal-grid-card.burst-zoom .equal-card-media img { transform: scale(1); }
-
     .equal-card-tag {
-      position: absolute;
-      bottom: 6px;
-      left: 6px;
-      z-index: 8;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: rgba(7, 10, 18, 0.85);
-      border: 1px solid rgba(250, 204, 21, 0.65);
-      color: #facc15;
-      font-family: 'Oswald', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.8px;
+      position: absolute; bottom: 6px; left: 6px; z-index: 8; padding: 2px 7px; border-radius: 4px;
+      background: rgba(7, 10, 18, 0.85); border: 1px solid rgba(250, 204, 21, 0.65);
+      color: #facc15; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 0.8px;
     }
 
-    /* শেষ সিন: ফ্ল্যাশ + ড্যাশড গ্রিড (টেক্সট ও Ae আইকন ছাড়া) */
-    #aeFlashOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(circle at center, rgba(255,255,255,0.96) 0%, rgba(165,243,252,0.82) 45%, rgba(6,182,212,0.28) 100%);
-      transition: opacity 0.35s ease;
-    }
-    #aeFlashOverlay.flash { opacity: 1; }
-
+    /* 29–40s: ট্রান্সপারেন্ট ড্যাশড গ্রিড অ্যানিমেশন */
     #aeGridStage {
       position: absolute;
       inset: 0;
@@ -343,26 +280,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.32s ease;
+      transition: opacity 0.25s ease;
     }
     #aeGridStage.active { opacity: 1; }
 
     .ae-guide-h {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      height: 0;
-      border-top: 1.5px dashed rgba(226, 232, 240, 0.72);
+      position: absolute; left: 6%; right: 6%; height: 0;
+      border-top: 1.5px dashed rgba(226, 232, 240, 0.75);
     }
-    .ae-guide-h.top { top: 36%; }
-    .ae-guide-h.bottom { bottom: 36%; }
+    .ae-guide-h.top { top: 35%; }
+    .ae-guide-h.bottom { bottom: 35%; }
 
     .ae-guide-v {
-      position: absolute;
-      top: 14%;
-      bottom: 14%;
-      width: 0;
-      border-left: 1.5px dashed rgba(226, 232, 240, 0.72);
+      position: absolute; top: 14%; bottom: 14%; width: 0;
+      border-left: 1.5px dashed rgba(226, 232, 240, 0.75);
     }
     .ae-guide-v.left { left: 16%; }
     .ae-guide-v.right { right: 16%; }
@@ -370,29 +301,23 @@
     #aeMaskBox {
       position: relative;
       width: 68%;
-      height: 62px;
+      height: 64px;
       border: 1.5px dashed rgba(56, 189, 248, 0.92);
       background: rgba(14, 165, 233, 0.14);
       box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
-      transition: height 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, transform 0.38s ease;
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
-    #aeMaskBox.expanded { height: 186px; }
-    #aeMaskBox.hidden-box { opacity: 0; transform: scale(0.92); }
+    #aeMaskBox.expanded { height: 190px; }
 
     .ae-handle {
-      position: absolute;
-      width: 9px;
-      height: 9px;
-      background: #09090b;
-      border: 1.5px solid #e2e8f0;
-      z-index: 6;
+      position: absolute; width: 9px; height: 9px; background: #09090b; border: 1.5px solid #e2e8f0;
     }
     .ae-handle.tl { left: -5px; top: -5px; }
     .ae-handle.tr { right: -5px; top: -5px; }
     .ae-handle.bl { left: -5px; bottom: -5px; }
     .ae-handle.br { right: -5px; bottom: -5px; }
 
-    /* বাম/ডান পাশের কন্ট্রোল ও ৫০% বড় টাইম কার্ড */
+    /* কন্ট্রোল ও বড় টাইম কার্ড */
     .side-left {
       position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 8px;
     }
@@ -406,15 +331,10 @@
     }
     .status-indicator.paused .status-dot { background-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
 
-    .scene2-btn {
-      padding: 9px 15px; border-radius: 8px; border: 1px solid rgba(250, 204, 21, 0.45);
+    .jump-btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(250, 204, 21, 0.45);
       background: rgba(27, 34, 44, 0.94); color: #fde047;
-      font-family: 'Baloo Da 2', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer;
-    }
-    .scene-ae-btn {
-      padding: 9px 15px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.6);
-      background: rgba(0, 0, 91, 0.9); color: #bae6fd;
-      font-family: 'Baloo Da 2', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer;
+      font-family: 'Baloo Da 2', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;
     }
 
     .side-right {
@@ -426,8 +346,8 @@
       font-size: 15px; font-weight: 700; cursor: pointer;
     }
     .time-btn {
-      min-width: 190px; padding: 13px 20px;
-      cursor: default; background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 16px; font-weight: 800;
+      min-width: 190px; padding: 13px 20px; cursor: default;
+      background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 16px; font-weight: 800;
     }
 
     .ref-arrow-wrapper { position: relative; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
@@ -438,14 +358,10 @@
   </style>
 </head>
 <body>
-  <!-- ম্যাপ পুরো স্ক্রিনজুড়ে -->
   <div id="map"></div>
-  <!-- সাদা/সায়ান ফ্ল্যাশ ওভারলে -->
   <div id="aeFlashOverlay"></div>
 
-  <!-- ১২:১৬ স্বচ্ছ কাজের এরিয়া -->
   <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন">
-    <!-- গ্রিড স্টেজ -->
     <div id="gridStage">
       <div id="ref1Layer" class="ref1-layer">
         <div class="ref1-v"></div>
@@ -468,9 +384,6 @@
           <div class="corner-pixel cp-bl"></div>
           <div class="corner-pixel cp-br"></div>
 
-          <div class="ref2-lock-will"><span class="lock-dot"></span><span>WILL</span></div>
-          <div class="ref2-lock-title">শালবন বিহার</div>
-
           <div class="ref2-text-small">শালবন<br>বিহার</div>
           <div class="ref2-text-wild">WILD.</div>
 
@@ -481,9 +394,8 @@
       </div>
     </div>
 
-    <!-- সেন্টার ৩-গ্রিড (200x200px) + ৫০% ছোট হলুদ ডট -->
     <div id="scene2Stage">
-      <div id="scene2Container" class="scene2-container">
+      <div class="scene2-container">
         <div id="cardTopManik" class="equal-grid-card">
           <svg class="grid-ext-svg" viewBox="0 0 280 280" fill="none">
             <line x1="0" y1="40" x2="280" y2="40" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
@@ -533,13 +445,11 @@
       </div>
     </div>
 
-    <!-- শেষ সিন: শুধু ফ্ল্যাশ ও ড্যাশড গ্রিড (টেক্সট/Ae ছাড়া) -->
     <div id="aeGridStage">
       <div class="ae-guide-h top"></div>
       <div class="ae-guide-h bottom"></div>
       <div class="ae-guide-v left"></div>
       <div class="ae-guide-v right"></div>
-
       <div id="aeMaskBox">
         <span class="ae-handle tl"></span>
         <span class="ae-handle tr"></span>
@@ -549,20 +459,19 @@
     </div>
   </div>
 
-  <!-- ওয়ার্ক এরিয়ার বাইরে কন্ট্রোল -->
   <div class="side-left">
     <div id="statusIndicator" class="status-indicator">
       <span class="status-dot"></span>
-      <span id="statusText">চলছে (FLY)</span>
+      <span id="statusText">ম্যাপ অ্যানিমেশন</span>
     </div>
-    <button id="jumpScene2Btn" class="scene2-btn" type="button">▶ 37.5s সেন্টার ৩-গ্রিড</button>
-    <button id="jumpAeBtn" class="scene-ae-btn" type="button">▶ 54s ফ্ল্যাশ/ড্যাশড গ্রিড</button>
+    <button id="jumpPopBtn" class="jump-btn" type="button">▶ 23s ৩-ছবি পপ-ইন</button>
+    <button id="jumpGridBtn" class="jump-btn" type="button">▶ 29s ড্যাশড গ্রিড</button>
   </div>
 
   <div class="side-right">
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 01:12</span>
+      <span id="timeDisplay">00:00 / 00:50</span>
     </button>
   </div>
 
@@ -573,18 +482,21 @@
     const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
     const SHALBAN_ZOOM = 15.8;
 
-    // 1.5x স্কেলড টাইমলাইন (মোট 01:12 = 72000ms)
-    const FLY_DURATION_MS = 6000;
-    const LABEL_DELAY_MS = 4500;
-
-    const T_INTRO_START      = 15000; // 00:15
-    const T_BURST_START      = 18000; // 00:18
-    const T_HALF_START       = 27000; // 00:27
-    const T_LOCK_HALF_START  = 30000; // 00:30
-    const T_SCENE2_START     = 37500; // 00:37.5 (সেন্টার ৩-গ্রিড)
-    const T_MAP_RETURN_START = 45000; // 00:45 (ম্যাপ রিটার্ন / ফ্ল্যাশ-ডেপথ)
-    const T_AE_SCENE_START   = 54000; // 00:54 (ফ্ল্যাশ + ড্যাশড গ্রিড)
-    const TOTAL_DURATION_MS  = 72000; // 01:12
+    // কারেকশন অনুযায়ী টাইমলাইন (ms)
+    const T_MAP_END       = 10000;  // 0-10s ম্যাপ অ্যানিমেশন
+    const T_LABEL_END     = 13000;  // 10-13s ম্যাপ টেক্সট লেবেল
+    const T_FLASH1_END    = 14000;  // 13-14s ফ্ল্যাশ
+    const T_INTRO_END     = 16000;  // 14-16s ক্রসহেয়ার গ্রিড ইন্ট্রো
+    const T_FLASH2_END    = 17000;  // 16-17s ফ্ল্যাশ
+    const T_BURST_END     = 20000;  // 17-20s সেন্টার থেকে বড় হয়ে আসা
+    const T_FLASH3_END    = 21000;  // 20-21s ফ্ল্যাশ
+    const T_SHRINK_END    = 22000;  // 21-22s হঠাৎ ছোট হওয়া
+    const T_FLASH4_END    = 23000;  // 22-23s ফ্ল্যাশ
+    const T_POPIN_END     = 27000;  // 23-24s পপ-ইন (27s পর্যন্ত সেন্টার ৩-গ্রিড)
+    const T_FLASH5_END    = 28000;  // 27-28s ফ্ল্যাশ
+    const T_FLASH6_END    = 29000;  // 28-29s ফ্ল্যাশ
+    const T_TRANS_GRID_END= 40000;  // 29-40s ট্রান্সপারেন্ট গ্রিড অ্যানিমেশন
+    const TOTAL_DURATION_MS = 50000;  // 40-50s রিপিট ম্যাপ অ্যানিমেশন
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -663,166 +575,72 @@
         labelLayerReady = true;
       });
 
-      startSequence();
+      startSequence(0);
     });
 
     const workArea = document.getElementById('workArea');
+    const flashEl = document.getElementById('aeFlashOverlay');
     const gridStage = document.getElementById('gridStage');
     const ref1Layer = document.getElementById('ref1Layer');
     const ref2Layer = document.getElementById('ref2Layer');
     const ref2FrameWrap = document.getElementById('ref2FrameWrap');
-    const ref2MediaBox = document.getElementById('ref2MediaBox');
-
     const scene2Stage = document.getElementById('scene2Stage');
     const cardTopManik = document.getElementById('cardTopManik');
     const cardLeftLady = document.getElementById('cardLeftLady');
     const cardRightWoman = document.getElementById('cardRightWoman');
-
-    const aeFlashOverlay = document.getElementById('aeFlashOverlay');
     const aeGridStage = document.getElementById('aeGridStage');
     const aeMaskBox = document.getElementById('aeMaskBox');
 
     const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
     const restartBtn = document.getElementById('restartBtn');
-    const jumpScene2Btn = document.getElementById('jumpScene2Btn');
-    const jumpAeBtn = document.getElementById('jumpAeBtn');
+    const jumpPopBtn = document.getElementById('jumpPopBtn');
+    const jumpGridBtn = document.getElementById('jumpGridBtn');
     const timeDisplay = document.getElementById('timeDisplay');
 
-    function resetScene2() {
+    let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0, flyStarted = false;
+    let popTriggered = false;
+
+    function formatTime(ms) {
+      const s = Math.min(50, Math.floor(ms / 1000));
+      return `00:${String(s).padStart(2, '0')} / 00:50`;
+    }
+    function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
+
+    function clearAllOverlays() {
+      gridStage.classList.remove('active', 'stage-zero');
+      ref1Layer.classList.remove('show', 'backdrop-dim');
+      ref2Layer.classList.remove('show');
+      ref2FrameWrap.classList.remove('burst-in', 'shrink-small');
       scene2Stage.classList.remove('active');
       cardTopManik.classList.remove('pop-in', 'burst-zoom');
       cardLeftLady.classList.remove('pop-in', 'burst-zoom');
       cardRightWoman.classList.remove('pop-in', 'burst-zoom');
-    }
-
-    function resetAeScene() {
-      aeFlashOverlay.classList.remove('flash');
       aeGridStage.classList.remove('active');
-      aeMaskBox.classList.remove('expanded', 'hidden-box');
+      aeMaskBox.classList.remove('expanded');
     }
 
-    function showIntroGrid() {
-      gridStage.classList.remove('stage-zero');
-      ref2Layer.classList.remove('show-will', 'locked-meta', 'pixel-1-5', 'show');
-      ref2FrameWrap.classList.remove('scale-half', 'scale-01', 'morph-in');
-      ref2MediaBox.classList.remove('burst', 'burst-half', 'scale-01', 'ken-burns-out');
-      ref1Layer.classList.remove('backdrop-dim');
-      gridStage.classList.add('active');
-      ref1Layer.classList.add('show');
-    }
-
-    function morphToManikBurst() {
-      gridStage.classList.remove('stage-zero');
-      gridStage.classList.add('active');
-      ref1Layer.classList.remove('show', 'backdrop-dim');
-      ref2Layer.classList.add('show');
-      ref2Layer.classList.remove('pixel-1-5', 'locked-meta', 'show-will');
-      ref2FrameWrap.classList.remove('scale-half', 'scale-01', 'morph-in');
-      void ref2FrameWrap.offsetWidth;
-      ref2FrameWrap.classList.add('morph-in');
-      ref2MediaBox.classList.remove('burst-half', 'scale-01', 'ken-burns-out', 'burst');
-      void ref2MediaBox.offsetWidth;
-      ref2MediaBox.classList.add('burst');
-    }
-
-    function playHalfEaseBurstLocked15() {
-      gridStage.classList.remove('stage-zero');
-      gridStage.classList.add('active');
-      ref1Layer.classList.remove('show', 'backdrop-dim');
-      ref2Layer.classList.add('show', 'pixel-1-5', 'locked-meta');
-      ref2FrameWrap.classList.remove('scale-01', 'morph-in');
-      ref2FrameWrap.style.transform = 'scale(0.68)';
-      void ref2FrameWrap.offsetWidth;
-      ref2FrameWrap.style.transform = '';
-      ref2FrameWrap.classList.add('scale-half');
-      ref2MediaBox.classList.remove('burst', 'scale-01');
-      ref2MediaBox.classList.add('burst-half', 'ken-burns-out');
-    }
-
-    function lockHalfNoBlur() {
-      gridStage.classList.remove('stage-zero');
-      gridStage.classList.add('active');
-      ref1Layer.classList.remove('show', 'backdrop-dim');
-      ref2Layer.classList.add('show', 'locked-meta');
-      ref2Layer.classList.remove('pixel-1-5');
-      ref2FrameWrap.classList.remove('scale-01');
-      ref2FrameWrap.classList.add('scale-half');
-      ref2MediaBox.classList.add('burst-half', 'ken-burns-out');
-    }
-
-    function enterCenterThreeGrid() {
-      gridStage.classList.remove('stage-zero');
-      gridStage.classList.add('active');
-      ref1Layer.classList.add('show', 'backdrop-dim');
-      ref2Layer.classList.remove('show', 'pixel-1-5', 'locked-meta');
-
+    function triggerPopInThreeGrid() {
       scene2Stage.classList.add('active');
-
       requestAnimationFrame(() => {
         cardTopManik.classList.add('pop-in');
-        setTimeout(() => {
-          if (!isPaused && pausedElapsedMs >= T_SCENE2_START && pausedElapsedMs < T_MAP_RETURN_START) {
-            cardTopManik.classList.add('burst-zoom');
-            cardLeftLady.classList.add('pop-in');
-          }
-        }, 200);
-        setTimeout(() => {
-          if (!isPaused && pausedElapsedMs >= T_SCENE2_START && pausedElapsedMs < T_MAP_RETURN_START) {
-            cardLeftLady.classList.add('burst-zoom');
-            cardRightWoman.classList.add('pop-in');
-            setTimeout(() => {
-              if (!isPaused && pausedElapsedMs >= T_SCENE2_START && pausedElapsedMs < T_MAP_RETURN_START) {
-                cardRightWoman.classList.add('burst-zoom');
-              }
-            }, 80);
-          }
-        }, 400);
+        setTimeout(() => { cardTopManik.classList.add('burst-zoom'); cardLeftLady.classList.add('pop-in'); }, 140);
+        setTimeout(() => { cardLeftLady.classList.add('burst-zoom'); cardRightWoman.classList.add('pop-in'); cardRightWoman.classList.add('burst-zoom'); }, 280);
       });
     }
-
-    function hideAllGridsToZero() {
-      ref2FrameWrap.classList.remove('scale-half', 'scale-01', 'morph-in');
-      ref2FrameWrap.style.transform = '';
-      ref2MediaBox.classList.remove('burst', 'burst-half', 'scale-01', 'ken-burns-out');
-      ref1Layer.classList.remove('show', 'backdrop-dim');
-      ref2Layer.classList.remove('show', 'pixel-1-5', 'locked-meta', 'show-will');
-      gridStage.classList.remove('active');
-      gridStage.classList.add('stage-zero');
-      resetScene2();
-    }
-
-    let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0, flyStarted = false;
-    let introTriggered = false, burstTriggered = false, halfTriggered = false, lockHalfTriggered = false, scene2Triggered = false;
-
-    function formatTime(ms) {
-      const totalSec = Math.min(72, Math.floor(ms / 1000));
-      const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const ss = String(totalSec % 60).padStart(2, '0');
-      return `${mm}:${ss} / 01:12`;
-    }
-
-    function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
 
     function startSequence(startAtMs = 0) {
       cancelAnimationFrame(rafId);
       map.stop();
       pausedElapsedMs = startAtMs;
       sequenceStartPerf = performance.now() - startAtMs;
-      flyStarted = introTriggered = burstTriggered = halfTriggered = lockHalfTriggered = scene2Triggered = false;
+      flyStarted = false;
+      popTriggered = false;
       isPaused = false;
       statusIndicator.classList.remove('paused');
-      if (startAtMs >= T_AE_SCENE_START) {
-        statusText.textContent = 'ফ্ল্যাশ / ড্যাশড গ্রিড';
-      } else if (startAtMs >= T_SCENE2_START) {
-        statusText.textContent = 'সেন্টার ৩-গ্রিড';
-      } else {
-        statusText.textContent = 'চলছে (FLY)';
-      }
+      clearAllOverlays();
+      flashEl.classList.remove('flash');
       setMapLabelOpacity(0);
-      hideAllGridsToZero();
-      gridStage.classList.remove('stage-zero');
-      resetAeScene();
       timeDisplay.textContent = formatTime(startAtMs);
       map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
       rafId = requestAnimationFrame(tick);
@@ -840,45 +658,9 @@
       } else {
         isPaused = false;
         statusIndicator.classList.remove('paused');
-        if (pausedElapsedMs >= T_AE_SCENE_START) {
-          statusText.textContent = 'ফ্ল্যাশ / ড্যাশড গ্রিড';
-        } else if (pausedElapsedMs >= T_SCENE2_START) {
-          statusText.textContent = 'সেন্টার ৩-গ্রিড';
-        } else {
-          statusText.textContent = 'চলছে (FLY)';
-        }
         sequenceStartPerf = performance.now() - pausedElapsedMs;
         flyStarted = false;
         rafId = requestAnimationFrame(tick);
-      }
-    }
-
-    function updateAeScene(localSec) {
-      if (localSec < 0.8) {
-        aeFlashOverlay.classList.add('flash');
-      } else {
-        aeFlashOverlay.classList.remove('flash');
-      }
-
-      if (localSec >= 9.8 && localSec < 12.2) {
-        aeGridStage.classList.remove('active');
-        aeMaskBox.classList.add('hidden-box');
-        aeMaskBox.classList.remove('expanded');
-        return;
-      }
-
-      aeGridStage.classList.add('active');
-      aeMaskBox.classList.remove('hidden-box');
-
-      const isExpanded =
-        (localSec >= 3.8 && localSec < 6.8) ||
-        (localSec >= 8.2 && localSec < 9.8) ||
-        (localSec >= 12.8 && localSec <= 18.0);
-
-      if (isExpanded) {
-        aeMaskBox.classList.add('expanded');
-      } else {
-        aeMaskBox.classList.remove('expanded');
       }
     }
 
@@ -888,72 +670,84 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      if (!flyStarted && elapsed < FLY_DURATION_MS) {
+      // 0-10s ম্যাপ অ্যানিমেশন
+      if (!flyStarted && elapsed < 4000) {
         flyStarted = true;
         map.flyTo({
           center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM, bearing: 0, pitch: 0,
-          duration: Math.max(200, FLY_DURATION_MS - elapsed), essential: true, curve: 1.35,
+          duration: Math.max(200, 4000 - elapsed), essential: true, curve: 1.35,
           easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
         });
       }
-
-      if (elapsed >= FLY_DURATION_MS && elapsed < T_INTRO_START) {
-        const t = (elapsed - FLY_DURATION_MS) / 9000;
-        const wave = Math.sin(Math.PI * t);
-        map.jumpTo({ center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM, bearing: wave * 35, pitch: easeInOutSine(Math.min(1, t * 1.4)) * 22 });
+      if (elapsed >= 4000 && elapsed < T_MAP_END) {
+        const t = (elapsed - 4000) / 6000;
+        map.jumpTo({
+          center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM,
+          bearing: Math.sin(Math.PI * t) * 35,
+          pitch: easeInOutSine(Math.min(1, t * 1.4)) * 22
+        });
       }
 
-      if (elapsed < T_SCENE2_START) {
-        resetScene2();
-        resetAeScene();
-        if (elapsed >= T_INTRO_START && elapsed < T_BURST_START) {
-          if (!introTriggered) { introTriggered = true; showIntroGrid(); }
-        } else if (elapsed >= T_BURST_START && elapsed < T_HALF_START) {
-          if (!burstTriggered) { burstTriggered = true; morphToManikBurst(); }
-        } else if (elapsed >= T_HALF_START && elapsed < T_LOCK_HALF_START) {
-          if (!halfTriggered) { halfTriggered = true; playHalfEaseBurstLocked15(); }
-        } else if (elapsed >= T_LOCK_HALF_START) {
-          if (!lockHalfTriggered) { lockHalfTriggered = true; lockHalfNoBlur(); }
-        }
-      } else if (elapsed >= T_SCENE2_START && elapsed < T_MAP_RETURN_START) {
-        resetAeScene();
-        statusText.textContent = 'সেন্টার ৩-গ্রিড';
-        if (!scene2Triggered) {
-          scene2Triggered = true;
-          enterCenterThreeGrid();
-        }
-      } else if (elapsed >= T_MAP_RETURN_START && elapsed < T_AE_SCENE_START) {
-        hideAllGridsToZero();
-        resetAeScene();
-        statusText.textContent = 'ম্যাপ রিটার্ন / ফ্ল্যাশ-ডেপথ';
-        const postSec = (elapsed - T_MAP_RETURN_START) / 1000;
-        if (postSec < 0.65) {
-          aeFlashOverlay.classList.add('flash');
-        } else {
-          aeFlashOverlay.classList.remove('flash');
-        }
-        map.jumpTo({
-          center: SHALBAN_COORDS,
-          zoom: Math.max(12.0, SHALBAN_ZOOM - Math.min(3.8, postSec * 0.42)),
-          bearing: Math.sin(postSec * 0.36) * 20,
-          pitch: Math.min(30, 12 + postSec * 2)
-        });
+      // 10-13s ম্যাপ টেক্সট লেবেল
+      setMapLabelOpacity(elapsed >= T_MAP_END && elapsed < T_LABEL_END ? Math.min(1, (elapsed - T_MAP_END) / 400) : 0);
+
+      // ফ্ল্যাশ উইন্ডোসমূহ
+      const isFlash =
+        (elapsed >= T_LABEL_END && elapsed < T_FLASH1_END) ||
+        (elapsed >= T_INTRO_END && elapsed < T_FLASH2_END) ||
+        (elapsed >= T_BURST_END && elapsed < T_FLASH3_END) ||
+        (elapsed >= T_SHRINK_END && elapsed < T_FLASH4_END) ||
+        (elapsed >= T_POPIN_END && elapsed < T_FLASH5_END) ||
+        (elapsed >= T_FLASH5_END && elapsed < T_FLASH6_END);
+      flashEl.classList.toggle('flash', isFlash);
+
+      // স্টেজ কন্ট্রোল
+      if (elapsed < T_LABEL_END) {
+        clearAllOverlays();
+        statusText.textContent = elapsed < T_MAP_END ? 'ম্যাপ অ্যানিমেশন' : 'ম্যাপ টেক্সট লেবেল';
+      } else if (isFlash) {
+        clearAllOverlays();
+        statusText.textContent = 'ফ্ল্যাশ ট্রানজিশন';
+        popTriggered = false;
+      } else if (elapsed >= T_FLASH1_END && elapsed < T_INTRO_END) {
+        clearAllOverlays();
+        gridStage.classList.add('active');
+        ref1Layer.classList.add('show');
+        statusText.textContent = 'ক্রসহেয়ার গ্রিড ইন্ট্রো';
+      } else if (elapsed >= T_FLASH2_END && elapsed < T_BURST_END) {
+        clearAllOverlays();
+        gridStage.classList.add('active');
+        ref2Layer.classList.add('show');
+        ref2FrameWrap.classList.add('burst-in');
+        statusText.textContent = 'ফ্রেম/গ্রিড বড় হচ্ছে';
+      } else if (elapsed >= T_FLASH3_END && elapsed < T_SHRINK_END) {
+        clearAllOverlays();
+        gridStage.classList.add('active');
+        ref2Layer.classList.add('show');
+        ref2FrameWrap.classList.add('shrink-small');
+        statusText.textContent = 'ফ্রেম/গ্রিড ছোট হচ্ছে';
+      } else if (elapsed >= T_FLASH4_END && elapsed < T_POPIN_END) {
+        clearAllOverlays();
+        statusText.textContent = '৩-ছবি পপ-ইন';
+        if (!popTriggered) { popTriggered = true; triggerPopInThreeGrid(); }
+      } else if (elapsed >= T_FLASH6_END && elapsed < T_TRANS_GRID_END) {
+        clearAllOverlays();
+        aeGridStage.classList.add('active');
+        const sec = (elapsed - T_FLASH6_END) / 1000;
+        aeMaskBox.classList.toggle('expanded', (sec >= 1.5 && sec < 4.5) || (sec >= 6.5 && sec <= 11));
+        statusText.textContent = 'ট্রান্সপারেন্ট গ্রিড';
       } else {
-        hideAllGridsToZero();
-        statusText.textContent = 'ফ্ল্যাশ / ড্যাশড গ্রিড';
-        const localSec = (elapsed - T_AE_SCENE_START) / 1000;
-        const postSec = (elapsed - T_MAP_RETURN_START) / 1000;
+        // 40-50s রিপিট ম্যাপ অ্যানিমেশন
+        clearAllOverlays();
+        statusText.textContent = 'রিপিট ম্যাপ অ্যানিমেশন';
+        const rSec = (elapsed - T_TRANS_GRID_END) / 1000;
         map.jumpTo({
           center: SHALBAN_COORDS,
-          zoom: Math.max(11.6, SHALBAN_ZOOM - Math.min(4.2, postSec * 0.28)),
-          bearing: Math.sin(postSec * 0.28) * 16,
-          pitch: Math.min(32, 18 + postSec * 0.8)
+          zoom: Math.max(11.8, SHALBAN_ZOOM - Math.min(4.0, rSec * 0.35)),
+          bearing: Math.sin(rSec * 0.5) * 24,
+          pitch: Math.min(32, 12 + rSec * 2)
         });
-        updateAeScene(localSec);
       }
-
-      const labelStart = FLY_DURATION_MS + LABEL_DELAY_MS;
-      setMapLabelOpacity(elapsed < T_SCENE2_START && elapsed >= labelStart ? Math.min(1, (elapsed - labelStart) / 750) : 0);
 
       if (elapsed < TOTAL_DURATION_MS) {
         rafId = requestAnimationFrame(tick);
@@ -967,8 +761,8 @@
     workArea.addEventListener('click', togglePlayPause);
     window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); } });
     restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
-    jumpScene2Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE2_START); });
-    jumpAeBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_AE_SCENE_START); });
+    jumpPopBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_FLASH4_END); });
+    jumpGridBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_FLASH6_END); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
