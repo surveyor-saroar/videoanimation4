@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শালবন বিহার - videoanimation4 (Duplicate Dashed Grid + Mid Transition)</title>
+  <title>শালবন বিহার - videoanimation4 (Locked Dashed Grid Handles)</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -391,7 +391,7 @@
       color: #facc15; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 0.8px;
     }
 
-    /* ড্যাশড গ্রিড সিন (১ ও ২ ডুপলিকেট) */
+    /* ড্যাশড গ্রিড সিন (১ ও ২ ডুপলিকেট — কোনো rotate/scale নেই, হ্যান্ডেলগুলো লাইনে লকড) */
     .ae-grid-stage {
       position: absolute;
       inset: 0;
@@ -425,20 +425,23 @@
       height: 64px;
       border: 1.875px dashed #94a3b8;
       background: rgba(148, 163, 184, 0.12);
-      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
     .ae-mask-box.expanded { height: 190px; }
-    .ae-mask-box.dup-shift { transform: scale(1.04) rotate(0.4deg); }
 
+    /* ৪ কোণের হলুদ হ্যান্ডেল ঠিক বর্ডার লাইনের ইন্টারসেকশনে লকড */
     .ae-handle {
-      position: absolute; width: 11px; height: 11px;
+      position: absolute;
+      width: 11px;
+      height: 11px;
       background: #facc15;
       border: 1.5px solid #fef08a;
+      box-sizing: border-box;
     }
-    .ae-handle.tl { left: -6px; top: -6px; }
-    .ae-handle.tr { right: -6px; top: -6px; }
-    .ae-handle.bl { left: -6px; bottom: -6px; }
-    .ae-handle.br { right: -6px; bottom: -6px; }
+    .ae-handle.tl { left: -5.5px; top: -5.5px; }
+    .ae-handle.tr { right: -5.5px; top: -5.5px; }
+    .ae-handle.bl { left: -5.5px; bottom: -5.5px; }
+    .ae-handle.br { right: -5.5px; bottom: -5.5px; }
 
     /* কন্ট্রোল ও ৫০% বড় টাইম কার্ড */
     .side-left {
@@ -594,13 +597,13 @@
       </div>
     </div>
 
-    <!-- ড্যাশড গ্রিড সিন ২ (ডুপলিকেট) -->
+    <!-- ড্যাশড গ্রিড সিন ২ (ডুপলিকেট — হুবহু একই লাইনে লকড) -->
     <div id="aeGridStage2" class="ae-grid-stage">
       <div class="ae-guide-h top"></div>
       <div class="ae-guide-h bottom"></div>
       <div class="ae-guide-v left"></div>
       <div class="ae-guide-v right"></div>
-      <div id="aeMaskBox2" class="ae-mask-box dup-shift">
+      <div id="aeMaskBox2" class="ae-mask-box">
         <span class="ae-handle tl"></span>
         <span class="ae-handle tr"></span>
         <span class="ae-handle bl"></span>
@@ -632,22 +635,22 @@
     const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
     const SHALBAN_ZOOM = 15.8;
 
-    const T_MAP_END           = 10000; // 0-10s ম্যাপ অ্যানিমেশন
-    const T_LABEL_END         = 13000; // 10-13s ম্যাপ টেক্সট লেবেল (বামের ডট 7px)
-    const T_INTRO_END         = 15000; // 13-15s ক্রসহেয়ার গ্রিড
-    const T_BURST_END         = 18000; // 15-18s হঠাৎ ফ্রেম গ্রিড + মানিক png + 4 কোণের হলুদ ডট 7px
-    const T_SHRINK_SMOOTH_END = 20000; // 18-20s ইজি-ইজি স্মুথলি 0.5x ছোট হবে
-    const T_SHRINK_HOLD_END   = 25000; // 20-25s 0.5x স্কেলে স্থির হয়ে বসে থাকবে
-    const T_TRANS1_MID        = 25500; // 25.5s ট্রানজিশনের মাঝামাঝিতে পরের সিন ঢুকবে
-    const T_TRANS1_END        = 26000; // 26s ট্রানজিশন ১ শেষ
-    const T_LIFT_END          = 30000; // 26-30s manik01.png লিফট + নিচের ২ ছবি বার্স্ট
-    const T_TRANS2_MID        = 30500; // 30.5s ট্রানজিশনের মাঝামাঝিতে ড্যাশড গ্রিড ১ ঢুকবে
-    const T_FLASH_END         = 31000; // 31s ট্রানজিশন ২ শেষ
-    const T_GRID1_END         = 35500; // 30.5-35.5s ড্যাশড গ্রিড ১
-    const T_GRID_TRANS_MID    = 36000; // 35.5-36.5s মাঝামাঝি ট্রানজিশন -> 36.0s ড্যাশড গ্রিড ২ ঢুকবে
-    const T_GRID_TRANS_END    = 36500; // 36.5s ট্রানজিশন শেষ
-    const T_DASH_GRID_END     = 40000; // 36-40s ড্যাশড গ্রিড ২ (ডুপলিকেট)
-    const TOTAL_DURATION_MS   = 50000; // 40-50s রিপিট ম্যাপ অ্যানিমেশন
+    const T_MAP_END           = 10000;
+    const T_LABEL_END         = 13000;
+    const T_INTRO_END         = 15000;
+    const T_BURST_END         = 18000;
+    const T_SHRINK_SMOOTH_END = 20000;
+    const T_SHRINK_HOLD_END   = 25000;
+    const T_TRANS1_MID        = 25500;
+    const T_TRANS1_END        = 26000;
+    const T_LIFT_END          = 30000;
+    const T_TRANS2_MID        = 30500;
+    const T_FLASH_END         = 31000;
+    const T_GRID1_END         = 35500;
+    const T_GRID_TRANS_MID    = 36000;
+    const T_GRID_TRANS_END    = 36500;
+    const T_DASH_GRID_END     = 40000;
+    const TOTAL_DURATION_MS   = 50000;
 
     const map = new maplibregl.Map({
       container: 'map',
