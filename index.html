@@ -41,12 +41,14 @@
       justify-content: center;
     }
 
-    /* ম্যাপ পুরো স্ক্রিনজুড়ে */
+    /* ম্যাপ পুরো স্ক্রিনজুড়ে, কোনো পেডিং ছাড়া */
     #map {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
+      margin: 0;
+      padding: 0;
       background-color: #1b222c;
       pointer-events: none;
       z-index: 1;
@@ -220,17 +222,6 @@
       text-transform: uppercase;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
-    .ref1-horizon {
-      position: absolute;
-      left: calc(50% + 10px);
-      top: calc(50% + 6px);
-      color: #f8fafc;
-      font-size: 35px;
-      font-weight: 700;
-      line-height: 0.95;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    }
     .ref1-sub-bot {
       position: absolute;
       right: calc(50% + 10px);
@@ -291,7 +282,7 @@
       width: 100%;
     }
 
-    /* সিন-১: "রানী ময়নামতি" ডান থেকে বামে সুইফট হয়ে ফিরে আসা */
+    /* সিন-১: "রানী ময়নামতি" ডান থেকে বামে সুইফট হয়ে বাম কোণে স্থির */
     .scene1-queen-label {
       position: absolute;
       left: 19%;
@@ -325,6 +316,7 @@
     .cp-bl { left: 19%; bottom: 26%; transform: translate(-50%, 50%); }
     .cp-br { right: 19%; bottom: 26%; transform: translate(50%, 50%); }
 
+    /* সিন-১ ডানপাশের উপরের শিরোনাম: 17-18 সেকেন্ডে সুইফট পরিবর্তন */
     .ref2-text-wild {
       position: absolute;
       right: 6%;
@@ -338,8 +330,18 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88);
       transform-origin: bottom right;
       white-space: nowrap;
+      z-index: 14;
     }
     .ref2-text-wild .yellow-font-word { color: #facc15; }
+    .ref2-layer.title-swift .ref2-text-wild {
+      animation: ref2TitleSwiftSwap 1s ease-in-out forwards;
+    }
+    @keyframes ref2TitleSwiftSwap {
+      0%   { opacity: 1; transform: translateX(0); }
+      45%  { opacity: 0; transform: translateX(-28px); }
+      55%  { opacity: 0; transform: translateX(28px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
 
     .ref2-frame-wrap.shrink-hold .ref2-text-wild { transform: scale(2); }
     .ref2-frame-wrap.shrink-smooth .ref2-text-wild { animation: ref2TextCounterScale 2s ease-in-out forwards; }
@@ -450,7 +452,7 @@
       100% { transform: translateX(0); opacity: 1; }
     }
 
-    /* সিন-৫: হলুদ ড্যাশড ফ্রেমের ভেতরে manik.png পুল */
+    /* সিন-৫: হলুদ ড্যাশড ফ্রেমের ভেতরে দুটি ছবির (woman.png ও manik.png) পুল */
     .scene5-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #facc15; background: rgba(250, 204, 21, 0.08);
@@ -461,6 +463,27 @@
     #scene5Stage.pair-ready .scene5-mask-box,
     #scene5Stage.shrink-smooth .scene5-mask-box,
     #scene5Stage.shrink-hold .scene5-mask-box { width: 68%; height: 30%; opacity: 1; }
+
+    .scene5-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+    }
+    .scene5-pair-card {
+      width: 100%;
+      height: 100%;
+      border: 1.875px solid rgba(250, 204, 21, 0.92);
+      background: rgba(15, 23, 42, 0.72);
+      overflow: hidden;
+    }
+    .scene5-pair-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     /* কন্ট্রোল ও টাইম কার্ড */
     .side-left { position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
@@ -505,7 +528,6 @@
         <div class="ref1-stillness">ময়নামতি,কুমিল্লা</div>
         <div class="ref1-sub-top">STILLNESS<br>HAS ITS<br>OWN<br>SOUND.</div>
         <div class="ref1-sub-bot">SOME<br>JOURNEYS<br>MOVE SLOW</div>
-        <div class="ref1-horizon">MAINAMATI</div>
       </div>
       <div id="ref2Layer" class="ref2-layer">
         <div id="ref2FrameWrap" class="ref2-frame-wrap">
@@ -514,7 +536,7 @@
           <div class="corner-pixel cp-tl"></div><div class="corner-pixel cp-tr"></div>
           <div class="corner-pixel cp-bl"></div><div class="corner-pixel cp-br"></div>
           <div class="scene1-queen-label">রানী ময়নামতি</div>
-          <div class="ref2-text-wild">রাজা <span class="yellow-font-word">মানিক চন্দ্র</span></div>
+          <div id="ref2TitleWild" class="ref2-text-wild">রাজা <span class="yellow-font-word">মানিক চন্দ্র</span></div>
           <div id="ref2MediaBox" class="ref2-media-box">
             <img class="base-img" src="manik01.png" alt="manik01" />
             <div class="scene1-woman-overlay">
@@ -590,7 +612,7 @@
       </div>
     </div>
 
-    <!-- সিন-৫ -->
+    <!-- সিন-৫: দুটি ছবি ড্যাশ গ্রিডে (woman.png + manik.png) -->
     <div id="scene5Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
@@ -601,7 +623,10 @@
             <span id="scene5RightText" class="scene5-right-text">রাজা মানিক চন্দ্র</span>
           </div>
           <div class="single-inner-clip">
-            <div class="single-locked-card"><img src="manik.png" alt="manik" /></div>
+            <div class="scene5-pair-grid">
+              <div class="scene5-pair-card"><img src="woman.png" alt="woman" /></div>
+              <div class="scene5-pair-card"><img src="manik.png" alt="manik" /></div>
+            </div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
           <span class="ae-handle bl"></span><span class="ae-handle br"></span>
@@ -640,7 +665,6 @@
 
     const T_LABEL_START       = 3000;
     const T_LABEL_END         = 9000;
-    const T_ORBIT_END         = 50000;
     const T_MAP_END           = 10000;
     const T_INTRO_END         = 15000;
     const T_BURST_END         = 18000;
@@ -744,6 +768,7 @@
     const ref1Layer = document.getElementById('ref1Layer');
     const ref2Layer = document.getElementById('ref2Layer');
     const ref2FrameWrap = document.getElementById('ref2FrameWrap');
+    const ref2TitleWild = document.getElementById('ref2TitleWild');
     const scene2Stage = document.getElementById('scene2Stage');
     const cardTopManik = document.getElementById('cardTopManik');
     const cardCenterWoman = document.getElementById('cardCenterWoman');
@@ -764,7 +789,7 @@
     const timeDisplay = document.getElementById('timeDisplay');
 
     let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0, flyStarted = false;
-    let liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false, scene5SwapStarted = false;
+    let scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false, scene5SwapStarted = false;
 
     function formatTime(ms) {
       const s = Math.min(77, Math.floor(ms / 1000));
@@ -777,8 +802,9 @@
     function clearAllOverlays() {
       scene1Stage.classList.remove('active');
       ref1Layer.classList.remove('show');
-      ref2Layer.classList.remove('show', 'dot-7px', 'woman-pull', 'woman-done', 'queen-swift');
+      ref2Layer.classList.remove('show', 'dot-7px', 'woman-pull', 'woman-done', 'queen-swift', 'title-swift');
       ref2FrameWrap.classList.remove('burst-in', 'shrink-smooth', 'shrink-hold');
+      ref2TitleWild.innerHTML = 'রাজা <span class="yellow-font-word">মানিক চন্দ্র</span>';
       scene2Stage.classList.remove('active');
       cardTopManik.classList.remove('pop-in', 'burst-zoom', 'lift-from-center');
       cardCenterWoman.classList.remove('pop-in', 'burst-zoom');
@@ -804,6 +830,7 @@
       pausedElapsedMs = startAtMs;
       sequenceStartPerf = performance.now() - startAtMs;
       flyStarted = false;
+      scene1TitleSwapped = false;
       liftBurstTriggered = false;
       scene3PullStarted = false;
       scene4PullStarted = false;
@@ -852,12 +879,13 @@
           easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
         });
       }
-      if (elapsed >= 3000 && elapsed < T_ORBIT_END) {
-        const orbitPhase = ((elapsed - 3000) % 7000) / 7000;
+      /* ম্যাপ অরবিট: 00:03 থেকে পুরো 01:17 পর্যন্ত আরও স্লো ও স্মুথ রিপিট */
+      if (elapsed >= 3000 && elapsed < TOTAL_DURATION_MS) {
+        const orbitPhase = ((elapsed - 3000) % 14000) / 14000;
         map.jumpTo({
           center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM,
-          bearing: Math.sin(Math.PI * orbitPhase) * 35,
-          pitch: easeInOutSine(Math.min(1, orbitPhase * 1.4)) * 22
+          bearing: Math.sin(Math.PI * 2 * orbitPhase) * 24,
+          pitch: easeInOutSine(Math.sin(Math.PI * orbitPhase)) * 18
         });
       }
 
@@ -892,13 +920,20 @@
         ref2Layer.classList.add('show', 'dot-7px');
         ref2FrameWrap.classList.add('burst-in');
         if (s1BurstElapsed >= 2000 && s1BurstElapsed < 3000) {
-          ref2Layer.classList.add('woman-pull', 'queen-swift');
+          ref2Layer.classList.add('woman-pull', 'queen-swift', 'title-swift');
+          if (!scene1TitleSwapped && s1BurstElapsed >= 2450) {
+            scene1TitleSwapped = true;
+            ref2TitleWild.innerHTML = 'রানী <span class="yellow-font-word">ময়নামতি</span>';
+          }
           statusText.textContent = 'সিন-১: woman.png পুল ও রানী ময়নামতি';
         } else if (s1BurstElapsed >= 3000) {
-          ref2Layer.classList.remove('woman-pull');
+          ref2Layer.classList.remove('woman-pull', 'title-swift');
           ref2Layer.classList.add('woman-done');
-          statusText.textContent = 'সিন-১: রাজা মানিক চন্দ্র';
+          ref2TitleWild.innerHTML = 'রানী <span class="yellow-font-word">ময়নামতি</span>';
+          statusText.textContent = 'সিন-১: রানী ময়নামতি';
         } else {
+          scene1TitleSwapped = false;
+          ref2TitleWild.innerHTML = 'রাজা <span class="yellow-font-word">মানিক চন্দ্র</span>';
           statusText.textContent = 'সিন-১: রাজা মানিক চন্দ্র';
         }
       } else if (elapsed >= T_BURST_END && elapsed < T_SHRINK_SMOOTH_END) {
@@ -1003,7 +1038,7 @@
             void scene5Stage.offsetWidth;
             scene5Stage.classList.add('pull-pair-2s');
           }
-          statusText.textContent = 'সিন-৫: manik.png পুল';
+          statusText.textContent = 'সিন-৫: দুটি ছবির ড্যাশ পুল';
         } else if (s5Elapsed < 7000) {
           scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-smooth', 'shrink-hold');
           scene5Stage.classList.add('pair-ready');
