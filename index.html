@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ময়নামতি ও শালবন বিহার - ৪-পয়েন্ট লকড ৩ডি আইসোমেট্রিক ও সিন-১ থেকে সিন-৫</title>
+  <title>ময়নামতি ও শালবন বিহার - ৪-পয়েন্ট লকড ৩ডি আইসোমেট্রিক ও ৩টি জিও লোকেশন</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,7 +41,6 @@
       justify-content: center;
     }
 
-    /* ম্যাপ পুরো স্ক্রিনজুড়ে, কোনো মার্জিন বা পেডিং ছাড়া */
     #map {
       position: fixed;
       inset: 0;
@@ -54,7 +53,6 @@
       z-index: 1;
     }
 
-    /* সায়ান ও সাদা ফ্ল্যাশ (কোনো সাদা স্ট্রোক ছাড়া) */
     #aeFlashOverlay {
       position: fixed;
       inset: 0;
@@ -73,7 +71,6 @@
       opacity: 1;
     }
 
-    /* ১২:১৬ স্বচ্ছ কাজের এরিয়া */
     #workArea {
       position: relative;
       z-index: 10;
@@ -87,7 +84,6 @@
       cursor: grab;
     }
 
-    /* মাউস পয়েন্টার দিয়ে ছবি গ্রিড ফ্রেমে সংযুক্ত করার হাইলাইট */
     [data-drop-slot] {
       pointer-events: auto;
       position: relative;
@@ -113,7 +109,6 @@
       pointer-events: none;
     }
 
-    /* ৯:১৬ ড্যাশ বর্ডার মার্জিন (হালকা সাদা কালিতে) */
     #margin9x16 {
       position: absolute;
       left: 50%;
@@ -127,7 +122,6 @@
       z-index: 50;
     }
 
-    /* ১২:১৬ এরিয়ার ভেতরে মোশান টাইলস ও 45° ক্রসড ডায়াগোনাল ট্রানজিশন (স্ট্রোক ছাড়া) */
     #motionTilesOverlay {
       position: absolute;
       inset: 0;
@@ -207,7 +201,6 @@
       100% { transform: translateY(-50%) rotate(-45deg) scaleX(1); opacity: 0.65; }
     }
 
-    /* সিন-১: স্বচ্ছ গ্রিড স্টেজ */
     #scene1Stage {
       position: absolute;
       inset: 0;
@@ -294,7 +287,6 @@
     .ref2-media-box { position: absolute; left: 19%; right: 19%; top: 26%; bottom: 26%; border: 1.5px solid rgba(203, 213, 225, 0.92); background: rgba(15, 23, 42, 0.55); overflow: hidden; z-index: 6; }
     .ref2-media-box img.base-img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.1); }
 
-    /* সিন-১: woman.png ডান থেকে ১ সেকেন্ডে টেনে বড় হয়ে পুরো গ্রিড জুড়ে ওভারলে */
     .scene1-woman-overlay {
       position: absolute;
       right: 0;
@@ -322,7 +314,6 @@
       width: 100%;
     }
 
-    /* সিন-১: "রানী ময়নামতি" ডান থেকে বামে সুইফট হয়ে বিলীন */
     .scene1-queen-label {
       position: absolute;
       left: 19%;
@@ -356,7 +347,6 @@
     .cp-bl { left: 19%; bottom: 26%; transform: translate(-50%, 50%); }
     .cp-br { right: 19%; bottom: 26%; transform: translate(50%, 50%); }
 
-    /* সিন-১ ডানপাশের উপরের শিরোনাম */
     .ref2-text-wild {
       position: absolute;
       right: 6%;
@@ -387,7 +377,6 @@
     .ref2-frame-wrap.shrink-smooth .ref2-text-wild { animation: ref2TextCounterScale 2s ease-in-out forwards; }
     @keyframes ref2TextCounterScale { 0% { transform: scale(1.176); } 100% { transform: scale(2); } }
 
-    /* সিন-২: ২-ছবি ভার্টিক্যাল সমান স্কেল */
     #scene2Stage { position: absolute; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: transparent; transition: opacity 0.24s ease-in-out; }
     #scene2Stage.active { opacity: 1; }
     .scene2-container { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: 44px; }
@@ -406,7 +395,6 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
-    /* কমন ড্যাশড গ্রিড স্টাইল (সিন-৩, সিন-৪ ও সিন-৫) */
     .ae-grid-stage { position: absolute; inset: 0; z-index: 65; pointer-events: none; opacity: 0; transition: opacity 0.26s ease-in-out; }
     .ae-grid-stage.active { opacity: 1; }
     .ae-guide-h { position: absolute; left: 6%; right: 6%; height: 0; border-top: 1.875px dashed #94a3b8; }
@@ -426,7 +414,6 @@
     @keyframes sceneEaseShrink { 0% { transform: scale(1); } 100% { transform: scale(0.72); } }
     .ae-grid-stage.shrink-hold .scene-shrink-wrap { transform: scale(0.72); }
 
-    /* সিন-৩ */
     .scene3-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #94a3b8; background: rgba(148, 163, 184, 0.10);
@@ -453,7 +440,6 @@
     .single-locked-card { width: 100%; height: 100%; border: 1.875px solid rgba(250, 204, 21, 0.92); background: rgba(15, 23, 42, 0.72); overflow: hidden; }
     .single-locked-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
-    /* সিন-৪ */
     .scene4-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #facc15; background: rgba(250, 204, 21, 0.06);
@@ -481,7 +467,6 @@
       100% { opacity: 1; transform: translateX(calc(100% + 18px)); }
     }
 
-    /* সিন-৫ ডান কোণের সুইফট টেক্সট সোয়াপ */
     .scene5-right-label-wrap {
       position: absolute; top: -26px; right: 0;
       height: 22px; overflow: hidden; z-index: 15;
@@ -502,7 +487,6 @@
       100% { transform: translateX(0); opacity: 1; }
     }
 
-    /* সিন-৫: হলুদ ড্যাশড ফ্রেমের ভেতরে দুটি ছবির (woman.png + manik.png) পুল */
     .scene5-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #facc15; background: rgba(250, 204, 21, 0.08);
@@ -532,7 +516,6 @@
     .scene5-pair-card.woman-card img { object-position: center 72%; }
     .scene5-pair-card.manik-card img { object-position: center 20%; }
 
-    /* কন্ট্রোল ও টাইম কার্ড */
     .side-left { position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
     .status-indicator { display: flex; align-items: center; gap: 9px; background: rgba(27, 34, 44, 0.92); border: 1px solid rgba(245, 185, 66, 0.4); padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; pointer-events: none; }
     .status-dot { width: 12px; height: 12px; border-radius: 50%; background-color: #22c55e; box-shadow: 0 0 8px #22c55e; }
@@ -541,7 +524,6 @@
     .jump-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(250, 204, 21, 0.45); background: rgba(27, 34, 44, 0.94); color: #fde047; font-family: 'Baloo Da 2', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
     .jump-btn.active-mode { background: #0891b2; color: #ffffff; border-color: #67e8f9; }
 
-    /* ছবি প্যালেট (মাউস পয়েন্টার দিয়ে গ্রিড ফ্রেমে টেনে সংযুক্ত করার জন্য) */
     .media-tray {
       display: flex;
       align-items: center;
@@ -570,11 +552,40 @@
     .ctrl-btn { min-width: 168px; padding: 11px 17px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(27, 34, 44, 0.92); color: #f8fafc; font-family: 'Baloo Da 2', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
     .time-btn { min-width: 190px; padding: 13px 20px; cursor: default; background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 16px; font-weight: 800; }
 
+    /* শালবন বিহার ও ৩টি নতুন লোকেশন পিন */
     .ref-arrow-wrapper { position: relative; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
     .ref-arrow-pulse-ring { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.38); animation: refArrowPulse 1.35s ease-out infinite; }
     @keyframes refArrowPulse { 0% { transform: scale(0.95); opacity: 0.9; } 100% { transform: scale(2.35); opacity: 0; } }
     .ref-arrow-circle { position: relative; width: 32px; height: 32px; border-radius: 50%; background: #ffffff; border: 2.5px solid #9333ea; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; z-index: 2; }
     .ref-arrow-icon { width: 18px; height: 18px; display: block; }
+
+    .poi-marker-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .poi-label {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid #facc15;
+      color: #ffffff;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-bottom: 4px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+    }
+    .poi-pin {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #22d3ee;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.95);
+    }
   </style>
 </head>
 <body>
@@ -685,7 +696,7 @@
       </div>
     </div>
 
-    <!-- সিন-৫: দুটি ছবি ড্যাশ গ্রিডে (woman.png + manik.png) -->
+    <!-- সিন-৫ -->
     <div id="scene5Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
@@ -719,6 +730,7 @@
       <button id="jumpScene3Btn" class="jump-btn" type="button">▶ সিন-৩</button>
       <button id="jumpScene4Btn" class="jump-btn" type="button">▶ সিন-৪</button>
       <button id="jumpScene5Btn" class="jump-btn" type="button">▶ সিন-৫</button>
+      <button id="aerialViewBtn" class="jump-btn" type="button">📍 এরিয়াল ভিউ</button>
       <button id="toggleDropModeBtn" class="jump-btn" type="button">🖱 ড্রপ-মোড</button>
     </div>
     <div class="media-tray" title="ছবি টেনে গ্রিড ফ্রেমের ওপর ছাড়ুন">
@@ -741,24 +753,33 @@
     const BANGLADESH_CENTER = [90.3563, 23.685];
     const BANGLADESH_ZOOM = 6.4;
 
-    /* আপনার দেওয়া শালবন বিহারের ৪টি প্রকৃত জিপিএস কর্নার পয়েন্ট [lng, lat] */
-    const SW = [91.1371815150253, 23.42519883562016];   // south-west point
-    const SE = [91.13875866055741, 23.425513828427448]; // south-east point
-    const NW = [91.13676311040962, 23.426586915363295]; // north-west point
-    const NE = [91.13829735402528, 23.42692160485953];  // north-east point
+    /* শালবন বিহারের ৪টি প্রকৃত জিপিএস কর্নার পয়েন্ট [lng, lat] */
+    const SW = [91.1371815150253, 23.42519883562016];
+    const SE = [91.13875866055741, 23.425513828427448];
+    const NW = [91.13676311040962, 23.426586915363295];
+    const NE = [91.13829735402528, 23.42692160485953];
 
     const SHALBAN_COORDS = [
       (SW[0] + SE[0] + NW[0] + NE[0]) / 4,
       (SW[1] + SE[1] + NW[1] + NE[1]) / 4
     ];
-    const SHALBAN_ZOOM = 16.4;
-    const MODEL_HEIGHT_MULT = 1.25; /* +0.25 উচ্চতা */
-    const MAP_REFY_INTERVAL_MS = 10000; /* প্রতি ১০ সেকেন্ড পরপর ম্যাপ ফ্লাই-ইন */
+
+    /* নতুন যুক্ত ৩টি জিও-লোকেশন [lng, lat] */
+    const POI_LOCATIONS = [
+      { name: 'শহীদ আব্দুল কাইয়ুম চত্তর', coords: [91.13614890373974, 23.419138782304433], color: '#f97316' },
+      { name: 'মসজিদ লোকেসান', coords: [91.13411868239767, 23.417821890752258], color: '#10b981' },
+      { name: 'দক্ষিন রাস্তার মোড়', coords: [91.13782998859152, 23.416774832490304], color: '#22d3ee' }
+    ];
+
+    const AERIAL_CENTER = [91.1364415, 23.42049];
+    const SHALBAN_ZOOM = 15.6;
+    const MODEL_HEIGHT_MULT = 1.25;
+    const MAP_REFY_INTERVAL_MS = 10000;
 
     const T_RISE_START        = 3000;
     const T_RISE_END          = 4000;
     const T_LABEL_START       = 0;
-    const T_LABEL_END         = 5000;  /* ০–৫ সেকেন্ড পর্যন্ত ম্যাপ লেবেল বজায় */
+    const T_LABEL_END         = 5000;
     const T_MAP_END           = 10000;
     const T_INTRO_END         = 15000;
     const T_BURST_END         = 18000;
@@ -871,10 +892,22 @@
       interactive: false, renderWorldCopies: false, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), attributionControl: false
     });
 
+    /* শালবন বিহারের মূল মার্কার */
     const refArrowWrapper = document.createElement('div');
     refArrowWrapper.className = 'ref-arrow-wrapper';
     refArrowWrapper.innerHTML = `<div class="ref-arrow-pulse-ring"></div><div class="ref-arrow-circle"><svg class="ref-arrow-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2L19.5 20.5L12 16.5L4.5 20.5L12 2Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" stroke-linejoin="round"/></svg></div>`;
     new maplibregl.Marker({ element: refArrowWrapper, anchor: 'center' }).setLngLat(SHALBAN_COORDS).addTo(map);
+
+    /* ৩টি নতুন জিও-লোকেশন মার্কার ও লেবেল */
+    POI_LOCATIONS.forEach((loc) => {
+      const el = document.createElement('div');
+      el.className = 'poi-marker-wrap';
+      el.innerHTML = `
+        <div class="poi-label">${loc.name}</div>
+        <div class="poi-pin" style="background:${loc.color}; box-shadow:0 0 12px ${loc.color};"></div>
+      `;
+      new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(loc.coords).addTo(map);
+    });
 
     function createFlatDotAndTextImage(text, callback) {
       const canvas = document.createElement('canvas');
@@ -925,6 +958,35 @@
           }
         }
       } catch (_) {}
+
+      /* ৩টি লোকেশন সংযোগকারী ড্যাশড রুট লাইন */
+      map.addSource('poi-route-src', {
+        type: 'geojson',
+        data: {
+          type: 'Feature',
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              SHALBAN_COORDS,
+              POI_LOCATIONS[0].coords,
+              POI_LOCATIONS[1].coords,
+              POI_LOCATIONS[2].coords,
+              POI_LOCATIONS[0].coords
+            ]
+          }
+        }
+      });
+      map.addLayer({
+        id: 'poi-route-line',
+        type: 'line',
+        source: 'poi-route-src',
+        paint: {
+          'line-color': '#22d3ee',
+          'line-width': 2.5,
+          'line-dasharray': [2, 2],
+          'line-opacity': 0.85
+        }
+      });
 
       map.addSource('shalban-iso-src', {
         type: 'geojson',
@@ -988,6 +1050,7 @@
     const jumpScene3Btn = document.getElementById('jumpScene3Btn');
     const jumpScene4Btn = document.getElementById('jumpScene4Btn');
     const jumpScene5Btn = document.getElementById('jumpScene5Btn');
+    const aerialViewBtn = document.getElementById('aerialViewBtn');
     const toggleDropModeBtn = document.getElementById('toggleDropModeBtn');
     const timeDisplay = document.getElementById('timeDisplay');
 
@@ -995,7 +1058,6 @@
     let lastFlyCycle = -1, dropMode = false, draggedImageSrc = null;
     let scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false, scene5SwapStarted = false;
 
-    /* মাউস পয়েন্টারের মাধ্যমে ছবি গ্রিড ফ্রেমে সংযুক্ত করা */
     document.querySelectorAll('.tray-thumb').forEach((thumb) => {
       thumb.addEventListener('dragstart', (e) => {
         draggedImageSrc = thumb.dataset.src;
@@ -1039,6 +1101,25 @@
       dropMode = !dropMode;
       workArea.classList.toggle('drop-mode', dropMode);
       toggleDropModeBtn.classList.toggle('active-mode', dropMode);
+    });
+
+    aerialViewBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isPaused = true;
+      statusIndicator.classList.add('paused');
+      statusText.textContent = 'এরিয়াল আইসোমেট্রিক ভিউ (৩টি লোকেশন)';
+      cancelAnimationFrame(rafId);
+      clearAllOverlays();
+      setShalbanRiseFactor(1);
+      setMapLabelOpacity(1);
+      map.flyTo({
+        center: AERIAL_CENTER,
+        zoom: 15.1,
+        bearing: -15,
+        pitch: 60,
+        duration: 1200,
+        essential: true
+      });
     });
 
     function formatTime(ms) {
@@ -1124,7 +1205,6 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      /* প্রতি ১০ সেকেন্ড পরপর (0s, 10s, 20s, 30s...) ম্যাপ ফ্লাই-ইন */
       const flyCycle = Math.floor(elapsed / MAP_REFY_INTERVAL_MS);
       const cycleOffset = elapsed % MAP_REFY_INTERVAL_MS;
       if (flyCycle !== lastFlyCycle && cycleOffset < 2200) {
@@ -1135,7 +1215,7 @@
           map.jumpTo({ center: BANGLADESH_CENTER, zoom: 9.2, bearing: -25, pitch: 25 });
         }
         map.flyTo({
-          center: SHALBAN_COORDS,
+          center: AERIAL_CENTER,
           zoom: SHALBAN_ZOOM,
           bearing: 25,
           pitch: 58,
@@ -1145,7 +1225,6 @@
         });
       }
 
-      /* ১ সেকেন্ডের মধ্যে গ্রাউন্ড থেকে ভেসে ওঠা (00:03.0 - 00:04.0) */
       if (elapsed < T_RISE_START) {
         setShalbanRiseFactor(0);
       } else if (elapsed >= T_RISE_START && elapsed < T_RISE_END) {
@@ -1155,20 +1234,18 @@
         setShalbanRiseFactor(1);
       }
 
-      /* ম্যাপে আইসোমেট্রিক পিচ বজায় রেখে -25° থেকে +25° রিপিট রোটেশন (0 - 01:17) */
       if (elapsed >= 2200 && elapsed < TOTAL_DURATION_MS) {
         const rotPhase = (elapsed % 8000) / 8000;
         const repeatBearing = Math.sin(rotPhase * Math.PI * 2) * 25;
         const pitchPhase = (elapsed % 14000) / 14000;
         map.jumpTo({
-          center: SHALBAN_COORDS,
+          center: AERIAL_CENTER,
           zoom: SHALBAN_ZOOM,
           bearing: repeatBearing,
           pitch: 56 + easeInOutSine(Math.sin(Math.PI * pitchPhase)) * 6
         });
       }
 
-      /* ম্যাপ লেবেল ০–৫ সেকেন্ড পর্যন্ত বজায় থাকবে */
       setMapLabelOpacity(
         elapsed >= T_LABEL_START && elapsed < T_LABEL_END
           ? 1
@@ -1188,7 +1265,7 @@
         clearAllOverlays();
         statusText.textContent = (elapsed < T_LABEL_END)
           ? 'সিন-১: ম্যাপ লেবেল (0–5s)'
-          : 'সিন-১: ম্যাপ ফ্লাই-ইন';
+          : 'সিন-১: আইসোমেট্রিক এরিয়াল ভিউ';
       } else if (elapsed >= T_MAP_END && elapsed < T_INTRO_END) {
         clearAllOverlays();
         scene1Stage.classList.add('active');
