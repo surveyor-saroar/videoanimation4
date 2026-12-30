@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ময়নামতি ও শালবন বিহার - ৩ডি আইসোমেট্রিক ও সিন-১ থেকে সিন-৫</title>
+  <title>ময়নামতি ও শালবন বিহার - ৪-পয়েন্ট লকড ৩ডি আইসোমেট্রিক ও সিন-১ থেকে সিন-৫</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -677,7 +677,17 @@
   <script>
     const BANGLADESH_CENTER = [90.3563, 23.685];
     const BANGLADESH_ZOOM = 6.4;
-    const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
+
+    /* আপনার দেওয়া শালবন বিহারের ৪টি প্রকৃত জিপিএস কর্নার পয়েন্ট [lng, lat] */
+    const SW = [91.1371815150253, 23.42519883562016];   // south-west point
+    const SE = [91.13875866055741, 23.425513828427448]; // south-east point
+    const NW = [91.13676311040962, 23.426586915363295]; // north-west point
+    const NE = [91.13829735402528, 23.42692160485953];  // north-east point
+
+    const SHALBAN_COORDS = [
+      (SW[0] + SE[0] + NW[0] + NE[0]) / 4,
+      (SW[1] + SE[1] + NW[1] + NE[1]) / 4
+    ];
     const SHALBAN_ZOOM = 16.4;
     const ARROW_LOCK_BEARING = 0;
     const MODEL_HEIGHT_MULT = 1.25; /* +0.25 উচ্চতা */
@@ -702,20 +712,33 @@
     const T_SCENE5_END        = 76500;
     const TOTAL_DURATION_MS   = 77000;
 
-    /* মিটার থেকে Lng/Lat রূপান্তর হেলপার (ম্যাপ-লকড ৩ডি শালবন বিহার মডেল) */
-    const DEG_LAT_PER_M = 1 / 110540;
-    const DEG_LNG_PER_M = 1 / (111320 * Math.cos(SHALBAN_COORDS[1] * Math.PI / 180));
-    /* সাদা অ্যারোর চিকন মাথা বরাবর সোজা অ্যালাইনমেন্ট */
-    const MODEL_ORIGIN_LNG = SHALBAN_COORDS[0];
-    const MODEL_ORIGIN_LAT = SHALBAN_COORDS[1] + 22 * DEG_LAT_PER_M;
+    /* ৪টি কোণে নিখুঁত বাই-লিনিয়ার জিও-লক ম্যাপিং (u: 0->1 পশ্চিম থেকে পূর্ব, v: 0->1 দক্ষিণ থেকে উত্তর) */
+    function uvToLngLat(u, v) {
+      const lng =
+        (1 - u) * (1 - v) * SW[0] +
+        u * (1 - v) * SE[0] +
+        (1 - u) * v * NW[0] +
+        u * v * NE[0];
+      const lat =
+        (1 - u) * (1 - v) * SW[1] +
+        u * (1 - v) * SE[1] +
+        (1 - u) * v * NW[1] +
+        u * v * NE[1];
+      return [lng, lat];
+    }
 
+    /* লোকাল মিটার-মডেল কোঅর্ডিনেট (-72 থেকে +72) সরাসরি ৪টি কোণের ভেতরে ম্যাপ করা */
     function makeRectPolygon(x1, y1, x2, y2, height, color, base = 0) {
+      const toU = (x) => (x + 72) / 144;
+      const toV = (y) => (y + 72) / 144;
+      const u1 = toU(x1), u2 = toU(x2);
+      const v1 = toV(y1), v2 = toV(y2);
       const ring = [
-        [MODEL_ORIGIN_LNG + x1 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y1 * DEG_LAT_PER_M],
-        [MODEL_ORIGIN_LNG + x2 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y1 * DEG_LAT_PER_M],
-        [MODEL_ORIGIN_LNG + x2 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y2 * DEG_LAT_PER_M],
-        [MODEL_ORIGIN_LNG + x1 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y2 * DEG_LAT_PER_M],
-        [MODEL_ORIGIN_LNG + x1 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y1 * DEG_LAT_PER_M]
+        uvToLngLat(u1, v1),
+        uvToLngLat(u2, v1),
+        uvToLngLat(u2, v2),
+        uvToLngLat(u1, v2),
+        uvToLngLat(u1, v1)
       ];
       return {
         type: 'Feature',
