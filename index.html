@@ -327,7 +327,7 @@
     .cp-bl { left: 19%; bottom: 26%; transform: translate(-50%, 50%); }
     .cp-br { right: 19%; bottom: 26%; transform: translate(50%, 50%); }
 
-    /* সিন-১ ডানপাশের উপরের শিরোনাম: 0 -> -28px ফেইড আউট, +35px -> 0 সুইফট */
+    /* সিন-১ ডানপাশের উপরের শিরোনাম */
     .ref2-text-wild {
       position: absolute;
       right: 6%;
@@ -679,6 +679,8 @@
     const BANGLADESH_ZOOM = 6.4;
     const SHALBAN_COORDS = [91.13766909889247, 23.426188778358515];
     const SHALBAN_ZOOM = 16.4;
+    const ARROW_LOCK_BEARING = 0;
+    const MODEL_HEIGHT_MULT = 1.25; /* +0.25 উচ্চতা */
 
     const T_RISE_START        = 3000;
     const T_RISE_END          = 4000;
@@ -700,23 +702,24 @@
     const T_SCENE5_END        = 76500;
     const TOTAL_DURATION_MS   = 77000;
 
-    /* মিটার থেকে Lng/Lat রূপান্তর হেলপার (আইসোমেট্রিক ৩ডি শালবন বিহার মডেলের জন্য) */
+    /* মিটার থেকে Lng/Lat রূপান্তর হেলপার (ম্যাপ-লকড ৩ডি শালবন বিহার মডেল) */
     const DEG_LAT_PER_M = 1 / 110540;
     const DEG_LNG_PER_M = 1 / (111320 * Math.cos(SHALBAN_COORDS[1] * Math.PI / 180));
+    /* সাদা অ্যারোর চিকন মাথা বরাবর সোজা অ্যালাইনমেন্ট */
+    const MODEL_ORIGIN_LNG = SHALBAN_COORDS[0];
+    const MODEL_ORIGIN_LAT = SHALBAN_COORDS[1] + 22 * DEG_LAT_PER_M;
 
     function makeRectPolygon(x1, y1, x2, y2, height, color, base = 0) {
-      const cLng = SHALBAN_COORDS[0];
-      const cLat = SHALBAN_COORDS[1];
       const ring = [
-        [cLng + x1 * DEG_LNG_PER_M, cLat + y1 * DEG_LAT_PER_M],
-        [cLng + x2 * DEG_LNG_PER_M, cLat + y1 * DEG_LAT_PER_M],
-        [cLng + x2 * DEG_LNG_PER_M, cLat + y2 * DEG_LAT_PER_M],
-        [cLng + x1 * DEG_LNG_PER_M, cLat + y2 * DEG_LAT_PER_M],
-        [cLng + x1 * DEG_LNG_PER_M, cLat + y1 * DEG_LAT_PER_M]
+        [MODEL_ORIGIN_LNG + x1 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y1 * DEG_LAT_PER_M],
+        [MODEL_ORIGIN_LNG + x2 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y1 * DEG_LAT_PER_M],
+        [MODEL_ORIGIN_LNG + x2 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y2 * DEG_LAT_PER_M],
+        [MODEL_ORIGIN_LNG + x1 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y2 * DEG_LAT_PER_M],
+        [MODEL_ORIGIN_LNG + x1 * DEG_LNG_PER_M, MODEL_ORIGIN_LAT + y1 * DEG_LAT_PER_M]
       ];
       return {
         type: 'Feature',
-        properties: { height, base, color },
+        properties: { height: height * MODEL_HEIGHT_MULT, base, color },
         geometry: { type: 'Polygon', coordinates: [ring] }
       };
     }
@@ -729,17 +732,13 @@
       const stupaCol = '#be5d38';
       const darkBrick = '#a84f2f';
 
-      // সবুজ বেস প্লিন্থ
       features.push(makeRectPolygon(-72, -72, 72, 72, 0.8, '#4e7334', 0));
-
-      // বাইরের প্রাচীর (৪ দিক)
       features.push(makeRectPolygon(-66, 58, 66, 66, 8.5, wallCol, 0));
       features.push(makeRectPolygon(-66, -66, -58, 66, 8.5, wallCol, 0));
       features.push(makeRectPolygon(58, -66, 66, 66, 8.5, wallCol, 0));
       features.push(makeRectPolygon(-66, -66, -12, -58, 8.5, wallCol, 0));
       features.push(makeRectPolygon(12, -66, 66, -58, 8.5, wallCol, 0));
 
-      // ভেতরের ভিক্ষু কক্ষের ব্লক (উত্তর, পশ্চিম, পূর্ব, দক্ষিণ)
       for (let x = -50; x <= 42; x += 18) {
         features.push(makeRectPolygon(x, 42, x + 12, 54, 6.2, innerCol, 0));
       }
@@ -750,22 +749,18 @@
       features.push(makeRectPolygon(-46, -54, -22, -42, 6.2, innerCol, 0));
       features.push(makeRectPolygon(22, -54, 46, -42, 6.2, innerCol, 0));
 
-      // দক্ষিণ দিকের মূল প্রবেশ সিঁড়ি
       for (let i = 0; i < 6; i++) {
         features.push(makeRectPolygon(-10, -70 + i * 3, 10, -67 + i * 3, 1.4 + i * 1.1, floorCol, 0));
       }
       features.push(makeRectPolygon(-16, -52, 16, -34, 4.5, floorCol, 0));
 
-      // কেন্দ্রীয় মন্দিরের প্রশস্ত চত্বর (প্ল্যাটফর্ম)
       features.push(makeRectPolygon(-38, -32, 38, 36, 4.8, floorCol, 0));
       features.push(makeRectPolygon(-30, -24, 30, 28, 9.2, wallCol, 0));
 
-      // কেন্দ্রীয় মন্দিরের দক্ষিণমুখী সিঁড়ি
       for (let i = 0; i < 8; i++) {
         features.push(makeRectPolygon(-6.5, -36 + i * 2.2, 6.5, -33.8 + i * 2.2, 4.8 + i * 0.9, floorCol, 0));
       }
 
-      // স্তূপ / চূড়ার ধাপসমূহ (কেন্দ্রীয় উচ্চ স্থাপনা)
       features.push(makeRectPolygon(-22, -16, 22, 22, 14.2, stupaCol, 0));
       features.push(makeRectPolygon(-17, -11, 17, 17, 18.8, darkBrick, 0));
       features.push(makeRectPolygon(-13, -7, 13, 13, 22.8, wallCol, 0));
@@ -847,7 +842,6 @@
         }
       } catch (_) {}
 
-      /* ৩ডি আইসোমেট্রিক শালবন বিহার সোর্স ও লেয়ার */
       map.addSource('shalban-iso-src', {
         type: 'geojson',
         data: buildShalbanIsometricGeoJSON()
@@ -1001,7 +995,7 @@
       if (!flyStarted && elapsed < 3000) {
         flyStarted = true;
         map.flyTo({
-          center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM, bearing: -32, pitch: 58,
+          center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM, bearing: ARROW_LOCK_BEARING, pitch: 58,
           duration: Math.max(200, 3000 - elapsed), essential: true, curve: 1.35,
           easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
         });
@@ -1017,12 +1011,12 @@
         setShalbanRiseFactor(1);
       }
 
-      /* 00:03 থেকে 01:17 পর্যন্ত আইসোমেট্রিক স্টাইলে স্লো অরবিট অ্যানিমেশন */
+      /* ম্যাপের সাথে লকড আইসোমেট্রিক পিচ অ্যানিমেশন (bearing সোজা লকড) */
       if (elapsed >= 3000 && elapsed < TOTAL_DURATION_MS) {
         const orbitPhase = ((elapsed - 3000) % 14000) / 14000;
         map.jumpTo({
           center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM,
-          bearing: -32 + Math.sin(Math.PI * 2 * orbitPhase) * 26,
+          bearing: ARROW_LOCK_BEARING,
           pitch: 56 + easeInOutSine(Math.sin(Math.PI * orbitPhase)) * 6
         });
       }
