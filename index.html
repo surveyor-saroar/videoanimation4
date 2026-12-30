@@ -83,6 +83,35 @@
       cursor: pointer;
       overflow: hidden;
     }
+    #workArea.drop-mode {
+      cursor: grab;
+    }
+
+    /* মাউস পয়েন্টার দিয়ে ছবি গ্রিড ফ্রেমে সংযুক্ত করার হাইলাইট */
+    [data-drop-slot] {
+      pointer-events: auto;
+      position: relative;
+    }
+    [data-drop-slot].drop-hover {
+      outline: 3px dashed #22d3ee !important;
+      outline-offset: -3px;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.85) !important;
+    }
+    [data-drop-slot].drop-attached::after {
+      content: '✓ সংযুক্ত';
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #facc15;
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 25;
+      pointer-events: none;
+    }
 
     /* ৯:১৬ ড্যাশ বর্ডার মার্জিন (হালকা সাদা কালিতে) */
     #margin9x16 {
@@ -510,6 +539,33 @@
     .status-indicator.paused .status-dot { background-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
     .jump-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .jump-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(250, 204, 21, 0.45); background: rgba(27, 34, 44, 0.94); color: #fde047; font-family: 'Baloo Da 2', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .jump-btn.active-mode { background: #0891b2; color: #ffffff; border-color: #67e8f9; }
+
+    /* ছবি প্যালেট (মাউস পয়েন্টার দিয়ে গ্রিড ফ্রেমে টেনে সংযুক্ত করার জন্য) */
+    .media-tray {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(20, 26, 34, 0.94);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      width: fit-content;
+    }
+    .tray-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1.5px solid #facc15;
+      cursor: grab;
+    }
+    .tray-hint {
+      font-size: 11px;
+      color: #cbd5e1;
+      padding-right: 4px;
+    }
+
     .side-right { position: fixed; top: 16px; right: 16px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
     .ctrl-btn { min-width: 168px; padding: 11px 17px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(27, 34, 44, 0.92); color: #f8fafc; font-family: 'Baloo Da 2', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
     .time-btn { min-width: 190px; padding: 13px 20px; cursor: default; background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 16px; font-weight: 800; }
@@ -525,7 +581,7 @@
   <div id="map"></div>
   <div id="aeFlashOverlay"></div>
 
-  <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন">
+  <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন • ছবি টেনে গ্রিড ফ্রেমে ছাড়ুন">
     <div id="margin9x16" aria-hidden="true"></div>
 
     <div id="motionTilesOverlay">
@@ -556,9 +612,9 @@
           <div class="corner-pixel cp-bl"></div><div class="corner-pixel cp-br"></div>
           <div class="scene1-queen-label">রানী ময়নামতি</div>
           <div id="ref2TitleWild" class="ref2-text-wild">রাজা <span class="yellow-font-word">মানিক চন্দ্র</span></div>
-          <div id="ref2MediaBox" class="ref2-media-box">
+          <div id="ref2MediaBox" class="ref2-media-box" data-drop-slot="s1-base">
             <img class="base-img" src="manik01.png" alt="manik01" />
-            <div class="scene1-woman-overlay">
+            <div class="scene1-woman-overlay" data-drop-slot="s1-woman">
               <img src="woman.png" alt="woman" />
             </div>
           </div>
@@ -579,7 +635,7 @@
             <circle cx="40" cy="240" r="2.5" fill="#facc15" /><circle cx="240" cy="240" r="2.5" fill="#facc15" />
           </svg>
           <div class="scene2-caption-top-right-dot">রাজা মানিক চন্দ্র</div>
-          <div class="equal-card-media"><img src="manik01.png" alt="manik01" /></div>
+          <div class="equal-card-media" data-drop-slot="s2-top"><img src="manik01.png" alt="manik01" /></div>
         </div>
 
         <div id="cardCenterWoman" class="equal-grid-card">
@@ -592,7 +648,7 @@
             <circle cx="40" cy="240" r="2.5" fill="#facc15" /><circle cx="240" cy="240" r="2.5" fill="#facc15" />
           </svg>
           <div class="scene2-caption-top-right-dot">রানী ময়নামতি</div>
-          <div class="equal-card-media"><img src="woman.png" alt="woman" /></div>
+          <div class="equal-card-media" data-drop-slot="s2-bottom"><img src="woman.png" alt="woman" /></div>
         </div>
       </div>
     </div>
@@ -605,7 +661,7 @@
         <div class="scene3-label-left-to-right">রানী ময়নামতি</div>
         <div id="scene3MaskBox" class="scene3-mask-box">
           <div class="single-inner-clip">
-            <div class="single-locked-card"><img src="woman.png" alt="woman" /></div>
+            <div class="single-locked-card" data-drop-slot="s3-card"><img src="woman.png" alt="woman" /></div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
           <span class="ae-handle bl"></span><span class="ae-handle br"></span>
@@ -621,7 +677,7 @@
         <div id="scene4MaskBox" class="scene4-mask-box">
           <div class="card-top-label-left">রানী ময়নামতি</div>
           <div class="single-inner-clip">
-            <div class="single-locked-card"><img src="woman.png" alt="woman" /></div>
+            <div class="single-locked-card" data-drop-slot="s4-card"><img src="woman.png" alt="woman" /></div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
           <span class="ae-handle bl"></span><span class="ae-handle br"></span>
@@ -641,8 +697,8 @@
           </div>
           <div class="single-inner-clip">
             <div class="scene5-pair-grid">
-              <div class="scene5-pair-card woman-card"><img src="woman.png" alt="woman" /></div>
-              <div class="scene5-pair-card manik-card"><img src="manik.png" alt="manik" /></div>
+              <div class="scene5-pair-card woman-card" data-drop-slot="s5-left"><img src="woman.png" alt="woman" /></div>
+              <div class="scene5-pair-card manik-card" data-drop-slot="s5-right"><img src="manik.png" alt="manik" /></div>
             </div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
@@ -663,6 +719,13 @@
       <button id="jumpScene3Btn" class="jump-btn" type="button">▶ সিন-৩</button>
       <button id="jumpScene4Btn" class="jump-btn" type="button">▶ সিন-৪</button>
       <button id="jumpScene5Btn" class="jump-btn" type="button">▶ সিন-৫</button>
+      <button id="toggleDropModeBtn" class="jump-btn" type="button">🖱 ড্রপ-মোড</button>
+    </div>
+    <div class="media-tray" title="ছবি টেনে গ্রিড ফ্রেমের ওপর ছাড়ুন">
+      <span class="tray-hint">ছবি লক:</span>
+      <img class="tray-thumb" src="manik01.png" draggable="true" data-src="manik01.png" alt="manik01" />
+      <img class="tray-thumb" src="woman.png" draggable="true" data-src="woman.png" alt="woman" />
+      <img class="tray-thumb" src="manik.png" draggable="true" data-src="manik.png" alt="manik" />
     </div>
   </div>
 
@@ -689,13 +752,13 @@
       (SW[1] + SE[1] + NW[1] + NE[1]) / 4
     ];
     const SHALBAN_ZOOM = 16.4;
-    const ARROW_LOCK_BEARING = 0;
     const MODEL_HEIGHT_MULT = 1.25; /* +0.25 উচ্চতা */
+    const MAP_REFY_INTERVAL_MS = 10000; /* প্রতি ১০ সেকেন্ড পরপর ম্যাপ ফ্লাই-ইন */
 
     const T_RISE_START        = 3000;
     const T_RISE_END          = 4000;
-    const T_LABEL_START       = 3000;
-    const T_LABEL_END         = 9000;
+    const T_LABEL_START       = 0;
+    const T_LABEL_END         = 5000;  /* ০–৫ সেকেন্ড পর্যন্ত ম্যাপ লেবেল বজায় */
     const T_MAP_END           = 10000;
     const T_INTRO_END         = 15000;
     const T_BURST_END         = 18000;
@@ -712,7 +775,6 @@
     const T_SCENE5_END        = 76500;
     const TOTAL_DURATION_MS   = 77000;
 
-    /* ৪টি কোণে নিখুঁত বাই-লিনিয়ার জিও-লক ম্যাপিং (u: 0->1 পশ্চিম থেকে পূর্ব, v: 0->1 দক্ষিণ থেকে উত্তর) */
     function uvToLngLat(u, v) {
       const lng =
         (1 - u) * (1 - v) * SW[0] +
@@ -727,7 +789,6 @@
       return [lng, lat];
     }
 
-    /* লোকাল মিটার-মডেল কোঅর্ডিনেট (-72 থেকে +72) সরাসরি ৪টি কোণের ভেতরে ম্যাপ করা */
     function makeRectPolygon(x1, y1, x2, y2, height, color, base = 0) {
       const toU = (x) => (x + 72) / 144;
       const toV = (y) => (y + 72) / 144;
@@ -927,10 +988,58 @@
     const jumpScene3Btn = document.getElementById('jumpScene3Btn');
     const jumpScene4Btn = document.getElementById('jumpScene4Btn');
     const jumpScene5Btn = document.getElementById('jumpScene5Btn');
+    const toggleDropModeBtn = document.getElementById('toggleDropModeBtn');
     const timeDisplay = document.getElementById('timeDisplay');
 
-    let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0, flyStarted = false;
+    let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0;
+    let lastFlyCycle = -1, dropMode = false, draggedImageSrc = null;
     let scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false, scene5SwapStarted = false;
+
+    /* মাউস পয়েন্টারের মাধ্যমে ছবি গ্রিড ফ্রেমে সংযুক্ত করা */
+    document.querySelectorAll('.tray-thumb').forEach((thumb) => {
+      thumb.addEventListener('dragstart', (e) => {
+        draggedImageSrc = thumb.dataset.src;
+        e.dataTransfer.setData('text/plain', draggedImageSrc);
+      });
+    });
+
+    function attachImageToSlot(slotEl, src) {
+      if (!slotEl || !src) return;
+      const img = slotEl.querySelector('img');
+      if (img) {
+        img.src = src;
+        slotEl.classList.add('drop-attached');
+      }
+    }
+
+    document.querySelectorAll('[data-drop-slot]').forEach((slot) => {
+      slot.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        slot.classList.add('drop-hover');
+      });
+      slot.addEventListener('dragleave', () => slot.classList.remove('drop-hover'));
+      slot.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        slot.classList.remove('drop-hover');
+        const file = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = () => attachImageToSlot(slot, reader.result);
+          reader.readAsDataURL(file);
+          return;
+        }
+        const src = e.dataTransfer.getData('text/plain') || draggedImageSrc;
+        attachImageToSlot(slot, src);
+      });
+    });
+
+    toggleDropModeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropMode = !dropMode;
+      workArea.classList.toggle('drop-mode', dropMode);
+      toggleDropModeBtn.classList.toggle('active-mode', dropMode);
+    });
 
     function formatTime(ms) {
       const s = Math.min(77, Math.floor(ms / 1000));
@@ -971,7 +1080,7 @@
       map.stop();
       pausedElapsedMs = startAtMs;
       sequenceStartPerf = performance.now() - startAtMs;
-      flyStarted = false;
+      lastFlyCycle = -1;
       scene1TitleSwapped = false;
       liftBurstTriggered = false;
       scene3PullStarted = false;
@@ -1004,7 +1113,7 @@
         isPaused = false;
         statusIndicator.classList.remove('paused');
         sequenceStartPerf = performance.now() - pausedElapsedMs;
-        flyStarted = false;
+        lastFlyCycle = -1;
         rafId = requestAnimationFrame(tick);
       }
     }
@@ -1015,12 +1124,24 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      if (!flyStarted && elapsed < 3000) {
-        flyStarted = true;
+      /* প্রতি ১০ সেকেন্ড পরপর (0s, 10s, 20s, 30s...) ম্যাপ ফ্লাই-ইন */
+      const flyCycle = Math.floor(elapsed / MAP_REFY_INTERVAL_MS);
+      const cycleOffset = elapsed % MAP_REFY_INTERVAL_MS;
+      if (flyCycle !== lastFlyCycle && cycleOffset < 2200) {
+        lastFlyCycle = flyCycle;
+        if (flyCycle === 0) {
+          map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
+        } else {
+          map.jumpTo({ center: BANGLADESH_CENTER, zoom: 9.2, bearing: -25, pitch: 25 });
+        }
         map.flyTo({
-          center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM, bearing: ARROW_LOCK_BEARING, pitch: 58,
-          duration: Math.max(200, 3000 - elapsed), essential: true, curve: 1.35,
-          easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+          center: SHALBAN_COORDS,
+          zoom: SHALBAN_ZOOM,
+          bearing: 25,
+          pitch: 58,
+          duration: Math.max(400, 2200 - cycleOffset),
+          essential: true,
+          curve: 1.25
         });
       }
 
@@ -1034,19 +1155,23 @@
         setShalbanRiseFactor(1);
       }
 
-      /* ম্যাপের সাথে লকড আইসোমেট্রিক পিচ অ্যানিমেশন (bearing সোজা লকড) */
-      if (elapsed >= 3000 && elapsed < TOTAL_DURATION_MS) {
-        const orbitPhase = ((elapsed - 3000) % 14000) / 14000;
+      /* ম্যাপে আইসোমেট্রিক পিচ বজায় রেখে -25° থেকে +25° রিপিট রোটেশন (0 - 01:17) */
+      if (elapsed >= 2200 && elapsed < TOTAL_DURATION_MS) {
+        const rotPhase = (elapsed % 8000) / 8000;
+        const repeatBearing = Math.sin(rotPhase * Math.PI * 2) * 25;
+        const pitchPhase = (elapsed % 14000) / 14000;
         map.jumpTo({
-          center: SHALBAN_COORDS, zoom: SHALBAN_ZOOM,
-          bearing: ARROW_LOCK_BEARING,
-          pitch: 56 + easeInOutSine(Math.sin(Math.PI * orbitPhase)) * 6
+          center: SHALBAN_COORDS,
+          zoom: SHALBAN_ZOOM,
+          bearing: repeatBearing,
+          pitch: 56 + easeInOutSine(Math.sin(Math.PI * pitchPhase)) * 6
         });
       }
 
+      /* ম্যাপ লেবেল ০–৫ সেকেন্ড পর্যন্ত বজায় থাকবে */
       setMapLabelOpacity(
         elapsed >= T_LABEL_START && elapsed < T_LABEL_END
-          ? Math.min(1, (elapsed - T_LABEL_START) / 400)
+          ? 1
           : 0
       );
 
@@ -1061,11 +1186,9 @@
 
       if (elapsed < T_MAP_END) {
         clearAllOverlays();
-        statusText.textContent = (elapsed >= T_RISE_START && elapsed < T_RISE_END)
-          ? 'সিন-১: ৩ডি শালবন বিহার ভেসে উঠছে...'
-          : (elapsed >= T_LABEL_START && elapsed < T_LABEL_END)
-            ? 'সিন-১: আইসোমেট্রিক ম্যাপ ও লেবেল'
-            : 'সিন-১: ম্যাপ ফ্লাই-ইন';
+        statusText.textContent = (elapsed < T_LABEL_END)
+          ? 'সিন-১: ম্যাপ লেবেল (0–5s)'
+          : 'সিন-১: ম্যাপ ফ্লাই-ইন';
       } else if (elapsed >= T_MAP_END && elapsed < T_INTRO_END) {
         clearAllOverlays();
         scene1Stage.classList.add('active');
@@ -1238,7 +1361,9 @@
       }
     }
 
-    workArea.addEventListener('click', togglePlayPause);
+    workArea.addEventListener('click', () => {
+      if (!dropMode) togglePlayPause();
+    });
     window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); } });
     restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
     jumpScene1Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_RISE_START); });
