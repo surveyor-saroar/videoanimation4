@@ -41,7 +41,7 @@
       justify-content: center;
     }
 
-    /* ম্যাপ পুরো স্ক্রিনজুড়ে, কোনো পেডিং ছাড়া */
+    /* ম্যাপ পুরো স্ক্রিনজুড়ে, কোনো মার্জিন বা পেডিং ছাড়া */
     #map {
       position: fixed;
       inset: 0;
@@ -222,6 +222,17 @@
       text-transform: uppercase;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
+    .ref1-horizon {
+      position: absolute;
+      left: calc(50% + 10px);
+      top: calc(50% + 6px);
+      color: #f8fafc;
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
     .ref1-sub-bot {
       position: absolute;
       right: calc(50% + 10px);
@@ -268,7 +279,7 @@
       opacity: 0;
       transform-origin: right center;
     }
-    .scene1-woman-overlay img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scene1-woman-overlay img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
     .ref2-layer.woman-pull .scene1-woman-overlay {
       opacity: 1;
       animation: womanOverlayPull1s 1s ease-in-out forwards;
@@ -282,7 +293,7 @@
       width: 100%;
     }
 
-    /* সিন-১: "রানী ময়নামতি" ডান থেকে বামে সুইফট হয়ে বাম কোণে স্থির */
+    /* সিন-১: "রানী ময়নামতি" ডান থেকে বামে সুইফট হয়ে বিলীন */
     .scene1-queen-label {
       position: absolute;
       left: 19%;
@@ -297,16 +308,16 @@
       z-index: 14;
     }
     .ref2-layer.queen-swift .scene1-queen-label {
-      animation: queenSwiftRightToLeft1s 1s ease-in-out forwards;
+      animation: queenSwiftVanish1s 1s ease-in-out forwards;
     }
-    @keyframes queenSwiftRightToLeft1s {
+    @keyframes queenSwiftVanish1s {
       0%   { opacity: 0; transform: translateX(28px); }
-      45%  { opacity: 0.35; transform: translateX(-28px); }
-      100% { opacity: 1; transform: translateX(0); }
+      45%  { opacity: 1; transform: translateX(-28px); }
+      100% { opacity: 0; transform: translateX(-64px); }
     }
     .ref2-layer.woman-done .scene1-queen-label {
-      opacity: 1;
-      transform: translateX(0);
+      opacity: 0;
+      transform: translateX(-64px);
     }
 
     .corner-pixel { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #facc15; box-shadow: 0 0 6px rgba(250, 204, 21, 0.85); z-index: 12; }
@@ -316,7 +327,7 @@
     .cp-bl { left: 19%; bottom: 26%; transform: translate(-50%, 50%); }
     .cp-br { right: 19%; bottom: 26%; transform: translate(50%, 50%); }
 
-    /* সিন-১ ডানপাশের উপরের শিরোনাম: 17-18 সেকেন্ডে সুইফট পরিবর্তন */
+    /* সিন-১ ডানপাশের উপরের শিরোনাম: 0 -> -28px ফেইড আউট, +35px -> 0 সুইফট */
     .ref2-text-wild {
       position: absolute;
       right: 6%;
@@ -339,7 +350,7 @@
     @keyframes ref2TitleSwiftSwap {
       0%   { opacity: 1; transform: translateX(0); }
       45%  { opacity: 0; transform: translateX(-28px); }
-      55%  { opacity: 0; transform: translateX(28px); }
+      55%  { opacity: 0; transform: translateX(35px); }
       100% { opacity: 1; transform: translateX(0); }
     }
 
@@ -357,13 +368,12 @@
     .equal-grid-card.pop-in { opacity: 1; transform: scale(1) translateY(0px); }
     .equal-grid-card svg.grid-ext-svg { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); z-index: 7; pointer-events: none; overflow: visible; }
     .equal-card-media { position: relative; width: 100%; height: 100%; overflow: hidden; background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(203, 213, 225, 0.92); z-index: 2; }
-    .equal-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.16); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .equal-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; transform: scale(1.16); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .equal-grid-card.burst-zoom .equal-card-media img { transform: scale(1); }
-    .equal-card-tag { position: absolute; bottom: 6px; left: 6px; z-index: 8; padding: 2px 7px; border-radius: 4px; background: rgba(7, 10, 18, 0.85); border: 1px solid rgba(250, 204, 21, 0.65); color: #facc15; font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 0.8px; }
 
     .scene2-caption-top-right-dot {
       position: absolute; right: 0; bottom: calc(100% + 8px);
-      color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 16px; font-weight: 700;
+      color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 20px; font-weight: 700;
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
@@ -400,8 +410,8 @@
     #scene3Stage.shrink-hold .scene3-mask-box { width: 68%; height: 30%; }
 
     .scene3-label-left-to-right {
-      position: absolute; left: 16%; top: calc(35% - 28px);
-      color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 16px; font-weight: 700;
+      position: absolute; left: 16%; top: calc(35% - 30px);
+      color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 20px; font-weight: 700;
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); opacity: 0; transform: translateX(-24px);
     }
     #scene3Stage.pull-2s .scene3-label-left-to-right,
@@ -412,9 +422,9 @@
 
     .single-inner-clip { position: absolute; inset: 0; overflow: hidden; padding: 6px; z-index: 4; }
     .single-locked-card { width: 100%; height: 100%; border: 1.875px solid rgba(250, 204, 21, 0.92); background: rgba(15, 23, 42, 0.72); overflow: hidden; }
-    .single-locked-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .single-locked-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
-    /* সিন-৪ */
+    /* সিন-৪: হলুদ বক্স গ্রিড লাইন দিয়ে নামটি বামে থাকলে উল্টো পথে ডানে সুইফট হয়ে কোণে যাবে */
     .scene4-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #facc15; background: rgba(250, 204, 21, 0.06);
@@ -426,9 +436,20 @@
     #scene4Stage.shrink-hold .scene4-mask-box { width: 68%; height: 30%; }
 
     .card-top-label-left {
-      position: absolute; top: -26px; left: 0;
+      position: absolute; top: -28px; left: 0;
       color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 16px; font-weight: 700;
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
+    }
+    #scene4Stage.pull-2s .card-top-label-left,
+    #scene4Stage.pull-done .card-top-label-left,
+    #scene4Stage.shrink-smooth .card-top-label-left,
+    #scene4Stage.shrink-hold .card-top-label-left {
+      animation: scene4LabelReverseSwift 1.2s ease-in-out forwards;
+    }
+    @keyframes scene4LabelReverseSwift {
+      0%   { opacity: 0; transform: translateX(0); }
+      45%  { opacity: 0.45; transform: translateX(48px); }
+      100% { opacity: 1; transform: translateX(calc(100% + 18px)); }
     }
 
     /* সিন-৫ ডান কোণের সুইফট টেক্সট সোয়াপ */
@@ -452,7 +473,7 @@
       100% { transform: translateX(0); opacity: 1; }
     }
 
-    /* সিন-৫: হলুদ ড্যাশড ফ্রেমের ভেতরে দুটি ছবির (woman.png ও manik.png) পুল */
+    /* সিন-৫: হলুদ ড্যাশড ফ্রেমের ভেতরে দুটি ছবির (woman.png নিচে নামানো + manik.png) পুল */
     .scene5-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #facc15; background: rgba(250, 204, 21, 0.08);
@@ -478,12 +499,9 @@
       background: rgba(15, 23, 42, 0.72);
       overflow: hidden;
     }
-    .scene5-pair-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .scene5-pair-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scene5-pair-card.woman-card img { object-position: center 72%; }
+    .scene5-pair-card.manik-card img { object-position: center 20%; }
 
     /* কন্ট্রোল ও টাইম কার্ড */
     .side-left { position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
@@ -528,6 +546,7 @@
         <div class="ref1-stillness">ময়নামতি,কুমিল্লা</div>
         <div class="ref1-sub-top">STILLNESS<br>HAS ITS<br>OWN<br>SOUND.</div>
         <div class="ref1-sub-bot">SOME<br>JOURNEYS<br>MOVE SLOW</div>
+        <div class="ref1-horizon">MAINAMATI</div>
       </div>
       <div id="ref2Layer" class="ref2-layer">
         <div id="ref2FrameWrap" class="ref2-frame-wrap">
@@ -561,7 +580,6 @@
           </svg>
           <div class="scene2-caption-top-right-dot">রাজা মানিক চন্দ্র</div>
           <div class="equal-card-media"><img src="manik01.png" alt="manik01" /></div>
-          <div class="equal-card-tag">MANIK01.PNG</div>
         </div>
 
         <div id="cardCenterWoman" class="equal-grid-card">
@@ -575,7 +593,6 @@
           </svg>
           <div class="scene2-caption-top-right-dot">রানী ময়নামতি</div>
           <div class="equal-card-media"><img src="woman.png" alt="woman" /></div>
-          <div class="equal-card-tag">WOMAN.PNG</div>
         </div>
       </div>
     </div>
@@ -612,7 +629,7 @@
       </div>
     </div>
 
-    <!-- সিন-৫: দুটি ছবি ড্যাশ গ্রিডে (woman.png + manik.png) -->
+    <!-- সিন-৫: দুটি ছবি ড্যাশ গ্রিডে (woman.png নিচে নামানো + manik.png) -->
     <div id="scene5Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
@@ -624,8 +641,8 @@
           </div>
           <div class="single-inner-clip">
             <div class="scene5-pair-grid">
-              <div class="scene5-pair-card"><img src="woman.png" alt="woman" /></div>
-              <div class="scene5-pair-card"><img src="manik.png" alt="manik" /></div>
+              <div class="scene5-pair-card woman-card"><img src="woman.png" alt="woman" /></div>
+              <div class="scene5-pair-card manik-card"><img src="manik.png" alt="manik" /></div>
             </div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
@@ -879,7 +896,6 @@
           easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
         });
       }
-      /* ম্যাপ অরবিট: 00:03 থেকে পুরো 01:17 পর্যন্ত আরও স্লো ও স্মুথ রিপিট */
       if (elapsed >= 3000 && elapsed < TOTAL_DURATION_MS) {
         const orbitPhase = ((elapsed - 3000) % 14000) / 14000;
         map.jumpTo({
@@ -925,7 +941,7 @@
             scene1TitleSwapped = true;
             ref2TitleWild.innerHTML = 'রানী <span class="yellow-font-word">ময়নামতি</span>';
           }
-          statusText.textContent = 'সিন-১: woman.png পুল ও রানী ময়নামতি';
+          statusText.textContent = 'সিন-১: woman.png পুল ও সুইফট সোয়াপ';
         } else if (s1BurstElapsed >= 3000) {
           ref2Layer.classList.remove('woman-pull', 'title-swift');
           ref2Layer.classList.add('woman-done');
