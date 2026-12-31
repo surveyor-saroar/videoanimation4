@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ময়নামতি, শালবন বিহার, শহিদ মিনার ও জামে মসজিদ - ৩ডি আইসোমেট্রিক</title>
+  <title>ময়নামতি ও শালবন বিহার - ৩ডি ভিউ</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,7 +41,7 @@
       justify-content: center;
     }
 
-    /* ম্যাপ পুরো স্ক্রিনজুড়ে, কোনো মার্জিন বা পেডিং ছাড়া */
+    /* ম্যাপ পুরো স্ক্রিনজুড়ে */
     #map {
       position: fixed;
       inset: 0;
@@ -54,7 +54,7 @@
       z-index: 1;
     }
 
-    /* সায়ান ও সাদা ফ্ল্যাশ (কোনো সাদা স্ট্রোক ছাড়া) */
+    /* সায়ান ও সাদা ফ্ল্যাশ */
     #aeFlashOverlay {
       position: fixed;
       inset: 0;
@@ -82,38 +82,10 @@
       background: transparent;
       cursor: pointer;
       overflow: hidden;
-    }
-    #workArea.drop-mode {
-      cursor: grab;
+      flex-shrink: 0;
     }
 
-    /* মাউস পয়েন্টার দিয়ে ছবি গ্রিড ফ্রেমে সংযুক্ত করার হাইলাইট */
-    [data-drop-slot] {
-      pointer-events: auto;
-      position: relative;
-    }
-    [data-drop-slot].drop-hover {
-      outline: 3px dashed #22d3ee !important;
-      outline-offset: -3px;
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.85) !important;
-    }
-    [data-drop-slot].drop-attached::after {
-      content: '✓ সংযুক্ত';
-      position: absolute;
-      bottom: 6px;
-      left: 6px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid #facc15;
-      color: #fde047;
-      font-size: 11px;
-      font-weight: 700;
-      z-index: 25;
-      pointer-events: none;
-    }
-
-    /* ৯:১৬ ড্যাশ বর্ডার মার্জিন (হালকা সাদা কালিতে) */
+    /* ৯:১৬ ড্যাশ বর্ডার মার্জিন */
     #margin9x16 {
       position: absolute;
       left: 50%;
@@ -127,7 +99,7 @@
       z-index: 50;
     }
 
-    /* ১২:১৬ এরিয়ার ভেতরে মোশান টাইলস ও 45° ক্রসড ডায়াগোনাল ট্রানজিশন (স্ট্রোক ছাড়া) */
+    /* ১২:১৬ এরিয়ার ভেতরে মোশান টাইলস ও 45° ক্রসড ডায়াগোনাল ট্রানজিশন */
     #motionTilesOverlay {
       position: absolute;
       inset: 0;
@@ -294,7 +266,6 @@
     .ref2-media-box { position: absolute; left: 19%; right: 19%; top: 26%; bottom: 26%; border: 1.5px solid rgba(203, 213, 225, 0.92); background: rgba(15, 23, 42, 0.55); overflow: hidden; z-index: 6; }
     .ref2-media-box img.base-img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.1); }
 
-    /* সিন-১: woman.png ডান থেকে ১ সেকেন্ডে টেনে বড় হয়ে পুরো গ্রিড জুড়ে ওভারলে */
     .scene1-woman-overlay {
       position: absolute;
       right: 0;
@@ -309,20 +280,10 @@
       transform-origin: right center;
     }
     .scene1-woman-overlay img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
-    .ref2-layer.woman-pull .scene1-woman-overlay {
-      opacity: 1;
-      animation: womanOverlayPull1s 1s ease-in-out forwards;
-    }
-    @keyframes womanOverlayPull1s {
-      0% { width: 0%; opacity: 0.35; }
-      100% { width: 100%; opacity: 1; }
-    }
-    .ref2-layer.woman-done .scene1-woman-overlay {
-      opacity: 1;
-      width: 100%;
-    }
+    .ref2-layer.woman-pull .scene1-woman-overlay { opacity: 1; animation: womanOverlayPull1s 1s ease-in-out forwards; }
+    @keyframes womanOverlayPull1s { 0% { width: 0%; opacity: 0.35; } 100% { width: 100%; opacity: 1; } }
+    .ref2-layer.woman-done .scene1-woman-overlay { opacity: 1; width: 100%; }
 
-    /* সিন-১: "রানী ময়নামতি" ডান থেকে বামে সুইফট হয়ে বিলীন */
     .scene1-queen-label {
       position: absolute;
       left: 19%;
@@ -336,18 +297,9 @@
       opacity: 0;
       z-index: 14;
     }
-    .ref2-layer.queen-swift .scene1-queen-label {
-      animation: queenSwiftVanish1s 1s ease-in-out forwards;
-    }
-    @keyframes queenSwiftVanish1s {
-      0%   { opacity: 0; transform: translateX(28px); }
-      45%  { opacity: 1; transform: translateX(-28px); }
-      100% { opacity: 0; transform: translateX(-64px); }
-    }
-    .ref2-layer.woman-done .scene1-queen-label {
-      opacity: 0;
-      transform: translateX(-64px);
-    }
+    .ref2-layer.queen-swift .scene1-queen-label { animation: queenSwiftVanish1s 1s ease-in-out forwards; }
+    @keyframes queenSwiftVanish1s { 0% { opacity: 0; transform: translateX(28px); } 45% { opacity: 1; transform: translateX(-28px); } 100% { opacity: 0; transform: translateX(-64px); } }
+    .ref2-layer.woman-done .scene1-queen-label { opacity: 0; transform: translateX(-64px); }
 
     .corner-pixel { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #facc15; box-shadow: 0 0 6px rgba(250, 204, 21, 0.85); z-index: 12; }
     .ref2-layer.dot-7px .corner-pixel { width: 7px; height: 7px; box-shadow: 0 0 10px rgba(250, 204, 21, 0.95); }
@@ -356,7 +308,6 @@
     .cp-bl { left: 19%; bottom: 26%; transform: translate(-50%, 50%); }
     .cp-br { right: 19%; bottom: 26%; transform: translate(50%, 50%); }
 
-    /* সিন-১ ডানপাশের উপরের শিরোনাম */
     .ref2-text-wild {
       position: absolute;
       right: 6%;
@@ -373,16 +324,8 @@
       z-index: 14;
     }
     .ref2-text-wild .yellow-font-word { color: #facc15; }
-    .ref2-layer.title-swift .ref2-text-wild {
-      animation: ref2TitleSwiftSwap 1s ease-in-out forwards;
-    }
-    @keyframes ref2TitleSwiftSwap {
-      0%   { opacity: 1; transform: translateX(0); }
-      45%  { opacity: 0; transform: translateX(-28px); }
-      55%  { opacity: 0; transform: translateX(35px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-
+    .ref2-layer.title-swift .ref2-text-wild { animation: ref2TitleSwiftSwap 1s ease-in-out forwards; }
+    @keyframes ref2TitleSwiftSwap { 0% { opacity: 1; transform: translateX(0); } 45% { opacity: 0; transform: translateX(-28px); } 55% { opacity: 0; transform: translateX(35px); } 100% { opacity: 1; transform: translateX(0); } }
     .ref2-frame-wrap.shrink-hold .ref2-text-wild { transform: scale(2); }
     .ref2-frame-wrap.shrink-smooth .ref2-text-wild { animation: ref2TextCounterScale 2s ease-in-out forwards; }
     @keyframes ref2TextCounterScale { 0% { transform: scale(1.176); } 100% { transform: scale(2); } }
@@ -472,16 +415,10 @@
     #scene4Stage.pull-2s .card-top-label-left,
     #scene4Stage.pull-done .card-top-label-left,
     #scene4Stage.shrink-smooth .card-top-label-left,
-    #scene4Stage.shrink-hold .card-top-label-left {
-      animation: scene4LabelReverseSwift 1.2s ease-in-out forwards;
-    }
-    @keyframes scene4LabelReverseSwift {
-      0%   { opacity: 0; transform: translateX(0); }
-      45%  { opacity: 0.45; transform: translateX(48px); }
-      100% { opacity: 1; transform: translateX(calc(100% + 18px)); }
-    }
+    #scene4Stage.shrink-hold .card-top-label-left { animation: scene4LabelReverseSwift 1.2s ease-in-out forwards; }
+    @keyframes scene4LabelReverseSwift { 0% { opacity: 0; transform: translateX(0); } 45% { opacity: 0.45; transform: translateX(48px); } 100% { opacity: 1; transform: translateX(calc(100% + 18px)); } }
 
-    /* সিন-৫ ডান কোণের সুইফট টেক্সট সোয়াপ */
+    /* সিন-৫ */
     .scene5-right-label-wrap {
       position: absolute; top: -26px; right: 0;
       height: 22px; overflow: hidden; z-index: 15;
@@ -492,17 +429,9 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
       transform: translateX(0); opacity: 1;
     }
-    #scene5Stage.right-label-swift .scene5-right-text {
-      animation: rightLabelSwiftSwap1s 1s ease-in-out forwards;
-    }
-    @keyframes rightLabelSwiftSwap1s {
-      0%   { transform: translateX(0); opacity: 1; }
-      45%  { transform: translateX(-28px); opacity: 0; }
-      55%  { transform: translateX(-28px); opacity: 0; }
-      100% { transform: translateX(0); opacity: 1; }
-    }
+    #scene5Stage.right-label-swift .scene5-right-text { animation: rightLabelSwiftSwap1s 1s ease-in-out forwards; }
+    @keyframes rightLabelSwiftSwap1s { 0% { transform: translateX(0); opacity: 1; } 45% { transform: translateX(-28px); opacity: 0; } 55% { transform: translateX(-28px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
 
-    /* সিন-৫: হলুদ ড্যাশড ফ্রেমের ভেতরে দুটি ছবির (woman.png + manik.png) পুল */
     .scene5-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #facc15; background: rgba(250, 204, 21, 0.08);
@@ -514,63 +443,89 @@
     #scene5Stage.shrink-smooth .scene5-mask-box,
     #scene5Stage.shrink-hold .scene5-mask-box { width: 68%; height: 30%; opacity: 1; }
 
-    .scene5-pair-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      width: 100%;
-      height: 100%;
-    }
-    .scene5-pair-card {
-      width: 100%;
-      height: 100%;
-      border: 1.875px solid rgba(250, 204, 21, 0.92);
-      background: rgba(15, 23, 42, 0.72);
-      overflow: hidden;
-    }
+    .scene5-pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; height: 100%; }
+    .scene5-pair-card { width: 100%; height: 100%; border: 1.875px solid rgba(250, 204, 21, 0.92); background: rgba(15, 23, 42, 0.72); overflow: hidden; }
     .scene5-pair-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .scene5-pair-card.woman-card img { object-position: center 72%; }
-    .scene5-pair-card.manik-card img { object-position: center 20%; }
+    /* সিন-৫: manik.png শার্প ও স্পষ্ট */
+    .scene5-pair-card.manik-card img {
+      object-position: center 20%;
+      filter: contrast(1.12) saturate(1.14) brightness(1.03);
+      image-rendering: -webkit-optimize-contrast;
+    }
 
-    /* কন্ট্রোল ও টাইম কার্ড */
-    .side-left { position: fixed; top: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
-    .status-indicator { display: flex; align-items: center; gap: 9px; background: rgba(27, 34, 44, 0.92); border: 1px solid rgba(245, 185, 66, 0.4); padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; pointer-events: none; }
-    .status-dot { width: 12px; height: 12px; border-radius: 50%; background-color: #22c55e; box-shadow: 0 0 8px #22c55e; }
-    .status-indicator.paused .status-dot { background-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
-    .jump-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .jump-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(250, 204, 21, 0.45); background: rgba(27, 34, 44, 0.94); color: #fde047; font-family: 'Baloo Da 2', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .jump-btn.active-mode { background: #0891b2; color: #ffffff; border-color: #67e8f9; }
-
-    /* ছবি প্যালেট (মাউস পয়েন্টার দিয়ে গ্রিড ফ্রেমে টেনে সংযুক্ত করার জন্য) */
-    .media-tray {
+    /* কন্ট্রোল কার্ড: সর্বদা ১২:১৬ ওয়ার্ক এরিয়ার বাইরে */
+    .side-left {
+      position: fixed;
+      top: 16px;
+      left: 12px;
+      width: calc((100vw - min(100vw, calc(100vh * 12 / 16))) / 2 - 24px);
+      min-width: 140px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .status-indicator {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
+      gap: 8px;
+      background: rgba(27, 34, 44, 0.92);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background-color: #22c55e; box-shadow: 0 0 8px #22c55e; flex-shrink: 0; }
+    .status-indicator.paused .status-dot { background-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .jump-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .jump-btn {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(27, 34, 44, 0.94);
+      color: #fde047;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .side-right {
+      position: fixed;
+      top: 16px;
+      right: 12px;
+      width: calc((100vw - min(100vw, calc(100vh * 12 / 16))) / 2 - 24px);
+      min-width: 140px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: auto;
+    }
+    .ctrl-btn {
+      width: 100%;
+      max-width: 190px;
+      padding: 10px 14px;
       border-radius: 10px;
-      background: rgba(20, 26, 34, 0.94);
-      border: 1px solid rgba(103, 232, 249, 0.35);
-      width: fit-content;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(27, 34, 44, 0.92);
+      color: #f8fafc;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .tray-thumb {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 1.5px solid #facc15;
-      cursor: grab;
-    }
-    .tray-hint {
-      font-size: 11px;
-      color: #cbd5e1;
-      padding-right: 4px;
-    }
+    .time-btn { cursor: default; background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 15px; font-weight: 800; }
 
-    .side-right { position: fixed; top: 16px; right: 16px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-    .ctrl-btn { min-width: 168px; padding: 11px 17px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(27, 34, 44, 0.92); color: #f8fafc; font-family: 'Baloo Da 2', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .time-btn { min-width: 190px; padding: 13px 20px; cursor: default; background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 16px; font-weight: 800; }
-
-    /* একমাত্র সাদা এ্যারো মার্কার */
+    /* সাদা এ্যারো মার্কার (শুধুমাত্র প্রথম ১০ সেকেন্ড দৃশ্যমান) */
     @keyframes whiteArrowPulse {
       0% { transform: scale(0.95); opacity: 0.9; }
       100% { transform: scale(2.35); opacity: 0; }
@@ -583,7 +538,9 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
+      transition: opacity 0.25s ease;
     }
+    .white-arrow-marker.hidden-arrow { opacity: 0; }
     .white-arrow-pulse {
       position: absolute;
       width: 30px;
@@ -605,7 +562,7 @@
   <div id="map"></div>
   <div id="aeFlashOverlay"></div>
 
-  <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন • ছবি টেনে গ্রিড ফ্রেমে ছাড়ুন">
+  <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন">
     <div id="margin9x16" aria-hidden="true"></div>
 
     <div id="motionTilesOverlay">
@@ -636,9 +593,9 @@
           <div class="corner-pixel cp-bl"></div><div class="corner-pixel cp-br"></div>
           <div class="scene1-queen-label">রানী ময়নামতি</div>
           <div id="ref2TitleWild" class="ref2-text-wild">রাজা <span class="yellow-font-word">মানিক চন্দ্র</span></div>
-          <div id="ref2MediaBox" class="ref2-media-box" data-drop-slot="s1-base">
+          <div id="ref2MediaBox" class="ref2-media-box">
             <img class="base-img" src="manik01.png" alt="manik01" />
-            <div class="scene1-woman-overlay" data-drop-slot="s1-woman">
+            <div class="scene1-woman-overlay">
               <img src="woman.png" alt="woman" />
             </div>
           </div>
@@ -659,7 +616,7 @@
             <circle cx="40" cy="240" r="2.5" fill="#facc15" /><circle cx="240" cy="240" r="2.5" fill="#facc15" />
           </svg>
           <div class="scene2-caption-top-right-dot">রাজা মানিক চন্দ্র</div>
-          <div class="equal-card-media" data-drop-slot="s2-top"><img src="manik01.png" alt="manik01" /></div>
+          <div class="equal-card-media"><img src="manik01.png" alt="manik01" /></div>
         </div>
 
         <div id="cardCenterWoman" class="equal-grid-card">
@@ -672,7 +629,7 @@
             <circle cx="40" cy="240" r="2.5" fill="#facc15" /><circle cx="240" cy="240" r="2.5" fill="#facc15" />
           </svg>
           <div class="scene2-caption-top-right-dot">রানী ময়নামতি</div>
-          <div class="equal-card-media" data-drop-slot="s2-bottom"><img src="woman.png" alt="woman" /></div>
+          <div class="equal-card-media"><img src="woman.png" alt="woman" /></div>
         </div>
       </div>
     </div>
@@ -685,7 +642,7 @@
         <div class="scene3-label-left-to-right">রানী ময়নামতি</div>
         <div id="scene3MaskBox" class="scene3-mask-box">
           <div class="single-inner-clip">
-            <div class="single-locked-card" data-drop-slot="s3-card"><img src="woman.png" alt="woman" /></div>
+            <div class="single-locked-card"><img src="woman.png" alt="woman" /></div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
           <span class="ae-handle bl"></span><span class="ae-handle br"></span>
@@ -701,7 +658,7 @@
         <div id="scene4MaskBox" class="scene4-mask-box">
           <div class="card-top-label-left">রানী ময়নামতি</div>
           <div class="single-inner-clip">
-            <div class="single-locked-card" data-drop-slot="s4-card"><img src="woman.png" alt="woman" /></div>
+            <div class="single-locked-card"><img src="woman.png" alt="woman" /></div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
           <span class="ae-handle bl"></span><span class="ae-handle br"></span>
@@ -709,7 +666,7 @@
       </div>
     </div>
 
-    <!-- সিন-৫: দুটি ছবি ড্যাশ গ্রিডে (woman.png + manik.png) -->
+    <!-- সিন-৫ -->
     <div id="scene5Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
@@ -721,8 +678,8 @@
           </div>
           <div class="single-inner-clip">
             <div class="scene5-pair-grid">
-              <div class="scene5-pair-card woman-card" data-drop-slot="s5-left"><img src="woman.png" alt="woman" /></div>
-              <div class="scene5-pair-card manik-card" data-drop-slot="s5-right"><img src="manik.png" alt="manik" /></div>
+              <div class="scene5-pair-card woman-card"><img src="woman.png" alt="woman" /></div>
+              <div class="scene5-pair-card manik-card"><img src="manik.png" alt="manik" /></div>
             </div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
@@ -743,22 +700,13 @@
       <button id="jumpScene3Btn" class="jump-btn" type="button">▶ সিন-৩</button>
       <button id="jumpScene4Btn" class="jump-btn" type="button">▶ সিন-৪</button>
       <button id="jumpScene5Btn" class="jump-btn" type="button">▶ সিন-৫</button>
-      <button id="jumpShaheedBtn" class="jump-btn" type="button">শহিদ মিনার</button>
-      <button id="jumpMasjidBtn" class="jump-btn" type="button">জামে মসজিদ</button>
-      <button id="toggleDropModeBtn" class="jump-btn" type="button">🖱 ড্রপ-মোড</button>
-    </div>
-    <div class="media-tray" title="ছবি টেনে গ্রিড ফ্রেমের ওপর ছাড়ুন">
-      <span class="tray-hint">ছবি লক:</span>
-      <img class="tray-thumb" src="manik01.png" draggable="true" data-src="manik01.png" alt="manik01" />
-      <img class="tray-thumb" src="woman.png" draggable="true" data-src="woman.png" alt="woman" />
-      <img class="tray-thumb" src="manik.png" draggable="true" data-src="manik.png" alt="manik" />
     </div>
   </div>
 
   <div class="side-right">
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 01:40</span>
+      <span id="timeDisplay">00:00 / 01:17</span>
     </button>
   </div>
 
@@ -767,7 +715,6 @@
     const BANGLADESH_CENTER = [90.3563, 23.685];
     const BANGLADESH_ZOOM = 6.4;
 
-    /* শালবন বিহারের ৪টি প্রকৃত জিপিএস কর্নার পয়েন্ট [lng, lat] */
     const SW = [91.1371815150253, 23.42519883562016];
     const SE = [91.13875866055741, 23.425513828427448];
     const NW = [91.13676311040962, 23.426586915363295];
@@ -778,25 +725,10 @@
       (SW[1] + SE[1] + NW[1] + NE[1]) / 4
     ];
 
-    /* কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় শহিদ মিনার [lng, lat] */
-    const SHAHEED_COORDS = [91.13233816863972, 23.416940256611813];
-    const SHAHEED_IMG_SRC = 'shaheedminer.png';
-
-    /* কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় জামে মসজিদ [lng, lat] */
-    const MASJID_COORDS = [91.13403957068452, 23.417836579902186];
-    const MASJID_IMG_SRC = 'masjid.png';
-
-    const TWO_LOC_CENTER = [
-      (SHAHEED_COORDS[0] + MASJID_COORDS[0]) / 2,
-      (SHAHEED_COORDS[1] + MASJID_COORDS[1]) / 2
-    ];
-
     const SHALBAN_ZOOM = 16.4;
-    const TWO_LOC_ZOOM = 16.1;
-    const FOCUS_ZOOM = 17.5;
     const MODEL_HEIGHT_MULT = 1.25;
     const MAP_REFY_INTERVAL_MS = 10000;
-    const ISO_HALF_SPAN_M = 68;
+    const WHITE_ARROW_DURATION_MS = 10000;
 
     const T_RISE_START        = 3000;
     const T_RISE_END          = 4000;
@@ -815,23 +747,11 @@
     const T_SCENE4_START      = 46500;
     const T_SCENE4_END        = 61000;
     const T_SCENE5_START      = 61500;
-    const T_SCENE5_END        = 76500;
-    const T_DROP_OVERVIEW     = 77000;  /* 01:17: ম্যাপ হালকা নিচে ড্রপ করে ২ লোকেশন দেখাবে */
-    const T_SHAHEED_START     = 80000;  /* 01:20 - 01:30 (10s): শহিদ মিনার */
-    const T_MASJID_START      = 90000;  /* 01:30 - 01:40 (10s): জামে মসজিদ */
-    const TOTAL_DURATION_MS   = 100000; /* মোট 01:40 */
+    const TOTAL_DURATION_MS   = 77000;
 
     function uvToLngLat(u, v) {
-      const lng =
-        (1 - u) * (1 - v) * SW[0] +
-        u * (1 - v) * SE[0] +
-        (1 - u) * v * NW[0] +
-        u * v * NE[0];
-      const lat =
-        (1 - u) * (1 - v) * SW[1] +
-        u * (1 - v) * SE[1] +
-        (1 - u) * v * NW[1] +
-        u * v * NE[1];
+      const lng = (1 - u) * (1 - v) * SW[0] + u * (1 - v) * SE[0] + (1 - u) * v * NW[0] + u * v * NE[0];
+      const lat = (1 - u) * (1 - v) * SW[1] + u * (1 - v) * SE[1] + (1 - u) * v * NW[1] + u * v * NE[1];
       return [lng, lat];
     }
 
@@ -840,106 +760,37 @@
       const toV = (y) => (y + 72) / 144;
       const u1 = toU(x1), u2 = toU(x2);
       const v1 = toV(y1), v2 = toV(y2);
-      const ring = [
-        uvToLngLat(u1, v1),
-        uvToLngLat(u2, v1),
-        uvToLngLat(u2, v2),
-        uvToLngLat(u1, v2),
-        uvToLngLat(u1, v1)
-      ];
-      return {
-        type: 'Feature',
-        properties: { height: height * MODEL_HEIGHT_MULT, base, color },
-        geometry: { type: 'Polygon', coordinates: [ring] }
-      };
+      const ring = [uvToLngLat(u1, v1), uvToLngLat(u2, v1), uvToLngLat(u2, v2), uvToLngLat(u1, v2), uvToLngLat(u1, v1)];
+      return { type: 'Feature', properties: { height: height * MODEL_HEIGHT_MULT, base, color }, geometry: { type: 'Polygon', coordinates: [ring] } };
     }
 
     function buildShalbanIsometricGeoJSON() {
       const features = [];
-      const wallCol = '#c86d48';
-      const innerCol = '#d98862';
-      const floorCol = '#e2a77d';
-      const stupaCol = '#be5d38';
-      const darkBrick = '#a84f2f';
-
+      const wallCol = '#c86d48', innerCol = '#d98862', floorCol = '#e2a77d', stupaCol = '#be5d38', darkBrick = '#a84f2f';
       features.push(makeRectPolygon(-72, -72, 72, 72, 0.8, '#4e7334', 0));
       features.push(makeRectPolygon(-66, 58, 66, 66, 8.5, wallCol, 0));
       features.push(makeRectPolygon(-66, -66, -58, 66, 8.5, wallCol, 0));
       features.push(makeRectPolygon(58, -66, 66, 66, 8.5, wallCol, 0));
       features.push(makeRectPolygon(-66, -66, -12, -58, 8.5, wallCol, 0));
       features.push(makeRectPolygon(12, -66, 66, -58, 8.5, wallCol, 0));
-
-      for (let x = -50; x <= 42; x += 18) {
-        features.push(makeRectPolygon(x, 42, x + 12, 54, 6.2, innerCol, 0));
-      }
+      for (let x = -50; x <= 42; x += 18) features.push(makeRectPolygon(x, 42, x + 12, 54, 6.2, innerCol, 0));
       for (let y = -42; y <= 30; y += 18) {
         features.push(makeRectPolygon(-54, y, -42, y + 12, 6.2, innerCol, 0));
         features.push(makeRectPolygon(42, y, 54, y + 12, 6.2, innerCol, 0));
       }
       features.push(makeRectPolygon(-46, -54, -22, -42, 6.2, innerCol, 0));
       features.push(makeRectPolygon(22, -54, 46, -42, 6.2, innerCol, 0));
-
-      for (let i = 0; i < 6; i++) {
-        features.push(makeRectPolygon(-10, -70 + i * 3, 10, -67 + i * 3, 1.4 + i * 1.1, floorCol, 0));
-      }
+      for (let i = 0; i < 6; i++) features.push(makeRectPolygon(-10, -70 + i * 3, 10, -67 + i * 3, 1.4 + i * 1.1, floorCol, 0));
       features.push(makeRectPolygon(-16, -52, 16, -34, 4.5, floorCol, 0));
-
       features.push(makeRectPolygon(-38, -32, 38, 36, 4.8, floorCol, 0));
       features.push(makeRectPolygon(-30, -24, 30, 28, 9.2, wallCol, 0));
-
-      for (let i = 0; i < 8; i++) {
-        features.push(makeRectPolygon(-6.5, -36 + i * 2.2, 6.5, -33.8 + i * 2.2, 4.8 + i * 0.9, floorCol, 0));
-      }
-
+      for (let i = 0; i < 8; i++) features.push(makeRectPolygon(-6.5, -36 + i * 2.2, 6.5, -33.8 + i * 2.2, 4.8 + i * 0.9, floorCol, 0));
       features.push(makeRectPolygon(-22, -16, 22, 22, 14.2, stupaCol, 0));
       features.push(makeRectPolygon(-17, -11, 17, 17, 18.8, darkBrick, 0));
       features.push(makeRectPolygon(-13, -7, 13, 13, 22.8, wallCol, 0));
       features.push(makeRectPolygon(-9, -3, 9, 9, 26.5, stupaCol, 0));
       features.push(makeRectPolygon(-5.5, 0.5, 5.5, 5.5, 29.8, darkBrick, 0));
-
       return { type: 'FeatureCollection', features };
-    }
-
-    function getQuadCoords(center, halfSpanM) {
-      const [lng, lat] = center;
-      const dLng = halfSpanM / (111320 * Math.cos(lat * Math.PI / 180));
-      const dLat = halfSpanM / 110574;
-      return [
-        [lng - dLng, lat + dLat],
-        [lng + dLng, lat + dLat],
-        [lng + dLng, lat - dLat],
-        [lng - dLng, lat - dLat]
-      ];
-    }
-
-    function loadTransparentIsoImage(src, onReady, onError) {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = img.naturalWidth || img.width;
-        canvas.height = img.naturalHeight || img.height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0);
-        try {
-          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const data = imageData.data;
-          for (let i = 0; i < data.length; i += 4) {
-            const maxC = Math.max(data[i], data[i + 1], data[i + 2]);
-            if (maxC < 26) {
-              data[i + 3] = 0;
-            } else if (maxC < 65) {
-              data[i + 3] = Math.round(data[i + 3] * ((maxC - 26) / 39));
-            }
-          }
-          ctx.putImageData(imageData, 0, 0);
-          onReady(canvas.toDataURL('image/png'));
-        } catch (_) {
-          onReady(src);
-        }
-      };
-      img.onerror = onError;
-      img.src = src;
     }
 
     const map = new maplibregl.Map({
@@ -959,7 +810,6 @@
       interactive: false, renderWorldCopies: false, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), attributionControl: false
     });
 
-    /* শুধুমাত্র একটি সাদা এ্যারো মার্কার (অতিরিক্ত কোনো এ্যারো নেই) */
     const whiteArrowEl = document.createElement('div');
     whiteArrowEl.className = 'white-arrow-marker';
     whiteArrowEl.innerHTML = `<div class="white-arrow-pulse"></div><svg class="white-arrow-svg" viewBox="0 0 24 24" fill="none"><path d="M12 2L20 21L12 16.5L4 21L12 2Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
@@ -986,32 +836,11 @@
       callback(ctx.getImageData(0, 0, canvas.width, canvas.height), dpr);
     }
 
-    let labelLayerReady = false;
-    let shaheedLabelReady = false;
-    let masjidLabelReady = false;
-    let modelLayerReady = false;
-    let shaheedImgReady = false;
-    let masjidImgReady = false;
-    let routeLayerReady = false;
-    let lastRiseFactor = -1;
-    let lastShaheedOpacity = -1;
-    let lastMasjidOpacity = -1;
+    let labelLayerReady = false, modelLayerReady = false, lastRiseFactor = -1;
 
     function setMapLabelOpacity(opacity) {
       if (!labelLayerReady || !map.getLayer('shalban-flat-label')) return;
       map.setPaintProperty('shalban-flat-label', 'icon-opacity', opacity);
-    }
-    function setShaheedLabelOpacity(opacity) {
-      if (!shaheedLabelReady || !map.getLayer('shaheed-flat-label')) return;
-      map.setPaintProperty('shaheed-flat-label', 'icon-opacity', opacity);
-    }
-    function setMasjidLabelOpacity(opacity) {
-      if (!masjidLabelReady || !map.getLayer('masjid-flat-label')) return;
-      map.setPaintProperty('masjid-flat-label', 'icon-opacity', opacity);
-    }
-    function setRouteOpacity(opacity) {
-      if (!routeLayerReady || !map.getLayer('route-line')) return;
-      map.setPaintProperty('route-line', 'line-opacity', opacity);
     }
 
     function setShalbanRiseFactor(factor) {
@@ -1020,22 +849,6 @@
       lastRiseFactor = factor;
       map.setPaintProperty('shalban-iso-3d', 'fill-extrusion-height', ['*', ['get', 'height'], factor]);
       map.setPaintProperty('shalban-iso-3d', 'fill-extrusion-opacity', Math.min(1, factor * 1.4));
-    }
-
-    function setShaheedOpacity(opacity) {
-      if (!shaheedImgReady || !map.getLayer('shaheed-iso-layer')) return;
-      const clamped = Math.max(0, Math.min(1, opacity));
-      if (Math.abs(clamped - lastShaheedOpacity) < 0.005) return;
-      lastShaheedOpacity = clamped;
-      map.setPaintProperty('shaheed-iso-layer', 'raster-opacity', clamped);
-    }
-
-    function setMasjidOpacity(opacity) {
-      if (!masjidImgReady || !map.getLayer('masjid-iso-layer')) return;
-      const clamped = Math.max(0, Math.min(1, opacity));
-      if (Math.abs(clamped - lastMasjidOpacity) < 0.005) return;
-      lastMasjidOpacity = clamped;
-      map.setPaintProperty('masjid-iso-layer', 'raster-opacity', clamped);
     }
 
     map.on('load', async () => {
@@ -1052,118 +865,12 @@
         }
       } catch (_) {}
 
-      /* শালবন বিহার ৩ডি লেয়ার */
-      map.addSource('shalban-iso-src', {
-        type: 'geojson',
-        data: buildShalbanIsometricGeoJSON()
-      });
+      map.addSource('shalban-iso-src', { type: 'geojson', data: buildShalbanIsometricGeoJSON() });
       map.addLayer({
-        id: 'shalban-iso-3d',
-        type: 'fill-extrusion',
-        source: 'shalban-iso-src',
-        paint: {
-          'fill-extrusion-color': ['get', 'color'],
-          'fill-extrusion-base': ['get', 'base'],
-          'fill-extrusion-height': 0,
-          'fill-extrusion-opacity': 0,
-          'fill-extrusion-vertical-gradient': true
-        }
+        id: 'shalban-iso-3d', type: 'fill-extrusion', source: 'shalban-iso-src',
+        paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': 0, 'fill-extrusion-opacity': 0, 'fill-extrusion-vertical-gradient': true }
       });
       modelLayerReady = true;
-
-      /* শহিদ মিনার ৩ডি আইসোমেট্রিক ছবি (shaheedminer.png) */
-      loadTransparentIsoImage(
-        SHAHEED_IMG_SRC,
-        (url) => {
-          if (map.getSource('shaheed-iso-src')) return;
-          map.addSource('shaheed-iso-src', {
-            type: 'image',
-            url,
-            coordinates: getQuadCoords(SHAHEED_COORDS, ISO_HALF_SPAN_M)
-          });
-          map.addLayer({
-            id: 'shaheed-iso-layer',
-            type: 'raster',
-            source: 'shaheed-iso-src',
-            paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 }
-          });
-          shaheedImgReady = true;
-        },
-        () => {
-          if (map.getSource('shaheed-iso-src')) return;
-          map.addSource('shaheed-iso-src', {
-            type: 'image',
-            url: SHAHEED_IMG_SRC,
-            coordinates: getQuadCoords(SHAHEED_COORDS, ISO_HALF_SPAN_M)
-          });
-          map.addLayer({
-            id: 'shaheed-iso-layer',
-            type: 'raster',
-            source: 'shaheed-iso-src',
-            paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 }
-          });
-          shaheedImgReady = true;
-        }
-      );
-
-      /* কেন্দ্রীয় জামে মসজিদ ৩ডি আইসোমেট্রিক ছবি (masjid.png) */
-      loadTransparentIsoImage(
-        MASJID_IMG_SRC,
-        (url) => {
-          if (map.getSource('masjid-iso-src')) return;
-          map.addSource('masjid-iso-src', {
-            type: 'image',
-            url,
-            coordinates: getQuadCoords(MASJID_COORDS, ISO_HALF_SPAN_M)
-          });
-          map.addLayer({
-            id: 'masjid-iso-layer',
-            type: 'raster',
-            source: 'masjid-iso-src',
-            paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 }
-          });
-          masjidImgReady = true;
-        },
-        () => {
-          if (map.getSource('masjid-iso-src')) return;
-          map.addSource('masjid-iso-src', {
-            type: 'image',
-            url: MASJID_IMG_SRC,
-            coordinates: getQuadCoords(MASJID_COORDS, ISO_HALF_SPAN_M)
-          });
-          map.addLayer({
-            id: 'masjid-iso-layer',
-            type: 'raster',
-            source: 'masjid-iso-src',
-            paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 }
-          });
-          masjidImgReady = true;
-        }
-      );
-
-      /* শালবন বিহার -> শহিদ মিনার -> জামে মসজিদ সাদা ড্যাশড রুট লাইন */
-      map.addSource('route-src', {
-        type: 'geojson',
-        data: {
-          type: 'Feature',
-          geometry: {
-            type: 'LineString',
-            coordinates: [SHALBAN_COORDS, SHAHEED_COORDS, MASJID_COORDS]
-          }
-        }
-      });
-      map.addLayer({
-        id: 'route-line',
-        type: 'line',
-        source: 'route-src',
-        paint: {
-          'line-color': '#ffffff',
-          'line-width': 3,
-          'line-dasharray': [2.5, 2],
-          'line-opacity': 0
-        }
-      });
-      routeLayerReady = true;
 
       try { await document.fonts.ready; } catch (_) {}
 
@@ -1179,34 +886,6 @@
           paint: { 'icon-opacity': 0 }
         });
         labelLayerReady = true;
-      });
-
-      createFlatDotAndTextImage('কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় শহিদ মিনার', (imageData, dpr) => {
-        if (!map.hasImage('shaheed-text-img')) map.addImage('shaheed-text-img', imageData, { pixelRatio: dpr });
-        map.addSource('shaheed-label-src', {
-          type: 'geojson',
-          data: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [SHAHEED_COORDS[0] + 0.00045, SHAHEED_COORDS[1]] } }] }
-        });
-        map.addLayer({
-          id: 'shaheed-flat-label', type: 'symbol', source: 'shaheed-label-src',
-          layout: { 'icon-image': 'shaheed-text-img', 'icon-anchor': 'left', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-pitch-alignment': 'map', 'icon-rotation-alignment': 'map' },
-          paint: { 'icon-opacity': 0 }
-        });
-        shaheedLabelReady = true;
-      });
-
-      createFlatDotAndTextImage('কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় জামে মসজিদ', (imageData, dpr) => {
-        if (!map.hasImage('masjid-text-img')) map.addImage('masjid-text-img', imageData, { pixelRatio: dpr });
-        map.addSource('masjid-label-src', {
-          type: 'geojson',
-          data: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [MASJID_COORDS[0] + 0.00045, MASJID_COORDS[1]] } }] }
-        });
-        map.addLayer({
-          id: 'masjid-flat-label', type: 'symbol', source: 'masjid-label-src',
-          layout: { 'icon-image': 'masjid-text-img', 'icon-anchor': 'left', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-pitch-alignment': 'map', 'icon-rotation-alignment': 'map' },
-          paint: { 'icon-opacity': 0 }
-        });
-        masjidLabelReady = true;
       });
 
       startSequence(0);
@@ -1237,69 +916,36 @@
     const jumpScene3Btn = document.getElementById('jumpScene3Btn');
     const jumpScene4Btn = document.getElementById('jumpScene4Btn');
     const jumpScene5Btn = document.getElementById('jumpScene5Btn');
-    const jumpShaheedBtn = document.getElementById('jumpShaheedBtn');
-    const jumpMasjidBtn = document.getElementById('jumpMasjidBtn');
-    const toggleDropModeBtn = document.getElementById('toggleDropModeBtn');
     const timeDisplay = document.getElementById('timeDisplay');
 
     let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0;
-    let lastFlyCycle = -1, dropMode = false, draggedImageSrc = null;
-    let scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false, scene5SwapStarted = false;
-
-    document.querySelectorAll('.tray-thumb').forEach((thumb) => {
-      thumb.addEventListener('dragstart', (e) => {
-        draggedImageSrc = thumb.dataset.src;
-        e.dataTransfer.setData('text/plain', draggedImageSrc);
-      });
-    });
-
-    function attachImageToSlot(slotEl, src) {
-      if (!slotEl || !src) return;
-      const img = slotEl.querySelector('img');
-      if (img) {
-        img.src = src;
-        slotEl.classList.add('drop-attached');
-      }
-    }
-
-    document.querySelectorAll('[data-drop-slot]').forEach((slot) => {
-      slot.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        slot.classList.add('drop-hover');
-      });
-      slot.addEventListener('dragleave', () => slot.classList.remove('drop-hover'));
-      slot.addEventListener('drop', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        slot.classList.remove('drop-hover');
-        const file = e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file && file.type.startsWith('image/')) {
-          const reader = new FileReader();
-          reader.onload = () => attachImageToSlot(slot, reader.result);
-          reader.readAsDataURL(file);
-          return;
-        }
-        const src = e.dataTransfer.getData('text/plain') || draggedImageSrc;
-        attachImageToSlot(slot, src);
-      });
-    });
-
-    toggleDropModeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      dropMode = !dropMode;
-      workArea.classList.toggle('drop-mode', dropMode);
-      toggleDropModeBtn.classList.toggle('active-mode', dropMode);
-    });
+    let lastFlyCycle = -1, scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false, scene5SwapStarted = false;
 
     function formatTime(ms) {
-      const s = Math.min(100, Math.floor(ms / 1000));
+      const s = Math.min(77, Math.floor(ms / 1000));
       const m = Math.floor(s / 60);
       const rem = s % 60;
-      return `0${m}:${String(rem).padStart(2, '0')} / 01:40`;
+      return `0${m}:${String(rem).padStart(2, '0')} / 01:17`;
     }
     function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
     function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
     function lerp(a, b, t) { return a + (b - a) * t; }
+
+    /* নতুন রোটেশন: 1-10s -> 45°, 10-20s -> 90°, 20-40s -> 180°, এরপর ধাপে ধাপে বেগ কমে 0° তে ফেরা */
+    function getCustomBearing(elapsedMs) {
+      if (elapsedMs <= 10000) {
+        return lerp(0, 45, easeInOutSine(elapsedMs / 10000));
+      }
+      if (elapsedMs <= 20000) {
+        return lerp(45, 90, easeInOutSine((elapsedMs - 10000) / 10000));
+      }
+      if (elapsedMs <= 40000) {
+        return lerp(90, 180, easeInOutSine((elapsedMs - 20000) / 20000));
+      }
+      const returnDuration = Math.max(1, TOTAL_DURATION_MS - 40000);
+      const t = Math.min(1, (elapsedMs - 40000) / returnDuration);
+      return lerp(180, 0, easeInOutSine(t));
+    }
 
     function clearAllOverlays() {
       scene1Stage.classList.remove('active');
@@ -1344,15 +990,8 @@
       flashEl.classList.remove('flash');
       motionTilesEl.classList.remove('active');
       setMapLabelOpacity(0);
-      setShaheedLabelOpacity(0);
-      setMasjidLabelOpacity(0);
-      setRouteOpacity(0);
       lastRiseFactor = -1;
-      lastShaheedOpacity = -1;
-      lastMasjidOpacity = -1;
       setShalbanRiseFactor(startAtMs >= T_RISE_END ? 1 : 0);
-      setShaheedOpacity(startAtMs >= T_DROP_OVERVIEW ? 1 : 0);
-      setMasjidOpacity(startAtMs >= T_DROP_OVERVIEW ? 1 : 0);
       timeDisplay.textContent = formatTime(startAtMs);
       map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
       rafId = requestAnimationFrame(tick);
@@ -1382,321 +1021,224 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      if (elapsed < T_DROP_OVERVIEW) {
-        /* 00:00 - 01:17: শালবন বিহার ও ১৮০° রিপিট রোটেশন */
-        whiteArrowMarker.setLngLat(SHALBAN_COORDS);
-        setShaheedOpacity(0);
-        setMasjidOpacity(0);
-        setShaheedLabelOpacity(0);
-        setMasjidLabelOpacity(0);
-        setRouteOpacity(0);
+      /* সাদা এ্যারো শুধুমাত্র প্রথম ১০ সেকেন্ড দৃশ্যমান */
+      whiteArrowEl.classList.toggle('hidden-arrow', elapsed > WHITE_ARROW_DURATION_MS);
 
-        const flyCycle = Math.floor(elapsed / MAP_REFY_INTERVAL_MS);
-        const cycleOffset = elapsed % MAP_REFY_INTERVAL_MS;
-        if (flyCycle !== lastFlyCycle && cycleOffset < 2200) {
-          lastFlyCycle = flyCycle;
-          if (flyCycle === 0) {
-            map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
-          } else {
-            map.jumpTo({ center: BANGLADESH_CENTER, zoom: 9.2, bearing: -25, pitch: 25 });
-          }
-          map.flyTo({
-            center: SHALBAN_COORDS,
-            zoom: SHALBAN_ZOOM,
-            bearing: 25,
-            pitch: 58,
-            duration: Math.max(400, 2200 - cycleOffset),
-            essential: true,
-            curve: 1.25
-          });
-        }
-
-        if (elapsed < T_RISE_START) {
-          setShalbanRiseFactor(0);
-        } else if (elapsed >= T_RISE_START && elapsed < T_RISE_END) {
-          const riseProgress = (elapsed - T_RISE_START) / (T_RISE_END - T_RISE_START);
-          setShalbanRiseFactor(easeOutCubic(Math.min(1, riseProgress)));
+      const flyCycle = Math.floor(elapsed / MAP_REFY_INTERVAL_MS);
+      const cycleOffset = elapsed % MAP_REFY_INTERVAL_MS;
+      if (flyCycle !== lastFlyCycle && cycleOffset < 2200) {
+        lastFlyCycle = flyCycle;
+        if (flyCycle === 0) {
+          map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
         } else {
-          setShalbanRiseFactor(1);
+          map.jumpTo({ center: BANGLADESH_CENTER, zoom: 9.2, bearing: -25, pitch: 25 });
         }
-
-        if (elapsed >= 2200 && elapsed < T_DROP_OVERVIEW) {
-          /* ১৮০° রোটেশনে ঘূর্ণন ও রিপিট (-90° থেকে +90° পর্যন্ত স্মুথ রিপিট) */
-          const rotPhase = (elapsed % 12000) / 12000;
-          const rotate180 = Math.sin(rotPhase * Math.PI * 2) * 90;
-          const pitchPhase = (elapsed % 14000) / 14000;
-          map.jumpTo({
-            center: SHALBAN_COORDS,
-            zoom: SHALBAN_ZOOM,
-            bearing: rotate180,
-            pitch: 54 + easeInOutSine(Math.sin(Math.PI * pitchPhase)) * 8
-          });
-        }
-
-        setMapLabelOpacity(
-          elapsed >= T_LABEL_START && elapsed < T_LABEL_END ? 1 : 0
-        );
-      } else if (elapsed < T_SHAHEED_START) {
-        /* 01:17 - 01:20: ম্যাপ হালকা নিচে ড্রপ করে দুটি লোকেশন একসাথে দেখাবে */
-        clearAllOverlays();
-        setMapLabelOpacity(0);
-        setShalbanRiseFactor(1);
-        setRouteOpacity(0.9);
-
-        const t = (elapsed - T_DROP_OVERVIEW) / (T_SHAHEED_START - T_DROP_OVERVIEW);
-        const eased = easeInOutSine(Math.min(1, t));
-
-        setShaheedOpacity(Math.min(1, eased * 1.4));
-        setMasjidOpacity(Math.min(1, eased * 1.4));
-        setShaheedLabelOpacity(eased);
-        setMasjidLabelOpacity(eased);
-
-        const curLng = lerp(SHALBAN_COORDS[0], TWO_LOC_CENTER[0], eased);
-        const curLat = lerp(SHALBAN_COORDS[1], TWO_LOC_CENTER[1], eased);
-        const curZoom = lerp(SHALBAN_ZOOM, TWO_LOC_ZOOM, eased);
-        whiteArrowMarker.setLngLat([curLng, curLat]);
-
-        map.jumpTo({
-          center: [curLng, curLat],
-          zoom: curZoom,
-          bearing: lerp(0, 12, eased),
-          pitch: lerp(56, 48, eased)
+        map.flyTo({
+          center: SHALBAN_COORDS,
+          zoom: SHALBAN_ZOOM,
+          bearing: getCustomBearing(elapsed),
+          pitch: 58,
+          duration: Math.max(400, 2200 - cycleOffset),
+          essential: true,
+          curve: 1.25
         });
-        statusText.textContent = 'দুটি লোকেশন: শহিদ মিনার ও জামে মসজিদ';
-      } else if (elapsed < T_MASJID_START) {
-        /* 01:20 - 01:30 (10 সেকেন্ড): কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় শহিদ মিনার */
-        clearAllOverlays();
-        setMapLabelOpacity(0);
-        setRouteOpacity(0.9);
-        setShaheedOpacity(1);
-        setMasjidOpacity(0.92);
-        setShaheedLabelOpacity(1);
-        setMasjidLabelOpacity(0.35);
-
-        const localMs = elapsed - T_SHAHEED_START;
-        const moveT = Math.min(1, localMs / 1800);
-        const easedMove = easeInOutSine(moveT);
-
-        const curLng = lerp(TWO_LOC_CENTER[0], SHAHEED_COORDS[0], easedMove);
-        const curLat = lerp(TWO_LOC_CENTER[1], SHAHEED_COORDS[1], easedMove);
-        const curZoom = lerp(TWO_LOC_ZOOM, FOCUS_ZOOM, easedMove);
-        whiteArrowMarker.setLngLat([curLng, curLat]);
-
-        const rotPhase = (localMs % 10000) / 10000;
-        map.jumpTo({
-          center: [curLng, curLat],
-          zoom: curZoom,
-          bearing: Math.sin(rotPhase * Math.PI * 2) * 28,
-          pitch: 58
-        });
-        statusText.textContent = 'কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় শহিদ মিনার (১০ সে.)';
-      } else {
-        /* 01:30 - 01:40 (10 সেকেন্ড): কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় জামে মসজিদ */
-        clearAllOverlays();
-        setMapLabelOpacity(0);
-        setRouteOpacity(0.9);
-        setShaheedOpacity(0.92);
-        setMasjidOpacity(1);
-        setShaheedLabelOpacity(0.35);
-        setMasjidLabelOpacity(1);
-
-        const localMs = elapsed - T_MASJID_START;
-        const moveT = Math.min(1, localMs / 1800);
-        const easedMove = easeInOutSine(moveT);
-
-        const curLng = lerp(SHAHEED_COORDS[0], MASJID_COORDS[0], easedMove);
-        const curLat = lerp(SHAHEED_COORDS[1], MASJID_COORDS[1], easedMove);
-        const curZoom = lerp(FOCUS_ZOOM - 0.5, FOCUS_ZOOM, easedMove);
-        whiteArrowMarker.setLngLat([curLng, curLat]);
-
-        const rotPhase = (localMs % 10000) / 10000;
-        map.jumpTo({
-          center: [curLng, curLat],
-          zoom: curZoom,
-          bearing: Math.sin(rotPhase * Math.PI * 2) * 28,
-          pitch: 58
-        });
-        statusText.textContent = 'কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় জামে মসজিদ (১০ সে.)';
       }
+
+      if (elapsed < T_RISE_START) {
+        setShalbanRiseFactor(0);
+      } else if (elapsed >= T_RISE_START && elapsed < T_RISE_END) {
+        const riseProgress = (elapsed - T_RISE_START) / (T_RISE_END - T_RISE_START);
+        setShalbanRiseFactor(easeOutCubic(Math.min(1, riseProgress)));
+      } else {
+        setShalbanRiseFactor(1);
+      }
+
+      if (elapsed >= 2200) {
+        const pitchPhase = (elapsed % 14000) / 14000;
+        map.jumpTo({
+          center: SHALBAN_COORDS,
+          zoom: SHALBAN_ZOOM,
+          bearing: getCustomBearing(elapsed),
+          pitch: 54 + easeInOutSine(Math.sin(Math.PI * pitchPhase)) * 8
+        });
+      }
+
+      setMapLabelOpacity(elapsed >= T_LABEL_START && elapsed < T_LABEL_END ? 1 : 0);
 
       const isTransition1 = elapsed >= T_SHRINK_HOLD_END && elapsed < T_TRANS1_END;
       const isTransition2 = elapsed >= T_SCENE2_END - 500 && elapsed < T_SCENE3_START;
       const isTransition3 = elapsed >= T_SCENE3_END - 400 && elapsed < T_SCENE4_START;
       const isTransition4 = elapsed >= T_SCENE4_END - 400 && elapsed < T_SCENE5_START;
-      const isTransition5 = elapsed >= T_SCENE5_END - 400 && elapsed < T_DROP_OVERVIEW;
+      const isTransition5 = elapsed >= TOTAL_DURATION_MS - 400;
       const isAnyTransition = isTransition1 || isTransition2 || isTransition3 || isTransition4 || isTransition5;
       flashEl.classList.toggle('flash', isAnyTransition);
       motionTilesEl.classList.toggle('active', isAnyTransition);
 
-      if (elapsed < T_DROP_OVERVIEW) {
-        if (elapsed < T_MAP_END) {
-          clearAllOverlays();
-          statusText.textContent = (elapsed < T_LABEL_END)
-            ? 'সিন-১: ম্যাপ লেবেল (0–5s)'
-            : 'সিন-১: ম্যাপ ফ্লাই-ইন';
-        } else if (elapsed >= T_MAP_END && elapsed < T_INTRO_END) {
-          clearAllOverlays();
-          scene1Stage.classList.add('active');
-          ref1Layer.classList.add('show');
-          statusText.textContent = 'সিন-১: ময়নামতি,কুমিল্লা';
-        } else if (elapsed >= T_INTRO_END && elapsed < T_BURST_END) {
-          const s1BurstElapsed = elapsed - T_INTRO_END;
-          scene1Stage.classList.add('active');
-          ref2Layer.classList.add('show', 'dot-7px');
-          ref2FrameWrap.classList.add('burst-in');
-          if (s1BurstElapsed >= 2000 && s1BurstElapsed < 3000) {
-            ref2Layer.classList.add('woman-pull', 'queen-swift', 'title-swift');
-            if (!scene1TitleSwapped && s1BurstElapsed >= 2450) {
-              scene1TitleSwapped = true;
-              ref2TitleWild.innerHTML = 'রানী <span class="yellow-font-word">ময়নামতি</span>';
-            }
-            statusText.textContent = 'সিন-১: woman.png পুল ও সুইফট সোয়াপ';
-          } else if (s1BurstElapsed >= 3000) {
-            ref2Layer.classList.remove('woman-pull', 'title-swift');
-            ref2Layer.classList.add('woman-done');
+      if (elapsed < T_MAP_END) {
+        clearAllOverlays();
+        statusText.textContent = (elapsed < T_LABEL_END) ? 'সিন-১: ম্যাপ লেবেল (0–5s)' : 'সিন-১: ম্যাপ ফ্লাই-ইন';
+      } else if (elapsed >= T_MAP_END && elapsed < T_INTRO_END) {
+        clearAllOverlays();
+        scene1Stage.classList.add('active');
+        ref1Layer.classList.add('show');
+        statusText.textContent = 'সিন-১: ময়নামতি,কুমিল্লা';
+      } else if (elapsed >= T_INTRO_END && elapsed < T_BURST_END) {
+        const s1BurstElapsed = elapsed - T_INTRO_END;
+        scene1Stage.classList.add('active');
+        ref2Layer.classList.add('show', 'dot-7px');
+        ref2FrameWrap.classList.add('burst-in');
+        if (s1BurstElapsed >= 2000 && s1BurstElapsed < 3000) {
+          ref2Layer.classList.add('woman-pull', 'queen-swift', 'title-swift');
+          if (!scene1TitleSwapped && s1BurstElapsed >= 2450) {
+            scene1TitleSwapped = true;
             ref2TitleWild.innerHTML = 'রানী <span class="yellow-font-word">ময়নামতি</span>';
-            statusText.textContent = 'সিন-১: রানী ময়নামতি';
-          } else {
-            scene1TitleSwapped = false;
-            ref2TitleWild.innerHTML = 'রাজা <span class="yellow-font-word">মানিক চন্দ্র</span>';
-            statusText.textContent = 'সিন-১: রাজা মানিক চন্দ্র';
           }
-        } else if (elapsed >= T_BURST_END && elapsed < T_SHRINK_SMOOTH_END) {
-          scene1Stage.classList.add('active');
-          ref2Layer.classList.add('show', 'woman-done');
-          ref2FrameWrap.classList.remove('burst-in');
-          ref2FrameWrap.classList.add('shrink-smooth');
-          statusText.textContent = 'সিন-১: স্মুথ শ্রিঙ্ক';
-        } else if (elapsed >= T_SHRINK_SMOOTH_END && elapsed < T_TRANS1_MID) {
-          scene1Stage.classList.add('active');
-          ref2Layer.classList.add('show', 'woman-done');
-          ref2FrameWrap.classList.remove('shrink-smooth');
-          ref2FrameWrap.classList.add('shrink-hold');
-          liftBurstTriggered = false;
-          statusText.textContent = 'সিন-১: হোল্ড';
-        } else if (elapsed >= T_TRANS1_MID && elapsed < T_SCENE3_START - 200) {
-          if (!liftBurstTriggered) {
-            clearAllOverlays();
-            liftBurstTriggered = true;
-            triggerLiftAndEqualGrid();
-          }
-          scene3PullStarted = false;
-          statusText.textContent = 'সিন-২: রাজা মানিক চন্দ্র ও রানী ময়নামতি';
-        } else if (elapsed >= T_SCENE3_START - 200 && elapsed < T_SCENE4_START - 200) {
-          scene1Stage.classList.remove('active');
-          scene2Stage.classList.remove('active');
-          scene4Stage.classList.remove('active');
-          scene5Stage.classList.remove('active');
-          scene3Stage.classList.add('active');
-
-          const s3Elapsed = Math.max(0, elapsed - T_SCENE3_START);
-          scene4PullStarted = false;
-          if (s3Elapsed < 1000) {
-            scene3Stage.classList.remove('pull-2s', 'pull-done', 'shrink-smooth', 'shrink-hold');
-            statusText.textContent = 'সিন-৩: গ্রিড বেস';
-          } else if (s3Elapsed < 3000) {
-            if (!scene3PullStarted) {
-              scene3PullStarted = true;
-              scene3Stage.classList.remove('pull-done');
-              void scene3Stage.offsetWidth;
-              scene3Stage.classList.add('pull-2s');
-            }
-            statusText.textContent = 'সিন-৩: লকড পুল (রানী ময়নামতি)';
-          } else if (s3Elapsed < 12000) {
-            scene3Stage.classList.remove('pull-2s', 'shrink-smooth', 'shrink-hold');
-            scene3Stage.classList.add('pull-done');
-            statusText.textContent = 'সিন-৩: হোল্ড';
-          } else if (s3Elapsed < 13600) {
-            scene3Stage.classList.remove('pull-2s', 'shrink-hold');
-            scene3Stage.classList.add('pull-done', 'shrink-smooth');
-            statusText.textContent = 'সিন-৩: স্মুথ শ্রিঙ্ক';
-          } else {
-            scene3Stage.classList.remove('pull-2s', 'shrink-smooth');
-            scene3Stage.classList.add('pull-done', 'shrink-hold');
-            statusText.textContent = 'সিন-৩: শ্রিঙ্ক হোল্ড';
-          }
-        } else if (elapsed >= T_SCENE4_START - 200 && elapsed < T_SCENE5_START - 200) {
-          scene1Stage.classList.remove('active');
-          scene2Stage.classList.remove('active');
-          scene3Stage.classList.remove('active');
-          scene5Stage.classList.remove('active');
-          scene4Stage.classList.add('active');
-
-          const s4Elapsed = Math.max(0, elapsed - T_SCENE4_START);
-          scene5PairStarted = false;
-          scene5SwapStarted = false;
-          if (s4Elapsed < 2000) {
-            if (!scene4PullStarted) {
-              scene4PullStarted = true;
-              scene4Stage.classList.remove('pull-done', 'shrink-smooth', 'shrink-hold');
-              void scene4Stage.offsetWidth;
-              scene4Stage.classList.add('pull-2s');
-            }
-            statusText.textContent = 'সিন-৪: লকড পুল';
-          } else if (s4Elapsed < 11500) {
-            scene4Stage.classList.remove('pull-2s', 'shrink-smooth', 'shrink-hold');
-            scene4Stage.classList.add('pull-done');
-            statusText.textContent = 'সিন-৪: রানী ময়নামতি';
-          } else if (s4Elapsed < 13100) {
-            scene4Stage.classList.remove('pull-2s', 'shrink-hold');
-            scene4Stage.classList.add('pull-done', 'shrink-smooth');
-            statusText.textContent = 'সিন-৪: স্মুথ শ্রিঙ্ক';
-          } else {
-            scene4Stage.classList.remove('pull-2s', 'shrink-smooth');
-            scene4Stage.classList.add('pull-done', 'shrink-hold');
-            statusText.textContent = 'সিন-৪: শ্রিঙ্ক হোল্ড';
-          }
+          statusText.textContent = 'সিন-১: woman.png পুল ও সুইফট সোয়াপ';
+        } else if (s1BurstElapsed >= 3000) {
+          ref2Layer.classList.remove('woman-pull', 'title-swift');
+          ref2Layer.classList.add('woman-done');
+          ref2TitleWild.innerHTML = 'রানী <span class="yellow-font-word">ময়নামতি</span>';
+          statusText.textContent = 'সিন-১: রানী ময়নামতি';
         } else {
-          scene1Stage.classList.remove('active');
-          scene2Stage.classList.remove('active');
-          scene3Stage.classList.remove('active');
-          scene4Stage.classList.remove('active');
-          scene5Stage.classList.add('active');
+          scene1TitleSwapped = false;
+          ref2TitleWild.innerHTML = 'রাজা <span class="yellow-font-word">মানিক চন্দ্র</span>';
+          statusText.textContent = 'সিন-১: রাজা মানিক চন্দ্র';
+        }
+      } else if (elapsed >= T_BURST_END && elapsed < T_SHRINK_SMOOTH_END) {
+        scene1Stage.classList.add('active');
+        ref2Layer.classList.add('show', 'woman-done');
+        ref2FrameWrap.classList.remove('burst-in');
+        ref2FrameWrap.classList.add('shrink-smooth');
+        statusText.textContent = 'সিন-১: স্মুথ শ্রিঙ্ক';
+      } else if (elapsed >= T_SHRINK_SMOOTH_END && elapsed < T_TRANS1_MID) {
+        scene1Stage.classList.add('active');
+        ref2Layer.classList.add('show', 'woman-done');
+        ref2FrameWrap.classList.remove('shrink-smooth');
+        ref2FrameWrap.classList.add('shrink-hold');
+        liftBurstTriggered = false;
+        statusText.textContent = 'সিন-১: হোল্ড';
+      } else if (elapsed >= T_TRANS1_MID && elapsed < T_SCENE3_START - 200) {
+        if (!liftBurstTriggered) {
+          clearAllOverlays();
+          liftBurstTriggered = true;
+          triggerLiftAndEqualGrid();
+        }
+        scene3PullStarted = false;
+        statusText.textContent = 'সিন-২: রাজা মানিক চন্দ্র ও রানী ময়নামতি';
+      } else if (elapsed >= T_SCENE3_START - 200 && elapsed < T_SCENE4_START - 200) {
+        scene1Stage.classList.remove('active');
+        scene2Stage.classList.remove('active');
+        scene4Stage.classList.remove('active');
+        scene5Stage.classList.remove('active');
+        scene3Stage.classList.add('active');
 
-          const s5Elapsed = Math.max(0, elapsed - T_SCENE5_START);
-          if (s5Elapsed < 2000) {
-            if (!scene5PairStarted) {
-              scene5PairStarted = true;
-              scene5Stage.classList.remove('pair-ready', 'right-label-swift', 'shrink-smooth', 'shrink-hold');
-              scene5LeftLabel.textContent = 'রানী ময়নামতি';
-              scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
-              void scene5Stage.offsetWidth;
-              scene5Stage.classList.add('pull-pair-2s');
-            }
-            statusText.textContent = 'সিন-৫: দুটি ছবির ড্যাশ পুল';
-          } else if (s5Elapsed < 7000) {
-            scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-smooth', 'shrink-hold');
-            scene5Stage.classList.add('pair-ready');
-            scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
-            statusText.textContent = 'সিন-৫: স্থায়ী (2–7s)';
-          } else if (s5Elapsed < 8000) {
-            if (!scene5SwapStarted) {
-              scene5SwapStarted = true;
-              scene5Stage.classList.remove('right-label-swift');
-              scene5RightText.textContent = 'রাজ মানিক চন্দ্র';
-              void scene5Stage.offsetWidth;
-              scene5Stage.classList.add('right-label-swift');
-            }
-            if (s5Elapsed >= 7500 && scene5RightText.textContent !== 'রাজা মানিক চন্দ্র') {
-              scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
-            }
-            statusText.textContent = 'সিন-৫: সুইফট সোয়াপ (7–8s)';
-          } else if (s5Elapsed < 12600) {
-            scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-smooth', 'shrink-hold');
-            scene5Stage.classList.add('pair-ready');
-            scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
-            statusText.textContent = 'সিন-৫: হোল্ড';
-          } else if (s5Elapsed < 14200) {
-            scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-hold');
-            scene5Stage.classList.add('pair-ready', 'shrink-smooth');
-            scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
-            statusText.textContent = 'সিন-৫: স্মুথ শ্রিঙ্ক';
-          } else {
-            scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-smooth');
-            scene5Stage.classList.add('pair-ready', 'shrink-hold');
-            scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
-            statusText.textContent = elapsed >= T_SCENE5_END ? 'ট্রানজিশন ৫ → ২ লোকেশন' : 'সিন-৫: শ্রিঙ্ক হোল্ড';
+        const s3Elapsed = Math.max(0, elapsed - T_SCENE3_START);
+        scene4PullStarted = false;
+        if (s3Elapsed < 1000) {
+          scene3Stage.classList.remove('pull-2s', 'pull-done', 'shrink-smooth', 'shrink-hold');
+          statusText.textContent = 'সিন-৩: গ্রিড বেস';
+        } else if (s3Elapsed < 3000) {
+          if (!scene3PullStarted) {
+            scene3PullStarted = true;
+            scene3Stage.classList.remove('pull-done');
+            void scene3Stage.offsetWidth;
+            scene3Stage.classList.add('pull-2s');
           }
+          statusText.textContent = 'সিন-৩: লকড পুল (রানী ময়নামতি)';
+        } else if (s3Elapsed < 12000) {
+          scene3Stage.classList.remove('pull-2s', 'shrink-smooth', 'shrink-hold');
+          scene3Stage.classList.add('pull-done');
+          statusText.textContent = 'সিন-৩: হোল্ড';
+        } else if (s3Elapsed < 13600) {
+          scene3Stage.classList.remove('pull-2s', 'shrink-hold');
+          scene3Stage.classList.add('pull-done', 'shrink-smooth');
+          statusText.textContent = 'সিন-৩: স্মুথ শ্রিঙ্ক';
+        } else {
+          scene3Stage.classList.remove('pull-2s', 'shrink-smooth');
+          scene3Stage.classList.add('pull-done', 'shrink-hold');
+          statusText.textContent = 'সিন-৩: শ্রিঙ্ক হোল্ড';
+        }
+      } else if (elapsed >= T_SCENE4_START - 200 && elapsed < T_SCENE5_START - 200) {
+        scene1Stage.classList.remove('active');
+        scene2Stage.classList.remove('active');
+        scene3Stage.classList.remove('active');
+        scene5Stage.classList.remove('active');
+        scene4Stage.classList.add('active');
+
+        const s4Elapsed = Math.max(0, elapsed - T_SCENE4_START);
+        scene5PairStarted = false;
+        scene5SwapStarted = false;
+        if (s4Elapsed < 2000) {
+          if (!scene4PullStarted) {
+            scene4PullStarted = true;
+            scene4Stage.classList.remove('pull-done', 'shrink-smooth', 'shrink-hold');
+            void scene4Stage.offsetWidth;
+            scene4Stage.classList.add('pull-2s');
+          }
+          statusText.textContent = 'সিন-৪: লকড পুল';
+        } else if (s4Elapsed < 11500) {
+          scene4Stage.classList.remove('pull-2s', 'shrink-smooth', 'shrink-hold');
+          scene4Stage.classList.add('pull-done');
+          statusText.textContent = 'সিন-৪: রানী ময়নামতি';
+        } else if (s4Elapsed < 13100) {
+          scene4Stage.classList.remove('pull-2s', 'shrink-hold');
+          scene4Stage.classList.add('pull-done', 'shrink-smooth');
+          statusText.textContent = 'সিন-৪: স্মুথ শ্রিঙ্ক';
+        } else {
+          scene4Stage.classList.remove('pull-2s', 'shrink-smooth');
+          scene4Stage.classList.add('pull-done', 'shrink-hold');
+          statusText.textContent = 'সিন-৪: শ্রিঙ্ক হোল্ড';
+        }
+      } else {
+        scene1Stage.classList.remove('active');
+        scene2Stage.classList.remove('active');
+        scene3Stage.classList.remove('active');
+        scene4Stage.classList.remove('active');
+        scene5Stage.classList.add('active');
+
+        const s5Elapsed = Math.max(0, elapsed - T_SCENE5_START);
+        if (s5Elapsed < 2000) {
+          if (!scene5PairStarted) {
+            scene5PairStarted = true;
+            scene5Stage.classList.remove('pair-ready', 'right-label-swift', 'shrink-smooth', 'shrink-hold');
+            scene5LeftLabel.textContent = 'রানী ময়নামতি';
+            scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
+            void scene5Stage.offsetWidth;
+            scene5Stage.classList.add('pull-pair-2s');
+          }
+          statusText.textContent = 'সিন-৫: মানিক শার্প ভিউ পুল';
+        } else if (s5Elapsed < 7000) {
+          scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-smooth', 'shrink-hold');
+          scene5Stage.classList.add('pair-ready');
+          scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
+          statusText.textContent = 'সিন-৫: স্থায়ী (2–7s)';
+        } else if (s5Elapsed < 8000) {
+          if (!scene5SwapStarted) {
+            scene5SwapStarted = true;
+            scene5Stage.classList.remove('right-label-swift');
+            scene5RightText.textContent = 'রাজ মানিক চন্দ্র';
+            void scene5Stage.offsetWidth;
+            scene5Stage.classList.add('right-label-swift');
+          }
+          if (s5Elapsed >= 7500 && scene5RightText.textContent !== 'রাজা মানিক চন্দ্র') {
+            scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
+          }
+          statusText.textContent = 'সিন-৫: সুইফট সোয়াপ (7–8s)';
+        } else if (s5Elapsed < 12600) {
+          scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-smooth', 'shrink-hold');
+          scene5Stage.classList.add('pair-ready');
+          scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
+          statusText.textContent = 'সিন-৫: হোল্ড';
+        } else if (s5Elapsed < 14200) {
+          scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-hold');
+          scene5Stage.classList.add('pair-ready', 'shrink-smooth');
+          scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
+          statusText.textContent = 'সিন-৫: স্মুথ শ্রিঙ্ক';
+        } else {
+          scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-smooth');
+          scene5Stage.classList.add('pair-ready', 'shrink-hold');
+          scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
+          statusText.textContent = 'সিন-৫: শ্রিঙ্ক হোল্ড';
         }
       }
 
@@ -1707,9 +1249,7 @@
       }
     }
 
-    workArea.addEventListener('click', () => {
-      if (!dropMode) togglePlayPause();
-    });
+    workArea.addEventListener('click', () => togglePlayPause());
     window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); } });
     restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
     jumpScene1Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_RISE_START); });
@@ -1717,8 +1257,6 @@
     jumpScene3Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE3_START); });
     jumpScene4Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE4_START); });
     jumpScene5Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE5_START); });
-    jumpShaheedBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SHAHEED_START); });
-    jumpMasjidBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_MASJID_START); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
