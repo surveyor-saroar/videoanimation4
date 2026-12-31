@@ -154,11 +154,11 @@
     }
     #scene1Stage.active { opacity: 1; transform: scale(1); }
 
-    /* ক্রসহেয়ার গ্রিড: 0.5px */
+    /* ক্রসহেয়ার গ্রিড: 1px, উপর-নিচ ও ডান-বাম থেকে 50% ছোট */
     .ref1-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s ease-in-out; }
     .ref1-layer.show { opacity: 1; }
-    .ref1-v { position: absolute; left: 50%; top: 10%; bottom: 10%; width: 0.5px; background: rgba(148, 163, 184, 0.85); transform: translateX(-50%); }
-    .ref1-h { position: absolute; top: 50%; left: 4%; right: 4%; height: 0.5px; background: rgba(148, 163, 184, 0.85); transform: translateY(-50%); }
+    .ref1-v { position: absolute; left: 50%; top: 30%; bottom: 30%; width: 1px; background: rgba(148, 163, 184, 0.85); transform: translateX(-50%); }
+    .ref1-h { position: absolute; top: 50%; left: 27%; right: 27%; height: 1px; background: rgba(148, 163, 184, 0.85); transform: translateY(-50%); }
 
     .ref1-stillness {
       position: absolute;
@@ -217,8 +217,9 @@
     @keyframes ref2ShrinkSmooth { 0% { transform: scale(0.85); } 100% { transform: scale(0.5); } }
     .ref2-frame-wrap.shrink-hold { transform: scale(0.5); }
 
-    /* সিন-১: ref2 মিডিয়া বক্স (left/right: 25%, top/bottom: 30%, বর্ডার নেই) */
+    /* সিন-১: ref2 মিডিয়া বক্স (manik01.png পুনরায় যুক্ত) */
     .ref2-media-box { position: absolute; left: 25%; right: 25%; top: 30%; bottom: 30%; border: none; background: transparent; overflow: hidden; z-index: 6; }
+    .ref2-media-box .manik-base-img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
     .scene1-woman-overlay {
       position: absolute;
@@ -545,6 +546,7 @@
           <div class="scene1-queen-label">রানী ময়নামতি</div>
           <div id="ref2TitleWild" class="ref2-text-wild">রাজা <span class="yellow-font-word">মানিক চন্দ্র</span></div>
           <div id="ref2MediaBox" class="ref2-media-box">
+            <img class="manik-base-img" src="manik01.png" alt="manik01" />
             <div class="scene1-woman-overlay">
               <img src="woman.png" alt="woman" />
             </div>
