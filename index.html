@@ -73,13 +73,14 @@
       opacity: 1;
     }
 
-    /* ১২:১৬ স্বচ্ছ কাজের এরিয়া */
+    /* ১২:১৬ স্বচ্ছ কাজের এরিয়া + চিকন সাদা ড্যাশড বর্ডার */
     #workArea {
       position: relative;
       z-index: 10;
       width: min(100vw, calc(100vh * 12 / 16));
       height: min(100vh, calc(100vw * 16 / 12));
       background: transparent;
+      border: 1px dashed rgba(255, 255, 255, 0.55);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -154,7 +155,7 @@
     }
     #scene1Stage.active { opacity: 1; transform: scale(1); }
 
-    /* ক্রসহেয়ার গ্রিড: উল্লম্ব লাইন আরও ১০% ছোট (top/bottom: 35%) ও দুটি লাইনই আরও মোটা (2px) */
+    /* ক্রসহেয়ার গ্রিড: উল্লম্ব লাইন (top/bottom: 35%) ও দুটি লাইনই 2px */
     .ref1-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s ease-in-out; }
     .ref1-layer.show { opacity: 1; }
     .ref1-v { position: absolute; left: 50%; top: 35%; bottom: 35%; width: 2px; background: rgba(148, 163, 184, 0.9); transform: translateX(-50%); }
@@ -353,7 +354,6 @@
       box-sizing: border-box; transform-origin: top left;
     }
     #scene4Stage.pull-2s .scene4-mask-box { animation: exactBoxPull2s 2s ease-in-out forwards; }
-    @keyframes exactBoxPull2s { 0% { width: 0%; height: 0%; } 100% { width: 68%; height: 30%; } }
     #scene4Stage.pull-done .scene4-mask-box,
     #scene4Stage.shrink-smooth .scene4-mask-box,
     #scene4Stage.shrink-hold .scene4-mask-box { width: 68%; height: 30%; }
@@ -408,7 +408,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      pointer-events: none;
+      pointer-events: auto;
     }
     .status-indicator {
       display: flex;
@@ -423,19 +423,27 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      pointer-events: none;
     }
     .status-dot { width: 10px; height: 10px; border-radius: 50%; background-color: #22c55e; box-shadow: 0 0 8px #22c55e; flex-shrink: 0; }
-    .jump-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .jump-col { display: flex; flex-direction: column; gap: 6px; }
     .jump-btn {
-      padding: 7px 10px;
+      width: 100%;
+      max-width: 190px;
+      padding: 8px 12px;
       border-radius: 8px;
       border: 1px solid rgba(250, 204, 21, 0.45);
       background: rgba(27, 34, 44, 0.94);
       color: #fde047;
       font-family: 'Baloo Da 2', sans-serif;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
+    .jump-btn:hover { background: rgba(45, 55, 72, 0.96); border-color: #facc15; }
+    .jump-btn:active { transform: scale(0.98); }
 
     .side-right {
       position: fixed;
@@ -447,22 +455,33 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
+      gap: 8px;
       pointer-events: none;
     }
     .ctrl-btn {
       width: 100%;
       max-width: 190px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(27, 34, 44, 0.92);
       color: #f8fafc;
       font-family: 'Baloo Da 2', sans-serif;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
+      text-align: right;
     }
     .time-btn { background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 15px; font-weight: 800; }
+    .scene-time-card {
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.35);
+      font-size: 12px;
+    }
+    .scene-time-card.active-time {
+      border-color: #facc15;
+      color: #fde047;
+      background: rgba(30, 41, 59, 0.96);
+    }
 
     /* সাদা এ্যারো মার্কার (0–5 সেকেন্ড দৃশ্যমান) */
     @keyframes whiteArrowPulse {
@@ -495,7 +514,7 @@
       z-index: 2;
     }
 
-    /* ম্যাপ লেবেল: 0–7s দৃশ্যমান, 2–3s সেন্টার থেকে সুইফট হয়ে ডানে যায় ও 7s পর্যন্ত হোল্ড থাকে */
+    /* ম্যাপ লেবেল: 3s-এ আসে, 3–4s (1s)-এ সেন্টারের বাম থেকে ডানে সুইফট হয় ও 7s পর্যন্ত হোল্ড থাকে */
     .map-swing-label {
       display: flex;
       align-items: center;
@@ -503,19 +522,16 @@
       white-space: nowrap;
       pointer-events: none;
       opacity: 0;
-      transform: translateX(0);
+      transform: translateX(-28px);
       transition: opacity 0.2s ease-in-out;
-    }
-    .map-swing-label.show {
-      opacity: 1;
     }
     .map-swing-label.swift-right {
       opacity: 1;
-      animation: mapLabelSwift2to3s 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: mapLabelSwift3to4s 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .map-swing-label.hold-right {
       opacity: 1;
-      transform: translateX(48px);
+      transform: translateX(32px);
     }
     .map-swing-dot {
       width: 8px;
@@ -532,10 +548,10 @@
       font-weight: 800;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
-    @keyframes mapLabelSwift2to3s {
-      0% { transform: translateX(0); }
-      45% { transform: translateX(58px); }
-      100% { transform: translateX(48px); }
+    @keyframes mapLabelSwift3to4s {
+      0% { transform: translateX(-28px); opacity: 0.4; }
+      45% { transform: translateX(42px); opacity: 1; }
+      100% { transform: translateX(32px); opacity: 1; }
     }
   </style>
 </head>
@@ -652,21 +668,31 @@
     </div>
   </div>
 
+  <!-- বামে: স্ট্যাটাস + সিন কার্ড ১, ২, ৩, ৪, ৫ বাটন -->
   <div class="side-left">
     <div id="statusIndicator" class="status-indicator">
       <span class="status-dot"></span>
       <span id="statusText">রিমোট অটো চালু</span>
     </div>
-    <div class="jump-row">
-      <span class="jump-btn">সিন ১–৫</span>
+    <div class="jump-col">
+      <button type="button" class="jump-btn" onclick="startSequence(0)">সিন কার্ড ১</button>
+      <button type="button" class="jump-btn" onclick="startSequence(25500)">সিন কার্ড ২</button>
+      <button type="button" class="jump-btn" onclick="startSequence(31000)">সিন কার্ড ৩</button>
+      <button type="button" class="jump-btn" onclick="startSequence(46500)">সিন কার্ড ৪</button>
+      <button type="button" class="jump-btn" onclick="startSequence(61500)">সিন কার্ড ৫</button>
     </div>
   </div>
 
+  <!-- ডানে: প্রতিটি সিনের আলাদা আলাদা টাইম কার্ড (রিমোট কার্ড মুছে দেওয়া হয়েছে) -->
   <div class="side-right">
-    <div class="ctrl-btn">রিমোট মোড</div>
     <div class="ctrl-btn time-btn">
       <span id="timeDisplay">00:00 / 01:17</span>
     </div>
+    <div id="s1TimeCard" class="ctrl-btn scene-time-card">সিন-১: 00:00 – 00:25</div>
+    <div id="s2TimeCard" class="ctrl-btn scene-time-card">সিন-২: 00:25 – 00:31</div>
+    <div id="s3TimeCard" class="ctrl-btn scene-time-card">সিন-৩: 00:31 – 00:46</div>
+    <div id="s4TimeCard" class="ctrl-btn scene-time-card">সিন-৪: 00:46 – 01:01</div>
+    <div id="s5TimeCard" class="ctrl-btn scene-time-card">সিন-৫: 01:01 – 01:17</div>
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -691,10 +717,9 @@
 
     const T_RISE_START        = 3000;
     const T_RISE_END          = 4000;
-    const T_LABEL_START       = 0;
-    const T_LABEL_SWIFT_START = 2000;
-    const T_LABEL_SWIFT_END   = 3000;
-    const T_LABEL_END         = 7000; /* 0–7 সেকেন্ড */
+    const T_LABEL_START       = 3000; /* ৩ সেকেন্ডে আসবে */
+    const T_LABEL_SWIFT_END   = 4000; /* ১ সেকেন্ডে বাম থেকে ডানে সুইফট */
+    const T_LABEL_END         = 7000; /* ৭ সেকেন্ড পর্যন্ত হোল্ড */
     const T_MAP_END           = 10000;
     const T_INTRO_END         = 15000;
     const T_BURST_END         = 18000;
@@ -796,7 +821,7 @@
       }
     }
 
-    /* ম্যাপ লেবেল মার্কার: 0–7s দৃশ্যমান, 2–3s সেন্টার থেকে সুইফট হয়ে ডানে যায় */
+    /* ম্যাপ লেবেল মার্কার: 3s-এ আসে, 3–4s (1s)-এ বাম থেকে ডানে সুইফট হয় ও 7s পর্যন্ত হোল্ড থাকে */
     const swingLabelEl = document.createElement('div');
     swingLabelEl.className = 'map-swing-label';
     swingLabelEl.innerHTML = `<span class="map-swing-dot"></span><span class="map-swing-text">শালবন বিহার</span>`;
@@ -810,22 +835,18 @@
     function syncMapLabelState(elapsedMs) {
       if (elapsedMs < T_LABEL_START || elapsedMs >= T_LABEL_END) {
         labelSwiftTriggered = false;
-        swingLabelEl.classList.remove('show', 'swift-right', 'hold-right');
+        swingLabelEl.classList.remove('swift-right', 'hold-right');
         return;
       }
-      if (elapsedMs < T_LABEL_SWIFT_START) {
-        labelSwiftTriggered = false;
-        swingLabelEl.classList.remove('swift-right', 'hold-right');
-        swingLabelEl.classList.add('show');
-      } else if (elapsedMs < T_LABEL_SWIFT_END) {
-        swingLabelEl.classList.remove('show', 'hold-right');
+      if (elapsedMs < T_LABEL_SWIFT_END) {
+        swingLabelEl.classList.remove('hold-right');
         if (!labelSwiftTriggered) {
           labelSwiftTriggered = true;
           void swingLabelEl.offsetWidth;
         }
         swingLabelEl.classList.add('swift-right');
       } else {
-        swingLabelEl.classList.remove('show', 'swift-right');
+        swingLabelEl.classList.remove('swift-right');
         swingLabelEl.classList.add('hold-right');
       }
     }
@@ -881,6 +902,20 @@
 
     const statusText = document.getElementById('statusText');
     const timeDisplay = document.getElementById('timeDisplay');
+    const timeCards = [
+      document.getElementById('s1TimeCard'),
+      document.getElementById('s2TimeCard'),
+      document.getElementById('s3TimeCard'),
+      document.getElementById('s4TimeCard'),
+      document.getElementById('s5TimeCard')
+    ];
+
+    function highlightTimeCard(index) {
+      timeCards.forEach((el, idx) => {
+        if (!el) return;
+        el.classList.toggle('active-time', idx === index);
+      });
+    }
 
     let rafId = null, isRunning = false, sequenceStartPerf = 0, pausedElapsedMs = 0;
     let lastFlyCycle = -1, scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false;
@@ -1010,14 +1045,17 @@
       motionTilesEl.classList.toggle('active', isAnyTransition);
 
       if (elapsed < T_MAP_END) {
+        highlightTimeCard(0);
         clearAllOverlays();
-        statusText.textContent = (elapsed < T_LABEL_END) ? 'সিন-১: ম্যাপ লেবেল (0–7s)' : 'সিন-১: ম্যাপ ফ্লাই-ইন';
+        statusText.textContent = (elapsed >= T_LABEL_START && elapsed < T_LABEL_END) ? 'সিন-১: ম্যাপ লেবেল (3–7s)' : 'সিন-১: ম্যাপ ফ্লাই-ইন';
       } else if (elapsed >= T_MAP_END && elapsed < T_INTRO_END) {
+        highlightTimeCard(0);
         clearAllOverlays();
         scene1Stage.classList.add('active');
         ref1Layer.classList.add('show');
         statusText.textContent = 'সিন-১: ময়নামতি,কুমিল্লা';
       } else if (elapsed >= T_INTRO_END && elapsed < T_BURST_END) {
+        highlightTimeCard(0);
         const s1BurstElapsed = elapsed - T_INTRO_END;
         scene1Stage.classList.add('active');
         ref2Layer.classList.add('show', 'box-10px');
@@ -1040,12 +1078,14 @@
           statusText.textContent = 'সিন-১: রাজা মানিক চন্দ্র';
         }
       } else if (elapsed >= T_BURST_END && elapsed < T_SHRINK_SMOOTH_END) {
+        highlightTimeCard(0);
         scene1Stage.classList.add('active');
         ref2Layer.classList.add('show', 'woman-done');
         ref2FrameWrap.classList.remove('burst-in');
         ref2FrameWrap.classList.add('shrink-smooth');
         statusText.textContent = 'সিন-১: স্মুথ শ্রিঙ্ক';
       } else if (elapsed >= T_SHRINK_SMOOTH_END && elapsed < T_TRANS1_MID) {
+        highlightTimeCard(0);
         scene1Stage.classList.add('active');
         ref2Layer.classList.add('show', 'woman-done');
         ref2FrameWrap.classList.remove('shrink-smooth');
@@ -1053,6 +1093,7 @@
         liftBurstTriggered = false;
         statusText.textContent = 'সিন-১: হোল্ড';
       } else if (elapsed >= T_TRANS1_MID && elapsed < T_SCENE3_START - 200) {
+        highlightTimeCard(1);
         if (!liftBurstTriggered) {
           clearAllOverlays();
           liftBurstTriggered = true;
@@ -1061,6 +1102,7 @@
         scene3PullStarted = false;
         statusText.textContent = 'সিন-২: রাজা মানিক চন্দ্র ও রানী ময়নামতি';
       } else if (elapsed >= T_SCENE3_START - 200 && elapsed < T_SCENE4_START - 200) {
+        highlightTimeCard(2);
         scene1Stage.classList.remove('active');
         scene2Stage.classList.remove('active');
         scene4Stage.classList.remove('active');
@@ -1091,6 +1133,7 @@
           statusText.textContent = 'সিন-৩: শ্রিঙ্ক হোল্ড';
         }
       } else if (elapsed >= T_SCENE4_START - 200 && elapsed < T_SCENE5_START - 200) {
+        highlightTimeCard(3);
         scene1Stage.classList.remove('active');
         scene2Stage.classList.remove('active');
         scene3Stage.classList.remove('active');
@@ -1121,6 +1164,7 @@
           statusText.textContent = 'সিন-৪: শ্রিঙ্ক হোল্ড';
         }
       } else {
+        highlightTimeCard(4);
         scene1Stage.classList.remove('active');
         scene2Stage.classList.remove('active');
         scene3Stage.classList.remove('active');
