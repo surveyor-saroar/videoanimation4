@@ -782,10 +782,13 @@
       (SW[1] + SE[1] + NW[1] + NE[1]) / 4
     ];
 
-    /* কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ [lng, lat] */
+    /* কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ [lng, lat] ও রেফারেন্স আইসোমেট্রিক ছবি */
     const MOSQUE_COORDS = [91.13406380246296, 23.417866064458277];
+    const MOSQUE_REF_IMAGE_SRC = 'central_jame_masjid_transparent.jpg';
+    const MOSQUE_HALF_SPAN_M = 78; /* রেফারেন্স ছবির বর্গাকার আইসোমেট্রিক কভারেজ (মিটার) */
+
     const SHALBAN_ZOOM = 16.4;
-    const MOSQUE_ZOOM = 17.5;
+    const MOSQUE_ZOOM = 17.3;
     const MODEL_HEIGHT_MULT = 1.25;
     const MAP_REFY_INTERVAL_MS = 10000;
 
@@ -807,9 +810,9 @@
     const T_SCENE4_END        = 61000;
     const T_SCENE5_START      = 61500;
     const T_SCENE5_END        = 76500;
-    const T_MOSQUE_FLY_START  = 77000;  /* ০১:১৭ এর পর ক্যামেরা ফ্লাই শুরু */
-    const T_MOSQUE_FLY_END    = 80500;  /* ৩.৫ সেকেন্ডে ফ্লাই করে মসজিদে পৌঁছাবে */
-    const TOTAL_DURATION_MS   = 85000;  /* মোট ০১:২৫ */
+    const T_MOSQUE_FLY_START  = 77000;
+    const T_MOSQUE_FLY_END    = 80500;
+    const TOTAL_DURATION_MS   = 85000;
 
     function uvToLngLat(u, v) {
       const lng =
@@ -890,63 +893,49 @@
       return { type: 'FeatureCollection', features };
     }
 
-    /* কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদের ৩ডি আইসোমেট্রিক মডেল (রেফারেন্স ছবি অনুযায়ী) */
-    function buildMosqueIsometricGeoJSON() {
-      const features = [];
-      const mLng = MOSQUE_COORDS[0];
-      const mLat = MOSQUE_COORDS[1];
-      const mToDegLng = (m) => m / (111320 * Math.cos(mLat * Math.PI / 180));
-      const mToDegLat = (m) => m / 110574;
-
-      function mosqueRect(x1, y1, x2, y2, height, color, base = 0) {
-        const ring = [
-          [mLng + mToDegLng(x1), mLat + mToDegLat(y1)],
-          [mLng + mToDegLng(x2), mLat + mToDegLat(y1)],
-          [mLng + mToDegLng(x2), mLat + mToDegLat(y2)],
-          [mLng + mToDegLng(x1), mLat + mToDegLat(y2)],
-          [mLng + mToDegLng(x1), mLat + mToDegLat(y1)]
-        ];
-        return {
-          type: 'Feature',
-          properties: { height, base, color },
-          geometry: { type: 'Polygon', coordinates: [ring] }
-        };
-      }
-
-      // সাদা/টেরাকোটা প্লাজা বেস (রেফারেন্স ছবির আদলে)
-      features.push(mosqueRect(-36, -36, 36, 36, 1.2, '#d6b29a', 0));
-      features.push(mosqueRect(-29, -29, 29, 29, 2.2, '#f8fafc', 1.2));
-
-      // মূল মসজিদ ভবন (আধুনিক সাদা দেয়াল ও আর্চড উইন্ডো বর্ডার)
-      features.push(mosqueRect(-22, -22, 22, 22, 13, '#ffffff', 2.2));
-      features.push(mosqueRect(-23.5, -23.5, 23.5, 23.5, 1.8, '#e2e8f0', 13));
-      features.push(mosqueRect(-24, -24, 24, 24, 1.4, '#cbd5e1', 14.8));
-
-      // প্রবেশপথের পোর্চ ও সিঁড়ি
-      features.push(mosqueRect(-8, -28, 8, -22, 10, '#f1f5f9', 2.2));
-      features.push(mosqueRect(-6, -31, 6, -28, 1.5, '#cbd5e1', 1.2));
-
-      // কেন্দ্রীয় বড় সাদা গম্বুজ (স্তরভিত্তিক অক্টাগোনাল ৩ডি)
-      features.push(mosqueRect(-13, -13, 13, 13, 4.5, '#f1f5f9', 16.2));
-      features.push(mosqueRect(-11, -11, 11, 11, 5.2, '#ffffff', 20.7));
-      features.push(mosqueRect(-8.5, -8.5, 8.5, 8.5, 4.8, '#f8fafc', 25.9));
-      features.push(mosqueRect(-5.5, -5.5, 5.5, 5.5, 3.8, '#ffffff', 30.7));
-      features.push(mosqueRect(-2.5, -2.5, 2.5, 2.5, 2.8, '#e2e8f0', 34.5));
-      features.push(mosqueRect(-0.8, -0.8, 0.8, 0.8, 5.5, '#facc15', 37.3));
-
-      // ৪ কোণের ৪টি সুউচ্চ আধুনিক সাদা মিনার
-      const minaretCorners = [
-        [-24, -24], [24, -24], [-24, 24], [24, 24]
+    function getMosqueQuadCoordinates() {
+      const [lng, lat] = MOSQUE_COORDS;
+      const dLng = MOSQUE_HALF_SPAN_M / (111320 * Math.cos(lat * Math.PI / 180));
+      const dLat = MOSQUE_HALF_SPAN_M / 110574;
+      /* MapLibre image source: [top-left, top-right, bottom-right, bottom-left] */
+      return [
+        [lng - dLng, lat + dLat],
+        [lng + dLng, lat + dLat],
+        [lng + dLng, lat - dLat],
+        [lng - dLng, lat - dLat]
       ];
-      minaretCorners.forEach(([cx, cy]) => {
-        features.push(mosqueRect(cx - 3.2, cy - 3.2, cx + 3.2, cy + 3.2, 22, '#f8fafc', 2.2));
-        features.push(mosqueRect(cx - 4.0, cy - 4.0, cx + 4.0, cy + 4.0, 2.0, '#cbd5e1', 24.2));
-        features.push(mosqueRect(cx - 2.4, cy - 2.4, cx + 2.4, cy + 2.4, 10, '#ffffff', 26.2));
-        features.push(mosqueRect(cx - 1.5, cy - 1.5, cx + 1.5, cy + 1.5, 5, '#e2e8f0', 36.2));
-        features.push(mosqueRect(cx - 0.5, cy - 0.5, cx + 0.5, cy + 0.5, 4, '#facc15', 41.2));
-      });
+    }
 
-      return { type: 'FeatureCollection', features };
+    function loadTransparentMosqueCanvas(src, onReady, onError) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || img.width;
+        canvas.height = img.naturalHeight || img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+
+        /* রেফারেন্স ছবির কালো ব্যাকগ্রাউন্ডকে স্মুথ আলফা-মাস্কে রূপান্তর */
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const maxC = Math.max(r, g, b);
+          if (maxC < 26) {
+            data[i + 3] = 0;
+          } else if (maxC < 65) {
+            const alphaFactor = (maxC - 26) / (65 - 26);
+            data[i + 3] = Math.round(data[i + 3] * alphaFactor);
+          }
+        }
+        ctx.putImageData(imageData, 0, 0);
+        onReady(canvas.toDataURL('image/png'));
+      };
+      img.onerror = onError;
+      img.src = src;
     }
 
     const map = new maplibregl.Map({
@@ -971,7 +960,7 @@
     refArrowWrapper.innerHTML = `<div class="ref-arrow-pulse-ring"></div><div class="ref-arrow-circle"><svg class="ref-arrow-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2L19.5 20.5L12 16.5L4.5 20.5L12 2Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" stroke-linejoin="round"/></svg></div>`;
     new maplibregl.Marker({ element: refArrowWrapper, anchor: 'center' }).setLngLat(SHALBAN_COORDS).addTo(map);
 
-    /* সাদা এ্যারো মার্কার (মসজিদ ফ্লাই-ইন এর সময় সক্রিয়) */
+    /* শালবন বিহার টু কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ সাদা এ্যারো মার্কার */
     const whiteArrowEl = document.createElement('div');
     whiteArrowEl.className = 'white-arrow-marker';
     whiteArrowEl.innerHTML = `<div class="white-arrow-pulse"></div><svg class="white-arrow-svg" viewBox="0 0 24 24" fill="none"><path d="M12 2L20 21L12 16.5L4 21L12 2Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
@@ -1001,10 +990,10 @@
     let labelLayerReady = false;
     let mosqueLabelReady = false;
     let modelLayerReady = false;
-    let mosqueLayerReady = false;
+    let mosqueImageReady = false;
     let routeLayerReady = false;
     let lastRiseFactor = -1;
-    let lastMosqueRise = -1;
+    let lastMosqueOpacity = -1;
 
     function setMapLabelOpacity(opacity) {
       if (!labelLayerReady || !map.getLayer('shalban-flat-label')) return;
@@ -1030,12 +1019,11 @@
     }
 
     function setMosqueRiseFactor(factor) {
-      if (!mosqueLayerReady || !map.getLayer('mosque-iso-3d')) return;
-      if (Math.abs(factor - lastMosqueRise) < 0.005) return;
-      lastMosqueRise = factor;
-      map.setPaintProperty('mosque-iso-3d', 'fill-extrusion-height', ['*', ['get', 'height'], factor]);
-      map.setPaintProperty('mosque-iso-3d', 'fill-extrusion-base', ['*', ['get', 'base'], factor]);
-      map.setPaintProperty('mosque-iso-3d', 'fill-extrusion-opacity', Math.min(1, factor * 1.3));
+      if (!mosqueImageReady || !map.getLayer('mosque-iso-layer')) return;
+      const clamped = Math.max(0, Math.min(1, factor));
+      if (Math.abs(clamped - lastMosqueOpacity) < 0.005) return;
+      lastMosqueOpacity = clamped;
+      map.setPaintProperty('mosque-iso-layer', 'raster-opacity', clamped);
     }
 
     map.on('load', async () => {
@@ -1071,24 +1059,46 @@
       });
       modelLayerReady = true;
 
-      /* কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ ৩ডি লেয়ার */
-      map.addSource('mosque-iso-src', {
-        type: 'geojson',
-        data: buildMosqueIsometricGeoJSON()
-      });
-      map.addLayer({
-        id: 'mosque-iso-3d',
-        type: 'fill-extrusion',
-        source: 'mosque-iso-src',
-        paint: {
-          'fill-extrusion-color': ['get', 'color'],
-          'fill-extrusion-base': 0,
-          'fill-extrusion-height': 0,
-          'fill-extrusion-opacity': 0,
-          'fill-extrusion-vertical-gradient': true
+      /* কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ: রেফারেন্স ছবির আইসোমেট্রিক ৩ডি ওভারলে */
+      loadTransparentMosqueCanvas(
+        MOSQUE_REF_IMAGE_SRC,
+        (cleanDataUrl) => {
+          if (map.getSource('mosque-iso-src')) return;
+          map.addSource('mosque-iso-src', {
+            type: 'image',
+            url: cleanDataUrl,
+            coordinates: getMosqueQuadCoordinates()
+          });
+          map.addLayer({
+            id: 'mosque-iso-layer',
+            type: 'raster',
+            source: 'mosque-iso-src',
+            paint: {
+              'raster-opacity': 0,
+              'raster-fade-duration': 0
+            }
+          });
+          mosqueImageReady = true;
+        },
+        () => {
+          if (map.getSource('mosque-iso-src')) return;
+          map.addSource('mosque-iso-src', {
+            type: 'image',
+            url: MOSQUE_REF_IMAGE_SRC,
+            coordinates: getMosqueQuadCoordinates()
+          });
+          map.addLayer({
+            id: 'mosque-iso-layer',
+            type: 'raster',
+            source: 'mosque-iso-src',
+            paint: {
+              'raster-opacity': 0,
+              'raster-fade-duration': 0
+            }
+          });
+          mosqueImageReady = true;
         }
-      });
-      mosqueLayerReady = true;
+      );
 
       /* শালবন বিহার -> মসজিদ সাদা ড্যাশড রুট লাইন */
       map.addSource('shalban-to-mosque-src', {
@@ -1283,7 +1293,7 @@
       setMosqueLabelOpacity(0);
       setRouteOpacity(0);
       lastRiseFactor = -1;
-      lastMosqueRise = -1;
+      lastMosqueOpacity = -1;
       setShalbanRiseFactor(startAtMs >= T_RISE_END ? 1 : 0);
       setMosqueRiseFactor(startAtMs >= T_MOSQUE_FLY_START ? 1 : 0);
       timeDisplay.textContent = formatTime(startAtMs);
@@ -1316,7 +1326,6 @@
       timeDisplay.textContent = formatTime(elapsed);
 
       if (elapsed < T_MOSQUE_FLY_START) {
-        /* 00:00 - 01:17: মূল শালবন বিহার ও সব সিন */
         whiteArrowEl.classList.remove('show');
         setMosqueLabelOpacity(0);
         setRouteOpacity(0);
@@ -1367,7 +1376,6 @@
           elapsed >= T_LABEL_START && elapsed < T_LABEL_END ? 1 : 0
         );
       } else {
-        /* 01:17 - 01:25: শালবন বিহার টু কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ (সাদা এ্যারো ও ৩ডি আইসোমেট্রিক) */
         clearAllOverlays();
         setMapLabelOpacity(0);
         setShalbanRiseFactor(1);
@@ -1383,7 +1391,7 @@
         const bearingToMosque = Math.sin(flyT * Math.PI) * 18;
 
         whiteArrowMarker.setLngLat([curLng, curLat]);
-        setMosqueRiseFactor(easeOutCubic(Math.min(1, flyT * 1.4)));
+        setMosqueRiseFactor(easeOutCubic(Math.min(1, flyT * 1.35)));
         setMosqueLabelOpacity(flyT > 0.35 ? Math.min(1, (flyT - 0.35) / 0.3) : 0);
 
         const rotPhase = ((elapsed - T_MOSQUE_FLY_START) % 8000) / 8000;
