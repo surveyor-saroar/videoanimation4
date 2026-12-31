@@ -413,65 +413,6 @@
       image-rendering: -webkit-optimize-contrast;
     }
 
-    /* অটোমেটিক Google Maps Street View স্টেজ (01:17 - 01:37, ১২:১৬ ওয়ার্ক এরিয়ায়) */
-    #streetViewStage {
-      position: absolute;
-      inset: 0;
-      z-index: 68;
-      opacity: 0;
-      pointer-events: none;
-      background: rgba(7, 10, 18, 0.88);
-      transition: opacity 0.35s ease-in-out;
-      display: flex;
-      flex-direction: column;
-      padding: 12px;
-      gap: 8px;
-      perspective: 1100px;
-    }
-    #streetViewStage.active {
-      opacity: 1;
-    }
-    .sv-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: rgba(27, 34, 44, 0.92);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      font-size: 13px;
-      font-weight: 700;
-      color: #fde047;
-    }
-    .sv-embed-wrap {
-      position: relative;
-      flex: 1;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid rgba(250, 204, 21, 0.72);
-      background: #0f172a;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    }
-    #autoStreetViewFrame {
-      width: 118%;
-      height: 100%;
-      margin-left: -9%;
-      border: 0;
-      display: block;
-      transform-origin: center center;
-      will-change: transform;
-    }
-    .sv-bottom-bar {
-      padding: 7px 14px;
-      border-radius: 10px;
-      background: rgba(27, 34, 44, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
     /* কন্ট্রোল কার্ড: সর্বদা ১২:১৬ ওয়ার্ক এরিয়ার বাইরে */
     .side-left {
       position: fixed;
@@ -698,24 +639,6 @@
         </div>
       </div>
     </div>
-
-    <!-- অটোমেটিক Google Maps Street View (01:17 - 01:37, 20 সেকেন্ড) -->
-    <div id="streetViewStage">
-      <div class="sv-top-bar">
-        <span>Google Street View • শালবন বিহার</span>
-        <span id="svCountdown">20s</span>
-      </div>
-      <div class="sv-embed-wrap">
-        <iframe
-          id="autoStreetViewFrame"
-          src="about:blank"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-        ></iframe>
-      </div>
-      <div class="sv-bottom-bar" id="svDirectionLabel">ডানে–বামে শালবন বিহার ঘুরে দেখাচ্ছে</div>
-    </div>
   </div>
 
   <div class="side-left">
@@ -737,10 +660,8 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="./streetview.js"></script>
   <script>
-    const GOOGLE_STREET_VIEW_EMBED_URL =
-      'https://www.google.com/maps/embed?pb=!4v1798706649874!6m8!1m7!1s1l82O6Ue1lFirjT21xRq2g!2m2!1d23.42616996621029!2d91.13697137040874!3f78.19913991425013!4f0.300153678715958!5f1.8072947151053902';
-
     const BANGLADESH_CENTER = [90.3563, 23.685];
     const BANGLADESH_ZOOM = 6.4;
 
@@ -822,6 +743,11 @@
       features.push(makeRectPolygon(-9, -3, 9, 9, 26.5, stupaCol, 0));
       features.push(makeRectPolygon(-5.5, 0.5, 5.5, 5.5, 29.8, darkBrick, 0));
       return { type: 'FeatureCollection', features };
+    }
+
+    const workAreaEl = document.getElementById('workArea');
+    if (window.ShalbanStreetView) {
+      window.ShalbanStreetView.mount(workAreaEl);
     }
 
     const map = new maplibregl.Map({
@@ -954,34 +880,12 @@
     const scene5Stage = document.getElementById('scene5Stage');
     const scene5LeftLabel = document.getElementById('scene5LeftLabel');
     const scene5RightText = document.getElementById('scene5RightText');
-    const streetViewStage = document.getElementById('streetViewStage');
-    const autoStreetViewFrame = document.getElementById('autoStreetViewFrame');
-    const svCountdown = document.getElementById('svCountdown');
-    const svDirectionLabel = document.getElementById('svDirectionLabel');
 
     const statusText = document.getElementById('statusText');
     const timeDisplay = document.getElementById('timeDisplay');
 
     let rafId = null, isRunning = false, sequenceStartPerf = 0, pausedElapsedMs = 0;
     let lastFlyCycle = -1, scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false, scene5SwapStarted = false;
-    let svIframeActive = false;
-
-    function setStreetViewActive(active) {
-      if (active) {
-        if (!svIframeActive) {
-          svIframeActive = true;
-          autoStreetViewFrame.src = GOOGLE_STREET_VIEW_EMBED_URL;
-        }
-        streetViewStage.classList.add('active');
-      } else {
-        streetViewStage.classList.remove('active');
-        autoStreetViewFrame.style.transform = 'translate3d(0, 0, 0) rotateY(0deg)';
-        if (svIframeActive) {
-          svIframeActive = false;
-          autoStreetViewFrame.src = 'about:blank';
-        }
-      }
-    }
 
     function formatTime(ms) {
       const s = Math.min(97, Math.floor(ms / 1000));
@@ -1016,7 +920,7 @@
       scene5Stage.classList.remove('active', 'pull-pair-2s', 'pair-ready', 'right-label-swift', 'shrink-smooth', 'shrink-hold');
       scene5LeftLabel.textContent = 'রানী ময়নামতি';
       scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
-      setStreetViewActive(false);
+      if (window.ShalbanStreetView) window.ShalbanStreetView.hide();
     }
 
     function triggerLiftAndEqualGrid() {
@@ -1118,21 +1022,9 @@
         }
         setMapLabelOpacity(elapsed >= T_LABEL_START && elapsed < T_LABEL_END ? 1 : 0);
       } else {
-        /* 01:17 - 01:37 (20s): Street View ও ডানে-বামে সুইপ */
         const svElapsed = elapsed - T_SV_START;
         const svT = Math.min(1, svElapsed / SV_DURATION_MS);
-        const remSec = Math.max(0, Math.ceil((SV_DURATION_MS - svElapsed) / 1000));
-        svCountdown.textContent = `${remSec}s`;
-
         const sweepLR = Math.sin(svT * Math.PI * 4);
-        const txPct = sweepLR * 6.5;
-        const rotYDeg = sweepLR * 6;
-        autoStreetViewFrame.style.transform = `translate3d(${txPct}%, 0, 0) rotateY(${rotYDeg}deg) scale(1.04)`;
-
-        svDirectionLabel.textContent = sweepLR >= 0
-          ? 'ডানে ঘুরছে — শালবন বিহার Street View'
-          : 'বামে ঘুরছে — শালবন বিহার Street View';
-
         map.jumpTo({
           center: [SHALBAN_COORDS[0] + sweepLR * 0.0005, SHALBAN_COORDS[1]],
           zoom: SHALBAN_ZOOM,
@@ -1206,7 +1098,7 @@
         scene2Stage.classList.remove('active');
         scene4Stage.classList.remove('active');
         scene5Stage.classList.remove('active');
-        setStreetViewActive(false);
+        if (window.ShalbanStreetView) window.ShalbanStreetView.hide();
         scene3Stage.classList.add('active');
 
         const s3Elapsed = Math.max(0, elapsed - T_SCENE3_START);
@@ -1240,7 +1132,7 @@
         scene2Stage.classList.remove('active');
         scene3Stage.classList.remove('active');
         scene5Stage.classList.remove('active');
-        setStreetViewActive(false);
+        if (window.ShalbanStreetView) window.ShalbanStreetView.hide();
         scene4Stage.classList.add('active');
 
         const s4Elapsed = Math.max(0, elapsed - T_SCENE4_START);
@@ -1272,7 +1164,7 @@
         scene2Stage.classList.remove('active');
         scene3Stage.classList.remove('active');
         scene4Stage.classList.remove('active');
-        setStreetViewActive(false);
+        if (window.ShalbanStreetView) window.ShalbanStreetView.hide();
         scene5Stage.classList.add('active');
 
         const s5Elapsed = Math.max(0, elapsed - T_SCENE5_START);
@@ -1320,13 +1212,15 @@
           statusText.textContent = 'সিন-৫: শ্রিঙ্ক হোল্ড';
         }
       } else {
-        /* 01:17 - 01:37: অটোমেটিক Street View চালু */
         scene1Stage.classList.remove('active');
         scene2Stage.classList.remove('active');
         scene3Stage.classList.remove('active');
         scene4Stage.classList.remove('active');
         scene5Stage.classList.remove('active');
-        setStreetViewActive(true);
+        if (window.ShalbanStreetView) {
+          window.ShalbanStreetView.show();
+          window.ShalbanStreetView.update(elapsed - T_SV_START, SV_DURATION_MS);
+        }
         statusText.textContent = 'Street View ট্যুর (২০ সে.)';
       }
 
