@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ময়নামতি, শালবন বিহার ও কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ - ৩ডি আইসোমেট্রিক</title>
+  <title>ময়নামতি, শালবন বিহার, শহিদ মিনার ও জামে মসজিদ - ৩ডি আইসোমেট্রিক</title>
 
   <!-- Baloo Da 2 + Oswald Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -570,13 +570,11 @@
     .ctrl-btn { min-width: 168px; padding: 11px 17px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(27, 34, 44, 0.92); color: #f8fafc; font-family: 'Baloo Da 2', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
     .time-btn { min-width: 190px; padding: 13px 20px; cursor: default; background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 16px; font-weight: 800; }
 
-    .ref-arrow-wrapper { position: relative; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-    .ref-arrow-pulse-ring { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.38); animation: refArrowPulse 1.35s ease-out infinite; }
-    @keyframes refArrowPulse { 0% { transform: scale(0.95); opacity: 0.9; } 100% { transform: scale(2.35); opacity: 0; } }
-    .ref-arrow-circle { position: relative; width: 32px; height: 32px; border-radius: 50%; background: #ffffff; border: 2.5px solid #9333ea; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; z-index: 2; }
-    .ref-arrow-icon { width: 18px; height: 18px; display: block; }
-
-    /* শালবন বিহার টু কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ সাদা এ্যারো মার্কার */
+    /* একমাত্র সাদা এ্যারো মার্কার */
+    @keyframes whiteArrowPulse {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      100% { transform: scale(2.35); opacity: 0; }
+    }
     .white-arrow-marker {
       position: relative;
       width: 48px;
@@ -585,23 +583,20 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
     }
-    .white-arrow-marker.show { opacity: 1; }
     .white-arrow-pulse {
       position: absolute;
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.32);
-      animation: refArrowPulse 1.2s ease-out infinite;
+      background: rgba(255, 255, 255, 0.36);
+      animation: whiteArrowPulse 1.25s ease-out infinite;
     }
     .white-arrow-svg {
       position: relative;
       width: 28px;
       height: 28px;
-      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.78));
       z-index: 2;
     }
   </style>
@@ -748,7 +743,8 @@
       <button id="jumpScene3Btn" class="jump-btn" type="button">▶ সিন-৩</button>
       <button id="jumpScene4Btn" class="jump-btn" type="button">▶ সিন-৪</button>
       <button id="jumpScene5Btn" class="jump-btn" type="button">▶ সিন-৫</button>
-      <button id="jumpMosqueBtn" class="jump-btn" type="button">🕌 মসজিদ</button>
+      <button id="jumpShaheedBtn" class="jump-btn" type="button">শহিদ মিনার</button>
+      <button id="jumpMasjidBtn" class="jump-btn" type="button">জামে মসজিদ</button>
       <button id="toggleDropModeBtn" class="jump-btn" type="button">🖱 ড্রপ-মোড</button>
     </div>
     <div class="media-tray" title="ছবি টেনে গ্রিড ফ্রেমের ওপর ছাড়ুন">
@@ -762,7 +758,7 @@
   <div class="side-right">
     <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
     <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 01:25</span>
+      <span id="timeDisplay">00:00 / 01:40</span>
     </button>
   </div>
 
@@ -782,15 +778,25 @@
       (SW[1] + SE[1] + NW[1] + NE[1]) / 4
     ];
 
-    /* কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ [lng, lat] ও রেফারেন্স আইসোমেট্রিক ছবি */
-    const MOSQUE_COORDS = [91.13406380246296, 23.417866064458277];
-    const MOSQUE_REF_IMAGE_SRC = 'central_jame_masjid_transparent.jpg';
-    const MOSQUE_HALF_SPAN_M = 78; /* রেফারেন্স ছবির বর্গাকার আইসোমেট্রিক কভারেজ (মিটার) */
+    /* কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় শহিদ মিনার [lng, lat] */
+    const SHAHEED_COORDS = [91.13233816863972, 23.416940256611813];
+    const SHAHEED_IMG_SRC = 'shaheedminer.png';
+
+    /* কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় জামে মসজিদ [lng, lat] */
+    const MASJID_COORDS = [91.13403957068452, 23.417836579902186];
+    const MASJID_IMG_SRC = 'masjid.png';
+
+    const TWO_LOC_CENTER = [
+      (SHAHEED_COORDS[0] + MASJID_COORDS[0]) / 2,
+      (SHAHEED_COORDS[1] + MASJID_COORDS[1]) / 2
+    ];
 
     const SHALBAN_ZOOM = 16.4;
-    const MOSQUE_ZOOM = 17.3;
+    const TWO_LOC_ZOOM = 16.1;
+    const FOCUS_ZOOM = 17.5;
     const MODEL_HEIGHT_MULT = 1.25;
     const MAP_REFY_INTERVAL_MS = 10000;
+    const ISO_HALF_SPAN_M = 68;
 
     const T_RISE_START        = 3000;
     const T_RISE_END          = 4000;
@@ -810,9 +816,10 @@
     const T_SCENE4_END        = 61000;
     const T_SCENE5_START      = 61500;
     const T_SCENE5_END        = 76500;
-    const T_MOSQUE_FLY_START  = 77000;
-    const T_MOSQUE_FLY_END    = 80500;
-    const TOTAL_DURATION_MS   = 85000;
+    const T_DROP_OVERVIEW     = 77000;  /* 01:17: ম্যাপ হালকা নিচে ড্রপ করে ২ লোকেশন দেখাবে */
+    const T_SHAHEED_START     = 80000;  /* 01:20 - 01:30 (10s): শহিদ মিনার */
+    const T_MASJID_START      = 90000;  /* 01:30 - 01:40 (10s): জামে মসজিদ */
+    const TOTAL_DURATION_MS   = 100000; /* মোট 01:40 */
 
     function uvToLngLat(u, v) {
       const lng =
@@ -893,11 +900,10 @@
       return { type: 'FeatureCollection', features };
     }
 
-    function getMosqueQuadCoordinates() {
-      const [lng, lat] = MOSQUE_COORDS;
-      const dLng = MOSQUE_HALF_SPAN_M / (111320 * Math.cos(lat * Math.PI / 180));
-      const dLat = MOSQUE_HALF_SPAN_M / 110574;
-      /* MapLibre image source: [top-left, top-right, bottom-right, bottom-left] */
+    function getQuadCoords(center, halfSpanM) {
+      const [lng, lat] = center;
+      const dLng = halfSpanM / (111320 * Math.cos(lat * Math.PI / 180));
+      const dLat = halfSpanM / 110574;
       return [
         [lng - dLng, lat + dLat],
         [lng + dLng, lat + dLat],
@@ -906,7 +912,7 @@
       ];
     }
 
-    function loadTransparentMosqueCanvas(src, onReady, onError) {
+    function loadTransparentIsoImage(src, onReady, onError) {
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
@@ -915,24 +921,22 @@
         canvas.height = img.naturalHeight || img.height;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0);
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imageData.data;
-
-        /* রেফারেন্স ছবির কালো ব্যাকগ্রাউন্ডকে স্মুথ আলফা-মাস্কে রূপান্তর */
-        for (let i = 0; i < data.length; i += 4) {
-          const r = data[i];
-          const g = data[i + 1];
-          const b = data[i + 2];
-          const maxC = Math.max(r, g, b);
-          if (maxC < 26) {
-            data[i + 3] = 0;
-          } else if (maxC < 65) {
-            const alphaFactor = (maxC - 26) / (65 - 26);
-            data[i + 3] = Math.round(data[i + 3] * alphaFactor);
+        try {
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imageData.data;
+          for (let i = 0; i < data.length; i += 4) {
+            const maxC = Math.max(data[i], data[i + 1], data[i + 2]);
+            if (maxC < 26) {
+              data[i + 3] = 0;
+            } else if (maxC < 65) {
+              data[i + 3] = Math.round(data[i + 3] * ((maxC - 26) / 39));
+            }
           }
+          ctx.putImageData(imageData, 0, 0);
+          onReady(canvas.toDataURL('image/png'));
+        } catch (_) {
+          onReady(src);
         }
-        ctx.putImageData(imageData, 0, 0);
-        onReady(canvas.toDataURL('image/png'));
       };
       img.onerror = onError;
       img.src = src;
@@ -955,12 +959,7 @@
       interactive: false, renderWorldCopies: false, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), attributionControl: false
     });
 
-    const refArrowWrapper = document.createElement('div');
-    refArrowWrapper.className = 'ref-arrow-wrapper';
-    refArrowWrapper.innerHTML = `<div class="ref-arrow-pulse-ring"></div><div class="ref-arrow-circle"><svg class="ref-arrow-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2L19.5 20.5L12 16.5L4.5 20.5L12 2Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" stroke-linejoin="round"/></svg></div>`;
-    new maplibregl.Marker({ element: refArrowWrapper, anchor: 'center' }).setLngLat(SHALBAN_COORDS).addTo(map);
-
-    /* শালবন বিহার টু কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ সাদা এ্যারো মার্কার */
+    /* শুধুমাত্র একটি সাদা এ্যারো মার্কার (অতিরিক্ত কোনো এ্যারো নেই) */
     const whiteArrowEl = document.createElement('div');
     whiteArrowEl.className = 'white-arrow-marker';
     whiteArrowEl.innerHTML = `<div class="white-arrow-pulse"></div><svg class="white-arrow-svg" viewBox="0 0 24 24" fill="none"><path d="M12 2L20 21L12 16.5L4 21L12 2Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
@@ -988,26 +987,31 @@
     }
 
     let labelLayerReady = false;
-    let mosqueLabelReady = false;
+    let shaheedLabelReady = false;
+    let masjidLabelReady = false;
     let modelLayerReady = false;
-    let mosqueImageReady = false;
+    let shaheedImgReady = false;
+    let masjidImgReady = false;
     let routeLayerReady = false;
     let lastRiseFactor = -1;
-    let lastMosqueOpacity = -1;
+    let lastShaheedOpacity = -1;
+    let lastMasjidOpacity = -1;
 
     function setMapLabelOpacity(opacity) {
       if (!labelLayerReady || !map.getLayer('shalban-flat-label')) return;
       map.setPaintProperty('shalban-flat-label', 'icon-opacity', opacity);
     }
-
-    function setMosqueLabelOpacity(opacity) {
-      if (!mosqueLabelReady || !map.getLayer('mosque-flat-label')) return;
-      map.setPaintProperty('mosque-flat-label', 'icon-opacity', opacity);
+    function setShaheedLabelOpacity(opacity) {
+      if (!shaheedLabelReady || !map.getLayer('shaheed-flat-label')) return;
+      map.setPaintProperty('shaheed-flat-label', 'icon-opacity', opacity);
     }
-
+    function setMasjidLabelOpacity(opacity) {
+      if (!masjidLabelReady || !map.getLayer('masjid-flat-label')) return;
+      map.setPaintProperty('masjid-flat-label', 'icon-opacity', opacity);
+    }
     function setRouteOpacity(opacity) {
-      if (!routeLayerReady || !map.getLayer('shalban-to-mosque-line')) return;
-      map.setPaintProperty('shalban-to-mosque-line', 'line-opacity', opacity);
+      if (!routeLayerReady || !map.getLayer('route-line')) return;
+      map.setPaintProperty('route-line', 'line-opacity', opacity);
     }
 
     function setShalbanRiseFactor(factor) {
@@ -1018,12 +1022,20 @@
       map.setPaintProperty('shalban-iso-3d', 'fill-extrusion-opacity', Math.min(1, factor * 1.4));
     }
 
-    function setMosqueRiseFactor(factor) {
-      if (!mosqueImageReady || !map.getLayer('mosque-iso-layer')) return;
-      const clamped = Math.max(0, Math.min(1, factor));
-      if (Math.abs(clamped - lastMosqueOpacity) < 0.005) return;
-      lastMosqueOpacity = clamped;
-      map.setPaintProperty('mosque-iso-layer', 'raster-opacity', clamped);
+    function setShaheedOpacity(opacity) {
+      if (!shaheedImgReady || !map.getLayer('shaheed-iso-layer')) return;
+      const clamped = Math.max(0, Math.min(1, opacity));
+      if (Math.abs(clamped - lastShaheedOpacity) < 0.005) return;
+      lastShaheedOpacity = clamped;
+      map.setPaintProperty('shaheed-iso-layer', 'raster-opacity', clamped);
+    }
+
+    function setMasjidOpacity(opacity) {
+      if (!masjidImgReady || !map.getLayer('masjid-iso-layer')) return;
+      const clamped = Math.max(0, Math.min(1, opacity));
+      if (Math.abs(clamped - lastMasjidOpacity) < 0.005) return;
+      lastMasjidOpacity = clamped;
+      map.setPaintProperty('masjid-iso-layer', 'raster-opacity', clamped);
     }
 
     map.on('load', async () => {
@@ -1059,65 +1071,94 @@
       });
       modelLayerReady = true;
 
-      /* কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ: রেফারেন্স ছবির আইসোমেট্রিক ৩ডি ওভারলে */
-      loadTransparentMosqueCanvas(
-        MOSQUE_REF_IMAGE_SRC,
-        (cleanDataUrl) => {
-          if (map.getSource('mosque-iso-src')) return;
-          map.addSource('mosque-iso-src', {
+      /* শহিদ মিনার ৩ডি আইসোমেট্রিক ছবি (shaheedminer.png) */
+      loadTransparentIsoImage(
+        SHAHEED_IMG_SRC,
+        (url) => {
+          if (map.getSource('shaheed-iso-src')) return;
+          map.addSource('shaheed-iso-src', {
             type: 'image',
-            url: cleanDataUrl,
-            coordinates: getMosqueQuadCoordinates()
+            url,
+            coordinates: getQuadCoords(SHAHEED_COORDS, ISO_HALF_SPAN_M)
           });
           map.addLayer({
-            id: 'mosque-iso-layer',
+            id: 'shaheed-iso-layer',
             type: 'raster',
-            source: 'mosque-iso-src',
-            paint: {
-              'raster-opacity': 0,
-              'raster-fade-duration': 0
-            }
+            source: 'shaheed-iso-src',
+            paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 }
           });
-          mosqueImageReady = true;
+          shaheedImgReady = true;
         },
         () => {
-          if (map.getSource('mosque-iso-src')) return;
-          map.addSource('mosque-iso-src', {
+          if (map.getSource('shaheed-iso-src')) return;
+          map.addSource('shaheed-iso-src', {
             type: 'image',
-            url: MOSQUE_REF_IMAGE_SRC,
-            coordinates: getMosqueQuadCoordinates()
+            url: SHAHEED_IMG_SRC,
+            coordinates: getQuadCoords(SHAHEED_COORDS, ISO_HALF_SPAN_M)
           });
           map.addLayer({
-            id: 'mosque-iso-layer',
+            id: 'shaheed-iso-layer',
             type: 'raster',
-            source: 'mosque-iso-src',
-            paint: {
-              'raster-opacity': 0,
-              'raster-fade-duration': 0
-            }
+            source: 'shaheed-iso-src',
+            paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 }
           });
-          mosqueImageReady = true;
+          shaheedImgReady = true;
         }
       );
 
-      /* শালবন বিহার -> মসজিদ সাদা ড্যাশড রুট লাইন */
-      map.addSource('shalban-to-mosque-src', {
+      /* কেন্দ্রীয় জামে মসজিদ ৩ডি আইসোমেট্রিক ছবি (masjid.png) */
+      loadTransparentIsoImage(
+        MASJID_IMG_SRC,
+        (url) => {
+          if (map.getSource('masjid-iso-src')) return;
+          map.addSource('masjid-iso-src', {
+            type: 'image',
+            url,
+            coordinates: getQuadCoords(MASJID_COORDS, ISO_HALF_SPAN_M)
+          });
+          map.addLayer({
+            id: 'masjid-iso-layer',
+            type: 'raster',
+            source: 'masjid-iso-src',
+            paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 }
+          });
+          masjidImgReady = true;
+        },
+        () => {
+          if (map.getSource('masjid-iso-src')) return;
+          map.addSource('masjid-iso-src', {
+            type: 'image',
+            url: MASJID_IMG_SRC,
+            coordinates: getQuadCoords(MASJID_COORDS, ISO_HALF_SPAN_M)
+          });
+          map.addLayer({
+            id: 'masjid-iso-layer',
+            type: 'raster',
+            source: 'masjid-iso-src',
+            paint: { 'raster-opacity': 0, 'raster-fade-duration': 0 }
+          });
+          masjidImgReady = true;
+        }
+      );
+
+      /* শালবন বিহার -> শহিদ মিনার -> জামে মসজিদ সাদা ড্যাশড রুট লাইন */
+      map.addSource('route-src', {
         type: 'geojson',
         data: {
           type: 'Feature',
           geometry: {
             type: 'LineString',
-            coordinates: [SHALBAN_COORDS, MOSQUE_COORDS]
+            coordinates: [SHALBAN_COORDS, SHAHEED_COORDS, MASJID_COORDS]
           }
         }
       });
       map.addLayer({
-        id: 'shalban-to-mosque-line',
+        id: 'route-line',
         type: 'line',
-        source: 'shalban-to-mosque-src',
+        source: 'route-src',
         paint: {
           'line-color': '#ffffff',
-          'line-width': 3.5,
+          'line-width': 3,
           'line-dasharray': [2.5, 2],
           'line-opacity': 0
         }
@@ -1140,18 +1181,32 @@
         labelLayerReady = true;
       });
 
-      createFlatDotAndTextImage('কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ', (imageData, dpr) => {
-        if (!map.hasImage('mosque-text-img')) map.addImage('mosque-text-img', imageData, { pixelRatio: dpr });
-        map.addSource('mosque-label-src', {
+      createFlatDotAndTextImage('কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় শহিদ মিনার', (imageData, dpr) => {
+        if (!map.hasImage('shaheed-text-img')) map.addImage('shaheed-text-img', imageData, { pixelRatio: dpr });
+        map.addSource('shaheed-label-src', {
           type: 'geojson',
-          data: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [MOSQUE_COORDS[0] + 0.00045, MOSQUE_COORDS[1]] } }] }
+          data: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [SHAHEED_COORDS[0] + 0.00045, SHAHEED_COORDS[1]] } }] }
         });
         map.addLayer({
-          id: 'mosque-flat-label', type: 'symbol', source: 'mosque-label-src',
-          layout: { 'icon-image': 'mosque-text-img', 'icon-anchor': 'left', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-pitch-alignment': 'map', 'icon-rotation-alignment': 'map' },
+          id: 'shaheed-flat-label', type: 'symbol', source: 'shaheed-label-src',
+          layout: { 'icon-image': 'shaheed-text-img', 'icon-anchor': 'left', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-pitch-alignment': 'map', 'icon-rotation-alignment': 'map' },
           paint: { 'icon-opacity': 0 }
         });
-        mosqueLabelReady = true;
+        shaheedLabelReady = true;
+      });
+
+      createFlatDotAndTextImage('কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় জামে মসজিদ', (imageData, dpr) => {
+        if (!map.hasImage('masjid-text-img')) map.addImage('masjid-text-img', imageData, { pixelRatio: dpr });
+        map.addSource('masjid-label-src', {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [MASJID_COORDS[0] + 0.00045, MASJID_COORDS[1]] } }] }
+        });
+        map.addLayer({
+          id: 'masjid-flat-label', type: 'symbol', source: 'masjid-label-src',
+          layout: { 'icon-image': 'masjid-text-img', 'icon-anchor': 'left', 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-pitch-alignment': 'map', 'icon-rotation-alignment': 'map' },
+          paint: { 'icon-opacity': 0 }
+        });
+        masjidLabelReady = true;
       });
 
       startSequence(0);
@@ -1182,7 +1237,8 @@
     const jumpScene3Btn = document.getElementById('jumpScene3Btn');
     const jumpScene4Btn = document.getElementById('jumpScene4Btn');
     const jumpScene5Btn = document.getElementById('jumpScene5Btn');
-    const jumpMosqueBtn = document.getElementById('jumpMosqueBtn');
+    const jumpShaheedBtn = document.getElementById('jumpShaheedBtn');
+    const jumpMasjidBtn = document.getElementById('jumpMasjidBtn');
     const toggleDropModeBtn = document.getElementById('toggleDropModeBtn');
     const timeDisplay = document.getElementById('timeDisplay');
 
@@ -1190,7 +1246,6 @@
     let lastFlyCycle = -1, dropMode = false, draggedImageSrc = null;
     let scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false, scene5SwapStarted = false;
 
-    /* মাউস পয়েন্টারের মাধ্যমে ছবি গ্রিড ফ্রেমে সংযুক্ত করা */
     document.querySelectorAll('.tray-thumb').forEach((thumb) => {
       thumb.addEventListener('dragstart', (e) => {
         draggedImageSrc = thumb.dataset.src;
@@ -1237,10 +1292,10 @@
     });
 
     function formatTime(ms) {
-      const s = Math.min(85, Math.floor(ms / 1000));
+      const s = Math.min(100, Math.floor(ms / 1000));
       const m = Math.floor(s / 60);
       const rem = s % 60;
-      return `0${m}:${String(rem).padStart(2, '0')} / 01:25`;
+      return `0${m}:${String(rem).padStart(2, '0')} / 01:40`;
     }
     function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
     function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
@@ -1288,14 +1343,16 @@
       clearAllOverlays();
       flashEl.classList.remove('flash');
       motionTilesEl.classList.remove('active');
-      whiteArrowEl.classList.remove('show');
       setMapLabelOpacity(0);
-      setMosqueLabelOpacity(0);
+      setShaheedLabelOpacity(0);
+      setMasjidLabelOpacity(0);
       setRouteOpacity(0);
       lastRiseFactor = -1;
-      lastMosqueOpacity = -1;
+      lastShaheedOpacity = -1;
+      lastMasjidOpacity = -1;
       setShalbanRiseFactor(startAtMs >= T_RISE_END ? 1 : 0);
-      setMosqueRiseFactor(startAtMs >= T_MOSQUE_FLY_START ? 1 : 0);
+      setShaheedOpacity(startAtMs >= T_DROP_OVERVIEW ? 1 : 0);
+      setMasjidOpacity(startAtMs >= T_DROP_OVERVIEW ? 1 : 0);
       timeDisplay.textContent = formatTime(startAtMs);
       map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
       rafId = requestAnimationFrame(tick);
@@ -1325,11 +1382,14 @@
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      if (elapsed < T_MOSQUE_FLY_START) {
-        whiteArrowEl.classList.remove('show');
-        setMosqueLabelOpacity(0);
+      if (elapsed < T_DROP_OVERVIEW) {
+        /* 00:00 - 01:17: শালবন বিহার ও ১৮০° রিপিট রোটেশন */
+        whiteArrowMarker.setLngLat(SHALBAN_COORDS);
+        setShaheedOpacity(0);
+        setMasjidOpacity(0);
+        setShaheedLabelOpacity(0);
+        setMasjidLabelOpacity(0);
         setRouteOpacity(0);
-        setMosqueRiseFactor(0);
 
         const flyCycle = Math.floor(elapsed / MAP_REFY_INTERVAL_MS);
         const cycleOffset = elapsed % MAP_REFY_INTERVAL_MS;
@@ -1360,61 +1420,115 @@
           setShalbanRiseFactor(1);
         }
 
-        if (elapsed >= 2200 && elapsed < T_MOSQUE_FLY_START) {
-          const rotPhase = (elapsed % 8000) / 8000;
-          const repeatBearing = Math.sin(rotPhase * Math.PI * 2) * 25;
+        if (elapsed >= 2200 && elapsed < T_DROP_OVERVIEW) {
+          /* ১৮০° রোটেশনে ঘূর্ণন ও রিপিট (-90° থেকে +90° পর্যন্ত স্মুথ রিপিট) */
+          const rotPhase = (elapsed % 12000) / 12000;
+          const rotate180 = Math.sin(rotPhase * Math.PI * 2) * 90;
           const pitchPhase = (elapsed % 14000) / 14000;
           map.jumpTo({
             center: SHALBAN_COORDS,
             zoom: SHALBAN_ZOOM,
-            bearing: repeatBearing,
-            pitch: 56 + easeInOutSine(Math.sin(Math.PI * pitchPhase)) * 6
+            bearing: rotate180,
+            pitch: 54 + easeInOutSine(Math.sin(Math.PI * pitchPhase)) * 8
           });
         }
 
         setMapLabelOpacity(
           elapsed >= T_LABEL_START && elapsed < T_LABEL_END ? 1 : 0
         );
-      } else {
+      } else if (elapsed < T_SHAHEED_START) {
+        /* 01:17 - 01:20: ম্যাপ হালকা নিচে ড্রপ করে দুটি লোকেশন একসাথে দেখাবে */
         clearAllOverlays();
         setMapLabelOpacity(0);
         setShalbanRiseFactor(1);
         setRouteOpacity(0.9);
-        whiteArrowEl.classList.add('show');
 
-        const flyT = Math.min(1, (elapsed - T_MOSQUE_FLY_START) / (T_MOSQUE_FLY_END - T_MOSQUE_FLY_START));
-        const eased = easeInOutSine(flyT);
+        const t = (elapsed - T_DROP_OVERVIEW) / (T_SHAHEED_START - T_DROP_OVERVIEW);
+        const eased = easeInOutSine(Math.min(1, t));
 
-        const curLng = lerp(SHALBAN_COORDS[0], MOSQUE_COORDS[0], eased);
-        const curLat = lerp(SHALBAN_COORDS[1], MOSQUE_COORDS[1], eased);
-        const curZoom = lerp(SHALBAN_ZOOM - 0.8, MOSQUE_ZOOM, eased);
-        const bearingToMosque = Math.sin(flyT * Math.PI) * 18;
+        setShaheedOpacity(Math.min(1, eased * 1.4));
+        setMasjidOpacity(Math.min(1, eased * 1.4));
+        setShaheedLabelOpacity(eased);
+        setMasjidLabelOpacity(eased);
 
+        const curLng = lerp(SHALBAN_COORDS[0], TWO_LOC_CENTER[0], eased);
+        const curLat = lerp(SHALBAN_COORDS[1], TWO_LOC_CENTER[1], eased);
+        const curZoom = lerp(SHALBAN_ZOOM, TWO_LOC_ZOOM, eased);
         whiteArrowMarker.setLngLat([curLng, curLat]);
-        setMosqueRiseFactor(easeOutCubic(Math.min(1, flyT * 1.35)));
-        setMosqueLabelOpacity(flyT > 0.35 ? Math.min(1, (flyT - 0.35) / 0.3) : 0);
 
-        const rotPhase = ((elapsed - T_MOSQUE_FLY_START) % 8000) / 8000;
         map.jumpTo({
           center: [curLng, curLat],
           zoom: curZoom,
-          bearing: elapsed < T_MOSQUE_FLY_END ? bearingToMosque : Math.sin(rotPhase * Math.PI * 2) * 20,
+          bearing: lerp(0, 12, eased),
+          pitch: lerp(56, 48, eased)
+        });
+        statusText.textContent = 'দুটি লোকেশন: শহিদ মিনার ও জামে মসজিদ';
+      } else if (elapsed < T_MASJID_START) {
+        /* 01:20 - 01:30 (10 সেকেন্ড): কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় শহিদ মিনার */
+        clearAllOverlays();
+        setMapLabelOpacity(0);
+        setRouteOpacity(0.9);
+        setShaheedOpacity(1);
+        setMasjidOpacity(0.92);
+        setShaheedLabelOpacity(1);
+        setMasjidLabelOpacity(0.35);
+
+        const localMs = elapsed - T_SHAHEED_START;
+        const moveT = Math.min(1, localMs / 1800);
+        const easedMove = easeInOutSine(moveT);
+
+        const curLng = lerp(TWO_LOC_CENTER[0], SHAHEED_COORDS[0], easedMove);
+        const curLat = lerp(TWO_LOC_CENTER[1], SHAHEED_COORDS[1], easedMove);
+        const curZoom = lerp(TWO_LOC_ZOOM, FOCUS_ZOOM, easedMove);
+        whiteArrowMarker.setLngLat([curLng, curLat]);
+
+        const rotPhase = (localMs % 10000) / 10000;
+        map.jumpTo({
+          center: [curLng, curLat],
+          zoom: curZoom,
+          bearing: Math.sin(rotPhase * Math.PI * 2) * 28,
           pitch: 58
         });
+        statusText.textContent = 'কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় শহিদ মিনার (১০ সে.)';
+      } else {
+        /* 01:30 - 01:40 (10 সেকেন্ড): কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় জামে মসজিদ */
+        clearAllOverlays();
+        setMapLabelOpacity(0);
+        setRouteOpacity(0.9);
+        setShaheedOpacity(0.92);
+        setMasjidOpacity(1);
+        setShaheedLabelOpacity(0.35);
+        setMasjidLabelOpacity(1);
 
-        statusText.textContent = 'কুমিল্লা ইউনিভার্সিটি সেন্ট্রাল মসজিদ';
+        const localMs = elapsed - T_MASJID_START;
+        const moveT = Math.min(1, localMs / 1800);
+        const easedMove = easeInOutSine(moveT);
+
+        const curLng = lerp(SHAHEED_COORDS[0], MASJID_COORDS[0], easedMove);
+        const curLat = lerp(SHAHEED_COORDS[1], MASJID_COORDS[1], easedMove);
+        const curZoom = lerp(FOCUS_ZOOM - 0.5, FOCUS_ZOOM, easedMove);
+        whiteArrowMarker.setLngLat([curLng, curLat]);
+
+        const rotPhase = (localMs % 10000) / 10000;
+        map.jumpTo({
+          center: [curLng, curLat],
+          zoom: curZoom,
+          bearing: Math.sin(rotPhase * Math.PI * 2) * 28,
+          pitch: 58
+        });
+        statusText.textContent = 'কুমিল্লা বিশ্ববিদ্যালয় কেন্দ্রীয় জামে মসজিদ (১০ সে.)';
       }
 
       const isTransition1 = elapsed >= T_SHRINK_HOLD_END && elapsed < T_TRANS1_END;
       const isTransition2 = elapsed >= T_SCENE2_END - 500 && elapsed < T_SCENE3_START;
       const isTransition3 = elapsed >= T_SCENE3_END - 400 && elapsed < T_SCENE4_START;
       const isTransition4 = elapsed >= T_SCENE4_END - 400 && elapsed < T_SCENE5_START;
-      const isTransition5 = elapsed >= T_SCENE5_END - 400 && elapsed < T_MOSQUE_FLY_START;
+      const isTransition5 = elapsed >= T_SCENE5_END - 400 && elapsed < T_DROP_OVERVIEW;
       const isAnyTransition = isTransition1 || isTransition2 || isTransition3 || isTransition4 || isTransition5;
       flashEl.classList.toggle('flash', isAnyTransition);
       motionTilesEl.classList.toggle('active', isAnyTransition);
 
-      if (elapsed < T_MOSQUE_FLY_START) {
+      if (elapsed < T_DROP_OVERVIEW) {
         if (elapsed < T_MAP_END) {
           clearAllOverlays();
           statusText.textContent = (elapsed < T_LABEL_END)
@@ -1581,7 +1695,7 @@
             scene5Stage.classList.remove('pull-pair-2s', 'right-label-swift', 'shrink-smooth');
             scene5Stage.classList.add('pair-ready', 'shrink-hold');
             scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
-            statusText.textContent = elapsed >= T_SCENE5_END ? 'ট্রানজিশন ৫ → মসজিদ ফ্লাই-ইন' : 'সিন-৫: শ্রিঙ্ক হোল্ড';
+            statusText.textContent = elapsed >= T_SCENE5_END ? 'ট্রানজিশন ৫ → ২ লোকেশন' : 'সিন-৫: শ্রিঙ্ক হোল্ড';
           }
         }
       }
@@ -1603,7 +1717,8 @@
     jumpScene3Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE3_START); });
     jumpScene4Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE4_START); });
     jumpScene5Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE5_START); });
-    jumpMosqueBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_MOSQUE_FLY_START); });
+    jumpShaheedBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SHAHEED_START); });
+    jumpMasjidBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_MASJID_START); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
