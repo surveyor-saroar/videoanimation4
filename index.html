@@ -414,6 +414,55 @@
       image-rendering: -webkit-optimize-contrast;
     }
 
+    /* অটোমেটিক শালবন বিহার ডানে-বামে ট্যুর ওভারলে (01:17 - 01:37, ১২:১৬ ওয়ার্ক এরিয়ায়) */
+    #streetViewStage {
+      position: absolute;
+      inset: 0;
+      z-index: 68;
+      opacity: 0;
+      pointer-events: none;
+      background: transparent;
+      transition: opacity 0.35s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+    }
+    #streetViewStage.active {
+      opacity: 1;
+    }
+    .sv-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(7, 10, 18, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fde047;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    }
+    .sv-frame-guide {
+      position: relative;
+      flex: 1;
+      margin: 12px 0;
+      border: 1.5px dashed rgba(250, 204, 21, 0.55);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .sv-bottom-bar {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(7, 10, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
     /* কন্ট্রোল কার্ড: সর্বদা ১২:১৬ ওয়ার্ক এরিয়ার বাইরে */
     .side-left {
       position: fixed;
@@ -425,7 +474,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      pointer-events: auto;
+      pointer-events: none;
     }
     .status-indicator {
       display: flex;
@@ -437,7 +486,6 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      pointer-events: none;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -454,7 +502,6 @@
       font-family: 'Baloo Da 2', sans-serif;
       font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
     }
 
     .side-right {
@@ -468,7 +515,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 10px;
-      pointer-events: auto;
+      pointer-events: none;
     }
     .ctrl-btn {
       width: 100%;
@@ -481,54 +528,8 @@
       font-family: 'Baloo Da 2', sans-serif;
       font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
     }
-    .time-btn { cursor: default; background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 15px; font-weight: 800; }
-
-    /* Google Street View Embed মোডাল */
-    #streetViewModal {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(7, 10, 18, 0.9);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      gap: 12px;
-    }
-    #streetViewModal.open { display: flex; }
-    .sv-header {
-      width: min(980px, 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(27, 34, 44, 0.96);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .sv-close-btn {
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: #ef4444;
-      color: #ffffff;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    #streetViewFrame {
-      width: min(980px, 100%);
-      height: min(76vh, 640px);
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
-      border-radius: 12px;
-      background: #0f172a;
-    }
+    .time-btn { background: rgba(20, 26, 34, 0.94); color: #f5b942; font-size: 15px; font-weight: 800; }
 
     /* সাদা এ্যারো মার্কার (শুধুমাত্র প্রথম ১০ সেকেন্ড দৃশ্যমান) */
     @keyframes whiteArrowPulse {
@@ -543,9 +544,8 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      transition: opacity 0.25s ease;
     }
-    .white-arrow-marker.hidden-arrow { opacity: 0; }
+    .white-arrow-marker.hidden-arrow { display: none; opacity: 0; }
     .white-arrow-pulse {
       position: absolute;
       width: 30px;
@@ -567,7 +567,7 @@
   <div id="map"></div>
   <div id="aeFlashOverlay"></div>
 
-  <div id="workArea" title="ক্লিক বা Space চেপে পজ/চালু করুন">
+  <div id="workArea">
     <div id="margin9x16" aria-hidden="true"></div>
 
     <div id="motionTilesOverlay">
@@ -690,47 +690,39 @@
         </div>
       </div>
     </div>
+
+    <!-- অটোমেটিক শালবন বিহার ডানে-বামে ট্যুর (01:17 - 01:37, 20 সেকেন্ড) -->
+    <div id="streetViewStage">
+      <div class="sv-top-bar">
+        <span>শালবন বিহার • অটো ডানে–বামে ট্যুর</span>
+        <span id="svCountdown">20s</span>
+      </div>
+      <div class="sv-frame-guide"></div>
+      <div class="sv-bottom-bar" id="svDirectionLabel">ডানে–বামে সম্পূর্ণ শালবন বিহার ঘুরে দেখাচ্ছে</div>
+    </div>
   </div>
 
   <div class="side-left">
     <div id="statusIndicator" class="status-indicator">
       <span class="status-dot"></span>
-      <span id="statusText">সিন-১: ম্যাপ অ্যানিমেশন</span>
+      <span id="statusText">রিমোট অটো চালু</span>
     </div>
     <div class="jump-row">
-      <button id="jumpScene1Btn" class="jump-btn" type="button">▶ সিন-১</button>
-      <button id="jumpScene2Btn" class="jump-btn" type="button">▶ সিন-২</button>
-      <button id="jumpScene3Btn" class="jump-btn" type="button">▶ সিন-৩</button>
-      <button id="jumpScene4Btn" class="jump-btn" type="button">▶ সিন-৪</button>
-      <button id="jumpScene5Btn" class="jump-btn" type="button">▶ সিন-৫</button>
+      <span class="jump-btn">সিন ১–৫</span>
+      <span class="jump-btn">অটো ট্যুর ২০s</span>
     </div>
   </div>
 
   <div class="side-right">
-    <button id="openStreetViewBtn" class="ctrl-btn" type="button">🌐 Street View</button>
-    <button id="restartBtn" class="ctrl-btn" type="button">↺ পুনরায় চালু</button>
-    <button class="ctrl-btn time-btn" type="button">
-      <span id="timeDisplay">00:00 / 01:17</span>
-    </button>
-  </div>
-
-  <!-- Google Street View Embed Modal -->
-  <div id="streetViewModal" role="dialog" aria-modal="true" aria-label="Google Street View">
-    <div class="sv-header">
-      <span>Google Street View — শালবন বিহার, কুমিল্লা</span>
-      <button id="closeStreetViewBtn" class="sv-close-btn" type="button">✕ বন্ধ করুন</button>
+    <div class="ctrl-btn">রিমোট মোড</div>
+    <div class="ctrl-btn time-btn">
+      <span id="timeDisplay">00:00 / 01:37</span>
     </div>
-    <iframe
-      id="streetViewFrame"
-      src="about:blank"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      allowfullscreen
-    ></iframe>
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script>
+    const SHALBAN_MAPS_SHARE_URL = 'https://maps.app.goo.gl/7mPL6GPCzPyoPRpD8';
     const BANGLADESH_CENTER = [90.3563, 23.685];
     const BANGLADESH_ZOOM = 6.4;
 
@@ -743,10 +735,6 @@
       (SW[0] + SE[0] + NW[0] + NE[0]) / 4,
       (SW[1] + SE[1] + NW[1] + NE[1]) / 4
     ];
-
-    /* আপনার কপি করা Google Maps Embed Street View URL এখানে বসান */
-    const GOOGLE_STREET_VIEW_EMBED_URL =
-      'https://www.google.com/maps/embed?pb=!4v1700000000000!6m8!1m7!1sCAoSLEFGMVFpcE9f!2m2!1d23.4260!2d91.1377!3f0!4f0!5f0.7820865974627469';
 
     const SHALBAN_ZOOM = 16.4;
     const MODEL_HEIGHT_MULT = 1.25;
@@ -770,7 +758,9 @@
     const T_SCENE4_START      = 46500;
     const T_SCENE4_END        = 61000;
     const T_SCENE5_START      = 61500;
-    const TOTAL_DURATION_MS   = 77000;
+    const T_SV_START          = 77000; /* 01:17: অটোমেটিক ডানে-বামে ট্যুর শুরু */
+    const SV_DURATION_MS      = 20000; /* 20 সেকেন্ড */
+    const TOTAL_DURATION_MS   = T_SV_START + SV_DURATION_MS; /* 01:37 */
 
     function uvToLngLat(u, v) {
       const lng = (1 - u) * (1 - v) * SW[0] + u * (1 - v) * SE[0] + (1 - u) * v * NW[0] + u * v * NE[0];
@@ -839,6 +829,23 @@
     const whiteArrowMarker = new maplibregl.Marker({ element: whiteArrowEl, anchor: 'center' })
       .setLngLat(SHALBAN_COORDS)
       .addTo(map);
+    let arrowRemovedAfter10s = false;
+
+    function syncWhiteArrowVisibility(elapsedMs) {
+      if (elapsedMs > WHITE_ARROW_DURATION_MS) {
+        whiteArrowEl.classList.add('hidden-arrow');
+        if (!arrowRemovedAfter10s) {
+          arrowRemovedAfter10s = true;
+          whiteArrowMarker.remove();
+        }
+      } else {
+        if (arrowRemovedAfter10s) {
+          arrowRemovedAfter10s = false;
+          whiteArrowMarker.setLngLat(SHALBAN_COORDS).addTo(map);
+        }
+        whiteArrowEl.classList.remove('hidden-arrow');
+      }
+    }
 
     function createFlatDotAndTextImage(text, callback) {
       const canvas = document.createElement('canvas');
@@ -911,10 +918,9 @@
         labelLayerReady = true;
       });
 
-      startSequence(0);
+      window.remoteTourController.start(0);
     });
 
-    const workArea = document.getElementById('workArea');
     const flashEl = document.getElementById('aeFlashOverlay');
     const motionTilesEl = document.getElementById('motionTilesOverlay');
     const scene1Stage = document.getElementById('scene1Stage');
@@ -930,29 +936,21 @@
     const scene5Stage = document.getElementById('scene5Stage');
     const scene5LeftLabel = document.getElementById('scene5LeftLabel');
     const scene5RightText = document.getElementById('scene5RightText');
+    const streetViewStage = document.getElementById('streetViewStage');
+    const svCountdown = document.getElementById('svCountdown');
+    const svDirectionLabel = document.getElementById('svDirectionLabel');
 
-    const statusIndicator = document.getElementById('statusIndicator');
     const statusText = document.getElementById('statusText');
-    const openStreetViewBtn = document.getElementById('openStreetViewBtn');
-    const closeStreetViewBtn = document.getElementById('closeStreetViewBtn');
-    const streetViewModal = document.getElementById('streetViewModal');
-    const streetViewFrame = document.getElementById('streetViewFrame');
-    const restartBtn = document.getElementById('restartBtn');
-    const jumpScene1Btn = document.getElementById('jumpScene1Btn');
-    const jumpScene2Btn = document.getElementById('jumpScene2Btn');
-    const jumpScene3Btn = document.getElementById('jumpScene3Btn');
-    const jumpScene4Btn = document.getElementById('jumpScene4Btn');
-    const jumpScene5Btn = document.getElementById('jumpScene5Btn');
     const timeDisplay = document.getElementById('timeDisplay');
 
-    let rafId = null, isPaused = false, sequenceStartPerf = 0, pausedElapsedMs = 0;
+    let rafId = null, isRunning = false, sequenceStartPerf = 0, pausedElapsedMs = 0;
     let lastFlyCycle = -1, scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PullStarted = false, scene5PairStarted = false, scene5SwapStarted = false;
 
     function formatTime(ms) {
-      const s = Math.min(77, Math.floor(ms / 1000));
+      const s = Math.min(97, Math.floor(ms / 1000));
       const m = Math.floor(s / 60);
       const rem = s % 60;
-      return `0${m}:${String(rem).padStart(2, '0')} / 01:17`;
+      return `0${m}:${String(rem).padStart(2, '0')} / 01:37`;
     }
     function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
     function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
@@ -962,7 +960,7 @@
       if (elapsedMs <= 10000) return lerp(0, 45, easeInOutSine(elapsedMs / 10000));
       if (elapsedMs <= 20000) return lerp(45, 90, easeInOutSine((elapsedMs - 10000) / 10000));
       if (elapsedMs <= 40000) return lerp(90, 180, easeInOutSine((elapsedMs - 20000) / 20000));
-      const returnDuration = Math.max(1, TOTAL_DURATION_MS - 40000);
+      const returnDuration = Math.max(1, T_SV_START - 40000);
       const t = Math.min(1, (elapsedMs - 40000) / returnDuration);
       return lerp(180, 0, easeInOutSine(t));
     }
@@ -981,6 +979,7 @@
       scene5Stage.classList.remove('active', 'pull-pair-2s', 'pair-ready', 'right-label-swift', 'shrink-smooth', 'shrink-hold');
       scene5LeftLabel.textContent = 'রানী ময়নামতি';
       scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
+      streetViewStage.classList.remove('active');
     }
 
     function triggerLiftAndEqualGrid() {
@@ -1004,11 +1003,11 @@
       scene4PullStarted = false;
       scene5PairStarted = false;
       scene5SwapStarted = false;
-      isPaused = false;
-      statusIndicator.classList.remove('paused');
+      isRunning = true;
       clearAllOverlays();
       flashEl.classList.remove('flash');
       motionTilesEl.classList.remove('active');
+      syncWhiteArrowVisibility(startAtMs);
       setMapLabelOpacity(0);
       lastRiseFactor = -1;
       setShalbanRiseFactor(startAtMs >= T_RISE_END ? 1 : 0);
@@ -1017,78 +1016,106 @@
       rafId = requestAnimationFrame(tick);
     }
 
-    function togglePlayPause() {
-      if (!isPaused) {
-        isPaused = true;
-        statusIndicator.classList.add('paused');
-        statusText.textContent = 'পজ (PAUSED)';
-        cancelAnimationFrame(rafId);
-        map.stop();
-      } else if (pausedElapsedMs >= TOTAL_DURATION_MS) {
-        startSequence(0);
-      } else {
-        isPaused = false;
-        statusIndicator.classList.remove('paused');
-        sequenceStartPerf = performance.now() - pausedElapsedMs;
-        lastFlyCycle = -1;
-        rafId = requestAnimationFrame(tick);
-      }
+    function stopSequence() {
+      isRunning = false;
+      cancelAnimationFrame(rafId);
+      map.stop();
+      clearAllOverlays();
+      flashEl.classList.remove('flash');
+      motionTilesEl.classList.remove('active');
+      statusText.textContent = 'রিমোট অফ';
     }
 
+    /* রিমোট কন্ট্রোল এপিআই (বাইরে থেকেও চালু/অফ/জাম্প করা যাবে) */
+    window.remoteTourController = {
+      url: SHALBAN_MAPS_SHARE_URL,
+      start: (ms = 0) => startSequence(ms),
+      stop: () => stopSequence(),
+      jumpToTour: () => startSequence(T_SV_START)
+    };
+
     function tick(now) {
-      if (isPaused) return;
+      if (!isRunning) return;
       const elapsed = Math.min(TOTAL_DURATION_MS, now - sequenceStartPerf);
       pausedElapsedMs = elapsed;
       timeDisplay.textContent = formatTime(elapsed);
 
-      whiteArrowEl.classList.toggle('hidden-arrow', elapsed > WHITE_ARROW_DURATION_MS);
+      syncWhiteArrowVisibility(elapsed);
 
-      const flyCycle = Math.floor(elapsed / MAP_REFY_INTERVAL_MS);
-      const cycleOffset = elapsed % MAP_REFY_INTERVAL_MS;
-      if (flyCycle !== lastFlyCycle && cycleOffset < 2200) {
-        lastFlyCycle = flyCycle;
-        if (flyCycle === 0) {
-          map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
-        } else {
-          map.jumpTo({ center: BANGLADESH_CENTER, zoom: 9.2, bearing: -25, pitch: 25 });
+      if (elapsed < T_SV_START) {
+        const flyCycle = Math.floor(elapsed / MAP_REFY_INTERVAL_MS);
+        const cycleOffset = elapsed % MAP_REFY_INTERVAL_MS;
+        if (flyCycle !== lastFlyCycle && cycleOffset < 2200) {
+          lastFlyCycle = flyCycle;
+          if (flyCycle === 0) {
+            map.jumpTo({ center: BANGLADESH_CENTER, zoom: BANGLADESH_ZOOM, bearing: 0, pitch: 0 });
+          } else {
+            map.jumpTo({ center: BANGLADESH_CENTER, zoom: 9.2, bearing: -25, pitch: 25 });
+          }
+          map.flyTo({
+            center: SHALBAN_COORDS,
+            zoom: SHALBAN_ZOOM,
+            bearing: getCustomBearing(elapsed),
+            pitch: 58,
+            duration: Math.max(400, 2200 - cycleOffset),
+            essential: true,
+            curve: 1.25
+          });
         }
-        map.flyTo({
-          center: SHALBAN_COORDS,
-          zoom: SHALBAN_ZOOM,
-          bearing: getCustomBearing(elapsed),
-          pitch: 58,
-          duration: Math.max(400, 2200 - cycleOffset),
-          essential: true,
-          curve: 1.25
-        });
-      }
 
-      if (elapsed < T_RISE_START) {
-        setShalbanRiseFactor(0);
-      } else if (elapsed >= T_RISE_START && elapsed < T_RISE_END) {
-        const riseProgress = (elapsed - T_RISE_START) / (T_RISE_END - T_RISE_START);
-        setShalbanRiseFactor(easeOutCubic(Math.min(1, riseProgress)));
+        if (elapsed < T_RISE_START) {
+          setShalbanRiseFactor(0);
+        } else if (elapsed >= T_RISE_START && elapsed < T_RISE_END) {
+          const riseProgress = (elapsed - T_RISE_START) / (T_RISE_END - T_RISE_START);
+          setShalbanRiseFactor(easeOutCubic(Math.min(1, riseProgress)));
+        } else {
+          setShalbanRiseFactor(1);
+        }
+
+        if (elapsed >= 2200) {
+          const pitchPhase = (elapsed % 14000) / 14000;
+          map.jumpTo({
+            center: SHALBAN_COORDS,
+            zoom: SHALBAN_ZOOM,
+            bearing: getCustomBearing(elapsed),
+            pitch: 54 + easeInOutSine(Math.sin(Math.PI * pitchPhase)) * 8
+          });
+        }
+        setMapLabelOpacity(elapsed >= T_LABEL_START && elapsed < T_LABEL_END ? 1 : 0);
       } else {
-        setShalbanRiseFactor(1);
-      }
+        /* 01:17 - 01:37 (20s): অটোমেটিক ডানে ও বামে শালবন বিহার ঘুরে দেখানো */
+        const svElapsed = elapsed - T_SV_START;
+        const svT = Math.min(1, svElapsed / SV_DURATION_MS);
+        const remSec = Math.max(0, Math.ceil((SV_DURATION_MS - svElapsed) / 1000));
+        svCountdown.textContent = `${remSec}s`;
 
-      if (elapsed >= 2200) {
-        const pitchPhase = (elapsed % 14000) / 14000;
+        setShalbanRiseFactor(1);
+        setMapLabelOpacity(0);
+
+        const sweepLR = Math.sin(svT * Math.PI * 4); /* ডানে ও বামে সুইপ */
+        const panLng = SHALBAN_COORDS[0] + sweepLR * 0.00072;
+        const panLat = SHALBAN_COORDS[1] + Math.sin(svT * Math.PI * 2) * 0.00024;
+        const tourBearing = sweepLR * 75;
+        const tourPitch = 56 + Math.sin(svT * Math.PI * 2) * 8;
+        const tourZoom = 16.5 + Math.cos(svT * Math.PI * 2) * 0.35;
+
+        svDirectionLabel.textContent = sweepLR >= 0
+          ? 'ডানে ঘুরছে — শালবন বিহার এরিয়া'
+          : 'বামে ঘুরছে — শালবন বিহার এরিয়া';
+
         map.jumpTo({
-          center: SHALBAN_COORDS,
-          zoom: SHALBAN_ZOOM,
-          bearing: getCustomBearing(elapsed),
-          pitch: 54 + easeInOutSine(Math.sin(Math.PI * pitchPhase)) * 8
+          center: [panLng, panLat],
+          zoom: tourZoom,
+          bearing: tourBearing,
+          pitch: tourPitch
         });
       }
-
-      setMapLabelOpacity(elapsed >= T_LABEL_START && elapsed < T_LABEL_END ? 1 : 0);
 
       const isTransition1 = elapsed >= T_SHRINK_HOLD_END && elapsed < T_TRANS1_END;
       const isTransition2 = elapsed >= T_SCENE2_END - 500 && elapsed < T_SCENE3_START;
       const isTransition3 = elapsed >= T_SCENE3_END - 400 && elapsed < T_SCENE4_START;
       const isTransition4 = elapsed >= T_SCENE4_END - 400 && elapsed < T_SCENE5_START;
-      const isTransition5 = elapsed >= TOTAL_DURATION_MS - 400;
+      const isTransition5 = elapsed >= T_SV_START - 450 && elapsed < T_SV_START + 300;
       const isAnyTransition = isTransition1 || isTransition2 || isTransition3 || isTransition4 || isTransition5;
       flashEl.classList.toggle('flash', isAnyTransition);
       motionTilesEl.classList.toggle('active', isAnyTransition);
@@ -1149,6 +1176,7 @@
         scene2Stage.classList.remove('active');
         scene4Stage.classList.remove('active');
         scene5Stage.classList.remove('active');
+        streetViewStage.classList.remove('active');
         scene3Stage.classList.add('active');
 
         const s3Elapsed = Math.max(0, elapsed - T_SCENE3_START);
@@ -1182,6 +1210,7 @@
         scene2Stage.classList.remove('active');
         scene3Stage.classList.remove('active');
         scene5Stage.classList.remove('active');
+        streetViewStage.classList.remove('active');
         scene4Stage.classList.add('active');
 
         const s4Elapsed = Math.max(0, elapsed - T_SCENE4_START);
@@ -1208,11 +1237,12 @@
           scene4Stage.classList.add('pull-done', 'shrink-hold');
           statusText.textContent = 'সিন-৪: শ্রিঙ্ক হোল্ড';
         }
-      } else {
+      } else if (elapsed < T_SV_START) {
         scene1Stage.classList.remove('active');
         scene2Stage.classList.remove('active');
         scene3Stage.classList.remove('active');
         scene4Stage.classList.remove('active');
+        streetViewStage.classList.remove('active');
         scene5Stage.classList.add('active');
 
         const s5Elapsed = Math.max(0, elapsed - T_SCENE5_START);
@@ -1259,6 +1289,11 @@
           scene5RightText.textContent = 'রাজা মানিক চন্দ্র';
           statusText.textContent = 'সিন-৫: শ্রিঙ্ক হোল্ড';
         }
+      } else {
+        /* 01:17 - 01:37: অটোমেটিক ডানে-বামে ট্যুর ওভারলে */
+        clearAllOverlays();
+        streetViewStage.classList.add('active');
+        statusText.textContent = 'অটো ডানে-বামে ট্যুর (২০ সে.)';
       }
 
       if (elapsed < TOTAL_DURATION_MS) {
@@ -1268,35 +1303,6 @@
       }
     }
 
-    openStreetViewBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!isPaused) togglePlayPause();
-      if (!streetViewFrame.src || streetViewFrame.src === 'about:blank') {
-        streetViewFrame.src = GOOGLE_STREET_VIEW_EMBED_URL;
-      }
-      streetViewModal.classList.add('open');
-    });
-
-    closeStreetViewBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      streetViewModal.classList.remove('open');
-      if (isPaused) togglePlayPause();
-    });
-
-    workArea.addEventListener('click', () => togglePlayPause());
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') { e.preventDefault(); togglePlayPause(); }
-      if (e.code === 'Escape' && streetViewModal.classList.contains('open')) {
-        streetViewModal.classList.remove('open');
-        if (isPaused) togglePlayPause();
-      }
-    });
-    restartBtn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(0); });
-    jumpScene1Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_RISE_START); });
-    jumpScene2Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_TRANS1_MID); });
-    jumpScene3Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE3_START); });
-    jumpScene4Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE4_START); });
-    jumpScene5Btn.addEventListener('click', (e) => { e.stopPropagation(); startSequence(T_SCENE5_START); });
     window.addEventListener('resize', () => map.resize());
   </script>
 </body>
