@@ -216,15 +216,8 @@
     @keyframes ref2ShrinkSmooth { 0% { transform: scale(0.85); } 100% { transform: scale(0.5); } }
     .ref2-frame-wrap.shrink-hold { transform: scale(0.5); }
 
-    .ref2-grid-line-v1, .ref2-grid-line-v2 { position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(148, 163, 184, 0.78); }
-    .ref2-grid-line-v1 { left: 19%; }
-    .ref2-grid-line-v2 { right: 19%; }
-    .ref2-grid-line-h1, .ref2-grid-line-h2 { position: absolute; left: 0; right: 0; height: 1.5px; background: rgba(148, 163, 184, 0.78); }
-    .ref2-grid-line-h1 { top: 26%; }
-    .ref2-grid-line-h2 { bottom: 26%; }
-
-    .ref2-media-box { position: absolute; left: 19%; right: 19%; top: 26%; bottom: 26%; border: 1.5px solid rgba(203, 213, 225, 0.92); background: rgba(15, 23, 42, 0.55); overflow: hidden; z-index: 6; }
-    .ref2-media-box img.base-img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.1); }
+    /* সিন-১: ref2 মিডিয়া বক্সের বর্ডার বাদ দেওয়া হয়েছে */
+    .ref2-media-box { position: absolute; left: 19%; right: 19%; top: 26%; bottom: 26%; border: none; background: transparent; overflow: hidden; z-index: 6; }
 
     .scene1-woman-overlay {
       position: absolute;
@@ -290,7 +283,7 @@
     .ref2-frame-wrap.shrink-smooth .ref2-text-wild { animation: ref2TextCounterScale 2s ease-in-out forwards; }
     @keyframes ref2TextCounterScale { 0% { transform: scale(1.176); } 100% { transform: scale(2); } }
 
-    /* সিন-২ */
+    /* সিন-২: বর্ডার ও SVG সলিড লাইন বাদ, ৪টি হলুদ ডট বহাল */
     #scene2Stage { position: absolute; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: transparent; transition: opacity 0.24s ease-in-out; }
     #scene2Stage.active { opacity: 1; }
     .scene2-container { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: 44px; }
@@ -299,7 +292,7 @@
     @keyframes manikLiftToTop { 0% { transform: translateY(122px) scale(1); } 100% { transform: translateY(0) scale(1); } }
     .equal-grid-card.pop-in { opacity: 1; transform: scale(1) translateY(0px); }
     .equal-grid-card svg.grid-ext-svg { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); z-index: 7; pointer-events: none; overflow: visible; }
-    .equal-card-media { position: relative; width: 100%; height: 100%; overflow: hidden; background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(203, 213, 225, 0.92); z-index: 2; }
+    .equal-card-media { position: relative; width: 100%; height: 100%; overflow: hidden; background: transparent; border: none; z-index: 2; }
     .equal-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; transform: scale(1.16); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .equal-grid-card.burst-zoom .equal-card-media img { transform: scale(1); }
 
@@ -309,15 +302,9 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
-    /* কমন ড্যাশড গ্রিড স্টাইল (সিন-৩, সিন-৪ ও সিন-৫) */
+    /* কমন স্টেজ ও হ্যান্ডেল */
     .ae-grid-stage { position: absolute; inset: 0; z-index: 65; pointer-events: none; opacity: 0; transition: opacity 0.26s ease-in-out; }
     .ae-grid-stage.active { opacity: 1; }
-    .ae-guide-h { position: absolute; left: 6%; right: 6%; height: 0; border-top: 1.875px dashed #94a3b8; }
-    .ae-guide-h.top { top: 35%; }
-    .ae-guide-h.bottom { bottom: 35%; }
-    .ae-guide-v { position: absolute; top: 14%; bottom: 14%; width: 0; border-left: 1.875px dashed #94a3b8; }
-    .ae-guide-v.left { left: 16%; }
-    .ae-guide-v.right { right: 16%; }
     .ae-handle { position: absolute; width: 11px; height: 11px; background: #facc15; border: 1.5px solid #fef08a; box-sizing: border-box; z-index: 12; }
     .ae-handle.tl { left: -5.5px; top: -5.5px; }
     .ae-handle.tr { right: -5.5px; top: -5.5px; }
@@ -329,7 +316,7 @@
     @keyframes sceneEaseShrink { 0% { transform: scale(1); } 100% { transform: scale(0.72); } }
     .ae-grid-stage.shrink-hold .scene-shrink-wrap { transform: scale(0.72); }
 
-    /* সিন-৩ */
+    /* সিন-৩ (বাইরের ড্যাশড গাইডলাইন ছাড়া) */
     .scene3-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #94a3b8; background: rgba(148, 163, 184, 0.10);
@@ -356,7 +343,7 @@
     .single-locked-card { width: 100%; height: 100%; border: 1.875px solid rgba(250, 204, 21, 0.92); background: rgba(15, 23, 42, 0.72); overflow: hidden; }
     .single-locked-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
-    /* সিন-৪ (বাইরের ধূসর ড্যাশড গাইডলাইন বাদে শুধুমাত্র হলুদ ড্যাশড মাস্ক বক্স) */
+    /* সিন-৪ (হলুদ ড্যাশড মাস্ক বক্স বহাল, বাইরের ধূসর গাইডলাইন ছাড়া) */
     .scene4-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: 1.875px dashed #facc15; background: rgba(250, 204, 21, 0.06);
@@ -378,7 +365,7 @@
     #scene4Stage.shrink-hold .card-top-label-left { animation: scene4LabelReverseSwift 1.2s ease-in-out forwards; }
     @keyframes scene4LabelReverseSwift { 0% { opacity: 0; transform: translateX(0); } 45% { opacity: 0.45; transform: translateX(48px); } 100% { opacity: 1; transform: translateX(calc(100% + 18px)); } }
 
-    /* সিন-৫ */
+    /* সিন-৫ (হলুদ ড্যাশড মাস্ক বক্স ও বাইরের ধূসর গাইডলাইন ছাড়া) */
     .scene5-right-label-wrap {
       position: absolute; top: -26px; right: 0;
       height: 22px; overflow: hidden; z-index: 15;
@@ -394,7 +381,7 @@
 
     .scene5-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
-      border: 1.875px dashed #facc15; background: rgba(250, 204, 21, 0.08);
+      border: none; background: transparent;
       box-sizing: border-box; transform-origin: top left;
     }
     #scene5Stage.pull-pair-2s .scene5-mask-box { animation: scene5BoxPull2s 2s ease-in-out forwards; }
@@ -539,14 +526,11 @@
       </div>
       <div id="ref2Layer" class="ref2-layer">
         <div id="ref2FrameWrap" class="ref2-frame-wrap">
-          <div class="ref2-grid-line-v1"></div><div class="ref2-grid-line-v2"></div>
-          <div class="ref2-grid-line-h1"></div><div class="ref2-grid-line-h2"></div>
           <div class="corner-pixel cp-tl"></div><div class="corner-pixel cp-tr"></div>
           <div class="corner-pixel cp-bl"></div><div class="corner-pixel cp-br"></div>
           <div class="scene1-queen-label">রানী ময়নামতি</div>
           <div id="ref2TitleWild" class="ref2-text-wild">রাজা <span class="yellow-font-word">মানিক চন্দ্র</span></div>
           <div id="ref2MediaBox" class="ref2-media-box">
-            <img class="base-img" src="manik01.png" alt="manik01" />
             <div class="scene1-woman-overlay">
               <img src="woman.png" alt="woman" />
             </div>
@@ -555,15 +539,11 @@
       </div>
     </div>
 
-    <!-- সিন-২ -->
+    <!-- সিন-২ (বর্ডার ও ৪টি বর্ধিত লাইন বাদ, ৪টি হলুদ ডট বহাল) -->
     <div id="scene2Stage">
       <div class="scene2-container">
         <div id="cardTopManik" class="equal-grid-card">
           <svg class="grid-ext-svg" viewBox="0 0 280 280" fill="none">
-            <line x1="0" y1="40" x2="280" y2="40" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-            <line x1="0" y1="240" x2="280" y2="240" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-            <line x1="40" y1="0" x2="40" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-            <line x1="240" y1="0" x2="240" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
             <circle cx="40" cy="40" r="2.5" fill="#facc15" /><circle cx="240" cy="40" r="2.5" fill="#facc15" />
             <circle cx="40" cy="240" r="2.5" fill="#facc15" /><circle cx="240" cy="240" r="2.5" fill="#facc15" />
           </svg>
@@ -573,10 +553,6 @@
 
         <div id="cardCenterWoman" class="equal-grid-card">
           <svg class="grid-ext-svg" viewBox="0 0 280 280" fill="none">
-            <line x1="0" y1="40" x2="280" y2="40" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-            <line x1="0" y1="240" x2="280" y2="240" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-            <line x1="40" y1="0" x2="40" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
-            <line x1="240" y1="0" x2="240" y2="280" stroke="rgba(148,163,184,0.85)" stroke-width="1.5" />
             <circle cx="40" cy="40" r="2.5" fill="#facc15" /><circle cx="240" cy="40" r="2.5" fill="#facc15" />
             <circle cx="40" cy="240" r="2.5" fill="#facc15" /><circle cx="240" cy="240" r="2.5" fill="#facc15" />
           </svg>
@@ -586,11 +562,9 @@
       </div>
     </div>
 
-    <!-- সিন-৩ -->
+    <!-- সিন-৩ (বাইরের ড্যাশড গাইডলাইন ছাড়া) -->
     <div id="scene3Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
-        <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
-        <div class="ae-guide-v left"></div><div class="ae-guide-v right"></div>
         <div class="scene3-label-left-to-right">রানী ময়নামতি</div>
         <div id="scene3MaskBox" class="scene3-mask-box">
           <div class="single-inner-clip">
@@ -602,7 +576,7 @@
       </div>
     </div>
 
-    <!-- সিন-৪ (বাইরের ধূসর ড্যাশড গাইডলাইন ছাড়া) -->
+    <!-- সিন-৪ (বাইরের ধূসর ড্যাশড গাইডলাইন ছাড়া, হলুদ ড্যাশড বক্স বহাল) -->
     <div id="scene4Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene4MaskBox" class="scene4-mask-box">
@@ -616,11 +590,9 @@
       </div>
     </div>
 
-    <!-- সিন-৫ -->
+    <!-- সিন-৫ (বাইরের ধূসর ও ভেতরের হলুদ ড্যাশড বর্ডার ছাড়া) -->
     <div id="scene5Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
-        <div class="ae-guide-h top"></div><div class="ae-guide-h bottom"></div>
-        <div class="ae-guide-v left"></div><div class="ae-guide-v right"></div>
         <div id="scene5MaskBox" class="scene5-mask-box">
           <div id="scene5LeftLabel" class="card-top-label-left">রানী ময়নামতি</div>
           <div class="scene5-right-label-wrap">
@@ -1061,13 +1033,10 @@
 
         const s3Elapsed = Math.max(0, elapsed - T_SCENE3_START);
         scene4PullStarted = false;
-        if (s3Elapsed < 1000) {
-          scene3Stage.classList.remove('pull-2s', 'pull-done', 'shrink-smooth', 'shrink-hold');
-          statusText.textContent = 'সিন-৩: গ্রিড বেস';
-        } else if (s3Elapsed < 3000) {
+        if (s3Elapsed < 3000) {
           if (!scene3PullStarted) {
             scene3PullStarted = true;
-            scene3Stage.classList.remove('pull-done');
+            scene3Stage.classList.remove('pull-done', 'shrink-smooth', 'shrink-hold');
             void scene3Stage.offsetWidth;
             scene3Stage.classList.add('pull-2s');
           }
