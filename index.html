@@ -322,7 +322,7 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
-    /* কমন স্টেজ ও ৪টি হলুদ বর্গাকার হ্যান্ডেল */
+    /* কমন স্টেজ ও ৪টি হলুদ বর্গাকার হ্যান্ডেল (সিন-৩ ও সিন-৫-এর জন্য) */
     .ae-grid-stage { position: absolute; inset: 0; z-index: 65; pointer-events: none; opacity: 0; transition: opacity 0.26s ease-in-out; }
     .ae-grid-stage.active { opacity: 1; }
     .ae-handle { position: absolute; width: 11px; height: 11px; background: #facc15; border: 1.5px solid #fef08a; box-sizing: border-box; z-index: 12; }
@@ -370,28 +370,29 @@
     }
     .single-locked-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
-    /* সিন-৪: সেন্টার থেকে ১ ইঞ্চি নিচে (calc(50% + 96px)), 5-6s প্রথম কার্ড বামে স্টিল, দ্বিতীয় কার্ড মরফ হয়ে ডান থেকে বামে */
+    /* সিন-৪: নিচ থেকে ১.৫ ইঞ্চি উপরে, হ্যান্ডেল নেই, 5-6s একসাথে (ease-in-out + ease-in), লেবেল 4-7s */
     .scene4-mask-box {
-      position: absolute; left: 16%; top: calc(50% + 96px); width: 0%; height: 0%;
+      position: absolute; left: 16%; bottom: calc(1.5in + 24px); width: 0%; height: 20%;
       border: none; background: transparent;
-      box-sizing: border-box; transform-origin: top left;
+      box-sizing: border-box; transform-origin: bottom left;
     }
     #scene4Stage.s4-pull-2s .scene4-mask-box {
       animation: scene4Pull68x20 2s ease-in-out forwards;
     }
     @keyframes scene4Pull68x20 {
-      0% { width: 0%; height: 0%; }
-      100% { width: 68%; height: 20%; }
+      0% { width: 0%; opacity: 0.35; }
+      100% { width: 68%; opacity: 1; }
     }
     #scene4Stage.s4-hold-68 .scene4-mask-box {
+      left: 16%;
       width: 68%;
       height: 20%;
     }
-    #scene4Stage.s4-morph-dual .scene4-mask-box {
+    #scene4Stage.s4-dual-move .scene4-mask-box {
       height: 20%;
-      animation: scene4LeftCardSlide5to6s 1s ease-in-out forwards;
+      animation: scene4LeftCardMove5to6s 1s ease-in-out forwards;
     }
-    @keyframes scene4LeftCardSlide5to6s {
+    @keyframes scene4LeftCardMove5to6s {
       0% { left: 16%; width: 68%; }
       100% { left: 15%; width: 34%; }
     }
@@ -401,59 +402,42 @@
       height: 20%;
     }
 
+    /* পজিশন লেবেল: আসা ও যাওয়ার টোটাল টাইম 4–7 সেকেন্ড */
     .scene4-locked-right-label {
       position: absolute; top: -28px; right: 0;
       color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 16px; font-weight: 700;
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
-      opacity: 0; transform: translateX(-110%);
+      opacity: 0;
     }
-    #scene4Stage.s4-pull-2s .scene4-locked-right-label,
-    #scene4Stage.s4-hold-68 .scene4-locked-right-label,
-    #scene4Stage.s4-morph-dual .scene4-locked-right-label,
-    #scene4Stage.s4-dual-hold .scene4-locked-right-label {
-      animation: scene4LockToRightEdge 1.6s ease-in-out forwards;
+    #scene4Stage.s4-label-4to7s .scene4-locked-right-label {
+      animation: scene4Label4to7s 3s ease-in-out forwards;
     }
-    @keyframes scene4LockToRightEdge {
-      0% { opacity: 0; transform: translateX(-110%); }
-      35% { opacity: 1; }
-      100% { opacity: 1; transform: translateX(0); }
+    @keyframes scene4Label4to7s {
+      0% { opacity: 0; transform: translateX(-48px); }
+      18% { opacity: 1; transform: translateX(0); }
+      82% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(28px); }
     }
 
-    /* সিন-৪: দ্বিতীয় কার্ড (5–6s মরফ টাইপে ডান থেকে বামে এসে বসবে) */
+    /* সিন-৪: দ্বিতীয় কার্ড (পুস-ইন নয়, একদম ডান পজিশন মার্ক থেকে 5-6s ease-in-এ বামে এসে 51% এ বসবে) */
     .scene4-second-box {
-      position: absolute; left: 51%; top: calc(50% + 96px); width: 34%; height: 20%;
+      position: absolute; left: 100%; bottom: calc(1.5in + 24px); width: 34%; height: 20%;
       border: none; background: transparent;
       box-sizing: border-box;
       opacity: 0;
       pointer-events: none;
-      clip-path: inset(0% 0% 0% 100% round 28px);
-      transform: translateX(120px) scale(0.92);
     }
-    #scene4Stage.s4-morph-dual .scene4-second-box {
+    #scene4Stage.s4-dual-move .scene4-second-box {
       opacity: 1;
-      animation: scene4SecondCardMorph5to6s 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: scene4SecondCardFromRight5to6s 1s ease-in forwards;
     }
-    @keyframes scene4SecondCardMorph5to6s {
-      0% {
-        opacity: 0.25;
-        clip-path: inset(0% 0% 0% 100% round 28px);
-        transform: translateX(120px) scale(0.92);
-      }
-      60% {
-        opacity: 1;
-        clip-path: inset(0% 0% 0% 12% round 18px);
-        transform: translateX(14px) scale(0.99);
-      }
-      100% {
-        opacity: 1;
-        clip-path: inset(0% 0% 0% 0% round 14px);
-        transform: translateX(0) scale(1);
-      }
+    @keyframes scene4SecondCardFromRight5to6s {
+      0% { left: 100%; opacity: 0.4; }
+      100% { left: 51%; opacity: 1; }
     }
     #scene4Stage.s4-dual-hold .scene4-second-box {
+      left: 51%;
       opacity: 1;
-      clip-path: inset(0% 0% 0% 0% round 14px);
-      transform: translateX(0) scale(1);
     }
     .scene4-second-label {
       position: absolute; top: -28px; right: 0;
@@ -755,7 +739,7 @@
       </div>
     </div>
 
-    <!-- সিন-৪ (সেন্টার থেকে ১ ইঞ্চি নিচে, 5-6s প্রথম কার্ড বামে স্টিল, ২য় কার্ড মরফ হয়ে ডান থেকে বামে, ৪টি করে হ্যান্ডেল) -->
+    <!-- সিন-৪ (হ্যান্ডেল নেই, নিচ থেকে ১.৫ ইঞ্চি উপরে, 5-6s একসাথে মুভ, লেবেল 4-7s) -->
     <div id="scene4Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene4MaskBox" class="scene4-mask-box">
@@ -763,8 +747,6 @@
           <div class="single-inner-clip">
             <div class="single-locked-card"><img src="woman.png" alt="woman" /></div>
           </div>
-          <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
-          <span class="ae-handle bl"></span><span class="ae-handle br"></span>
         </div>
 
         <div id="scene4SecondCard" class="scene4-second-box">
@@ -772,8 +754,6 @@
           <div class="single-inner-clip">
             <div class="single-locked-card"><img src="manik01.png" alt="manik01" /></div>
           </div>
-          <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
-          <span class="ae-handle bl"></span><span class="ae-handle br"></span>
         </div>
       </div>
     </div>
@@ -1089,7 +1069,7 @@
       cardTopManik.classList.remove('pop-in', 'burst-zoom', 'lift-from-center');
       cardCenterWoman.classList.remove('pop-in', 'burst-zoom');
       scene3Stage.classList.remove('active', 'pull-2s', 'pull-done', 'shrink-smooth', 'shrink-hold');
-      scene4Stage.classList.remove('active', 's4-pull-2s', 's4-hold-68', 's4-morph-dual', 's4-dual-hold');
+      scene4Stage.classList.remove('active', 's4-pull-2s', 's4-hold-68', 's4-dual-move', 's4-dual-hold', 's4-label-4to7s');
       scene5Stage.classList.remove('active', 'pull-pair-2s', 'pair-ready', 'shrink-smooth', 'shrink-hold');
       scene5RightLabel.textContent = 'রানী ময়নামতি';
     }
@@ -1128,10 +1108,11 @@
       rafId = requestAnimationFrame(tick);
     }
 
-    function setScene4Phase(phaseClass, key) {
+    function setScene4Phase(phaseClass, key, showLabel4to7s) {
+      scene4Stage.classList.toggle('s4-label-4to7s', showLabel4to7s);
       if (scene4PhaseKey === key) return;
       scene4PhaseKey = key;
-      scene4Stage.classList.remove('s4-pull-2s', 's4-hold-68', 's4-morph-dual', 's4-dual-hold');
+      scene4Stage.classList.remove('s4-pull-2s', 's4-hold-68', 's4-dual-move', 's4-dual-hold');
       void scene4Stage.offsetWidth;
       scene4Stage.classList.add(phaseClass);
     }
@@ -1292,19 +1273,20 @@
         scene4Stage.classList.add('active');
 
         const s4Elapsed = Math.max(0, elapsed - T_SCENE4_START);
+        const showLabel4to7s = s4Elapsed >= 4000 && s4Elapsed < 7000;
         scene5PairStarted = false;
 
         if (s4Elapsed < 2000) {
-          setScene4Phase('s4-pull-2s', 'pull-68');
+          setScene4Phase('s4-pull-2s', 'pull-68', showLabel4to7s);
           statusText.textContent = 'সিন-৪: পুল ইন (68/20)';
         } else if (s4Elapsed < 5000) {
-          setScene4Phase('s4-hold-68', 'hold-68');
+          setScene4Phase('s4-hold-68', 'hold-68', showLabel4to7s);
           statusText.textContent = 'সিন-৪: হোল্ড (68/20)';
         } else if (s4Elapsed < 6000) {
-          setScene4Phase('s4-morph-dual', 'morph-dual');
-          statusText.textContent = 'সিন-৪: ১ম কার্ড স্টিল, ২য় মরফ (5–6s)';
+          setScene4Phase('s4-dual-move', 'dual-move', showLabel4to7s);
+          statusText.textContent = 'সিন-৪: একসাথে মুভ (5–6s)';
         } else {
-          setScene4Phase('s4-dual-hold', 'dual-hold');
+          setScene4Phase('s4-dual-hold', 'dual-hold', showLabel4to7s);
           statusText.textContent = 'সিন-৪: ২ কার্ড হোল্ড (7–15s)';
         }
       } else {
