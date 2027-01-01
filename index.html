@@ -408,7 +408,7 @@
     }
     .single-locked-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
-    /* সিন-৪: বর্ডারের গ্রিড নেই, মাঝে 1.5% ফাঁকা, চূড়ান্ত দুটি ছবি মিলে 50% (24.25% + 1.5% + 24.25% = 50%) */
+    /* সিন-৪: নিচ থেকে 1in উপরে, মাঝে 3% ফাঁকা, চূড়ান্ত দুটি ছবি মিলে 50% (23.5% + 3% + 23.5% = 50%) */
     #scene4Stage .single-inner-clip {
       padding: 0;
     }
@@ -418,7 +418,7 @@
     }
 
     .scene4-mask-box {
-      position: absolute; left: 16%; bottom: calc(1.5in + 24px); width: 0%; height: 20%;
+      position: absolute; left: 16%; bottom: 1in; width: 0%; height: 20%;
       border: none; background: transparent;
       box-sizing: border-box; transform-origin: bottom left;
       z-index: 5;
@@ -441,11 +441,11 @@
     }
     @keyframes scene4LeftCardShrinkTo50 {
       0% { left: 16%; width: 68%; }
-      100% { left: 25%; width: 24.25%; }
+      100% { left: 25%; width: 23.5%; }
     }
     #scene4Stage.s4-dual-hold .scene4-mask-box {
       left: 25%;
-      width: 24.25%;
+      width: 23.5%;
       height: 20%;
     }
 
@@ -465,14 +465,14 @@
       100% { opacity: 0; transform: translateX(28px); }
     }
 
-    /* দ্বিতীয় ছবি: ধাপ-১-এর মতো প্রস্থ থেকে (width: 0%) টেনে/সংকুচিত হয়ে 24.25% এ বসবে, মাঝে 1.5% ফাঁকা */
+    /* দ্বিতীয় ছবি: নিচ থেকে 1in উপরে, right: 51.5% থেকে, প্রস্থ 0% → 23.5% */
     .scene4-second-box {
-      position: absolute; left: 50.75%; bottom: calc(1.5in + 24px); width: 0%; height: 20%;
+      position: absolute; right: 51.5%; bottom: 1in; width: 0%; height: 20%;
       border: none; background: transparent;
       box-sizing: border-box;
       opacity: 0;
       pointer-events: none;
-      transform-origin: bottom left;
+      transform-origin: bottom right;
       z-index: 6;
     }
     #scene4Stage.s4-dual-move .scene4-second-box {
@@ -480,12 +480,12 @@
       animation: scene4SecondCardPullTo50 2.5s ease-in-out forwards;
     }
     @keyframes scene4SecondCardPullTo50 {
-      0% { left: 50.75%; width: 0%; opacity: 0.35; }
-      100% { left: 50.75%; width: 24.25%; opacity: 1; }
+      0% { right: 51.5%; width: 0%; opacity: 0.35; }
+      100% { right: 51.5%; width: 23.5%; opacity: 1; }
     }
     #scene4Stage.s4-dual-hold .scene4-second-box {
-      left: 50.75%;
-      width: 24.25%;
+      right: 51.5%;
+      width: 23.5%;
       opacity: 1;
     }
     .scene4-second-label {
@@ -1355,10 +1355,10 @@
           statusText.textContent = 'সিন-৪: হোল্ড (48.5–49s)';
         } else if (s4Elapsed < 5000) {
           setScene4Phase('s4-dual-move', 'dual-move', showLabel4to7s);
-          statusText.textContent = 'সিন-৪: ২ কার্ড পুল ও সংকোচন (50%)';
+          statusText.textContent = 'সিন-৪: ২ কার্ড পুল ও সংকোচন (50%, 3% গ্যাপ)';
         } else {
           setScene4Phase('s4-dual-hold', 'dual-hold', showLabel4to7s);
-          statusText.textContent = 'সিন-৪: ২ কার্ড হোল্ড (50%, 1.5% গ্যাপ)';
+          statusText.textContent = 'সিন-৪: ২ কার্ড হোল্ড (50%, 3% গ্যাপ)';
         }
       } else {
         highlightTimeCard(4);
