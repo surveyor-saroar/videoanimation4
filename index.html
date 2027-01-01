@@ -218,8 +218,16 @@
     @keyframes ref2ShrinkSmooth { 0% { transform: scale(0.85); } 100% { transform: scale(0.5); } }
     .ref2-frame-wrap.shrink-hold { transform: scale(0.5); }
 
-    /* সিন-১: ref2 মিডিয়া বক্স (manik01.png যুক্ত) */
-    .ref2-media-box { position: absolute; left: 25%; right: 25%; top: 30%; bottom: 30%; border: none; background: transparent; overflow: hidden; z-index: 6; }
+    /* সিন-১: ref2 মিডিয়া বক্স (রেডিয়াসযুক্ত ও হালকা শেড কার্ড) */
+    .ref2-media-box {
+      position: absolute; left: 25%; right: 25%; top: 30%; bottom: 30%;
+      border: none;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(250, 204, 21, 0.14);
+      overflow: hidden;
+      z-index: 6;
+    }
     .ref2-media-box .manik-base-img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
     .scene1-woman-overlay {
@@ -287,7 +295,7 @@
     .ref2-frame-wrap.shrink-smooth .ref2-text-wild { animation: ref2TextCounterScale 2s ease-in-out forwards; }
     @keyframes ref2TextCounterScale { 0% { transform: scale(1.176); } 100% { transform: scale(2); } }
 
-    /* সিন-২: বর্ডার ও SVG সলিড লাইন বাদ, ৪টি 10px বর্গাকার হলুদ বক্স বহাল */
+    /* সিন-২: বর্ডার বাদ, রেডিয়াসযুক্ত ও হালকা শেড কার্ড, ৪টি 10px হলুদ বক্স বহাল */
     #scene2Stage { position: absolute; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: transparent; transition: opacity 0.24s ease-in-out; }
     #scene2Stage.active { opacity: 1; }
     .scene2-container { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: 44px; }
@@ -296,7 +304,15 @@
     @keyframes manikLiftToTop { 0% { transform: translateY(122px) scale(1); } 100% { transform: translateY(0) scale(1); } }
     .equal-grid-card.pop-in { opacity: 1; transform: scale(1) translateY(0px); }
     .equal-grid-card svg.grid-ext-svg { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); z-index: 7; pointer-events: none; overflow: visible; }
-    .equal-card-media { position: relative; width: 100%; height: 100%; overflow: hidden; background: transparent; border: none; z-index: 2; }
+    .equal-card-media {
+      position: relative; width: 100%; height: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(250, 204, 21, 0.14);
+      border: none;
+      z-index: 2;
+    }
     .equal-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; transform: scale(1.16); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
     .equal-grid-card.burst-zoom .equal-card-media img { transform: scale(1); }
 
@@ -306,7 +322,7 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
-    /* কমন স্টেজ ও বর্গাকার হলুদ হ্যান্ডেল (সিন-৩, ৪, ৫) */
+    /* কমন স্টেজ ও ৪টি হলুদ বর্গাকার হ্যান্ডেল (সিন-৩, ৪, ৫) */
     .ae-grid-stage { position: absolute; inset: 0; z-index: 65; pointer-events: none; opacity: 0; transition: opacity 0.26s ease-in-out; }
     .ae-grid-stage.active { opacity: 1; }
     .ae-handle { position: absolute; width: 11px; height: 11px; background: #facc15; border: 1.5px solid #fef08a; box-sizing: border-box; z-index: 12; }
@@ -320,10 +336,10 @@
     @keyframes sceneEaseShrink { 0% { transform: scale(1); } 100% { transform: scale(0.72); } }
     .ae-grid-stage.shrink-hold .scene-shrink-wrap { transform: scale(0.72); }
 
-    /* সিন-৩ (বাইরের ড্যাশড গাইডলাইন ছাড়া) */
+    /* সিন-৩ (বাইরের ড্যাশড লাইন মুছে দেওয়া হয়েছে, শুধু ৪টি হলুদ হ্যান্ডেল বহাল) */
     .scene3-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
-      border: 1.875px dashed #94a3b8; background: rgba(148, 163, 184, 0.10);
+      border: none; background: transparent;
       box-sizing: border-box; transform-origin: top left;
     }
     #scene3Stage.pull-2s .scene3-mask-box { animation: exactBoxPull2s 2s ease-in-out forwards; }
@@ -343,14 +359,21 @@
     #scene3Stage.shrink-hold .scene3-label-left-to-right { animation: slideLeftToRight 1.2s ease-in-out forwards; }
     @keyframes slideLeftToRight { 0% { opacity: 0; transform: translateX(-24px); } 100% { opacity: 1; transform: translateX(0); } }
 
-    .single-inner-clip { position: absolute; inset: 0; overflow: hidden; padding: 6px; z-index: 4; }
-    .single-locked-card { width: 100%; height: 100%; border: 1.875px solid rgba(250, 204, 21, 0.92); background: rgba(15, 23, 42, 0.72); overflow: hidden; }
+    .single-inner-clip { position: absolute; inset: 0; overflow: visible; padding: 6px; z-index: 4; }
+    .single-locked-card {
+      width: 100%; height: 100%;
+      border: none;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(250, 204, 21, 0.14);
+      overflow: hidden;
+    }
     .single-locked-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
-    /* সিন-৪ (শিরোনাম বাম থেকে ডানের হলুদ বক্সের উপর গিয়ে বসবে) */
+    /* সিন-৪ (বাইরের হলুদ ড্যাশড লাইন মুছে দেওয়া হয়েছে, শুধু ৪টি হলুদ হ্যান্ডেল বহাল) */
     .scene4-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
-      border: 1.875px dashed #facc15; background: rgba(250, 204, 21, 0.06);
+      border: none; background: transparent;
       box-sizing: border-box; transform-origin: top left;
     }
     #scene4Stage.pull-2s .scene4-mask-box { animation: exactBoxPull2s 2s ease-in-out forwards; }
@@ -374,7 +397,7 @@
       100% { opacity: 1; transform: translateX(0); }
     }
 
-    /* সিন-৫ (উপরের শিরোনাম বাম থেকে ডানের হলুদ বক্সের সাথে সুইং হয়ে ডানের হলুদ বক্সের উপর বসবে) */
+    /* সিন-৫ (বাইরের ড্যাশড/সলিড লাইন বাদ, রেডিয়াসযুক্ত ও হালকা শেড কার্ড, ৪টি হলুদ হ্যান্ডেল বহাল) */
     .scene5-mask-box {
       position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
       border: none; background: transparent;
@@ -406,7 +429,14 @@
     }
 
     .scene5-pair-grid { display: grid; grid-template-columns: 1fr; gap: 6px; width: 100%; height: 100%; }
-    .scene5-pair-card { width: 100%; height: 100%; border: 1.875px solid rgba(250, 204, 21, 0.92); background: rgba(15, 23, 42, 0.72); overflow: hidden; }
+    .scene5-pair-card {
+      width: 100%; height: 100%;
+      border: none;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(250, 204, 21, 0.14);
+      overflow: hidden;
+    }
     .scene5-pair-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .scene5-pair-card.woman-card img { object-position: center 22%; }
 
@@ -511,7 +541,7 @@
       background: rgba(30, 41, 59, 0.96);
     }
 
-    /* সাদা এ্যারো মার্কার (0–5 সেকেন্ড হোল্ড, এরপর আর থাকবে না) */
+    /* সাদা এ্যারো মার্কার (0–4 সেকেন্ড হোল্ড, এরপর আর থাকবে না) */
     @keyframes whiteArrowPulse {
       0% { transform: scale(0.95); opacity: 0.9; }
       100% { transform: scale(2.35); opacity: 0; }
@@ -542,7 +572,7 @@
       z-index: 2;
     }
 
-    /* ম্যাপ লেবেল: 5s-এ আসে, 5–6s সেন্টার থেকে স্লাইডিং হয়ে ডানে যায় ও 9s পর্যন্ত হোল্ড থাকে */
+    /* ম্যাপ লেবেল: 4–7s সময়ে আসে এবং বাম থেকে ডানে স্লাইড করে যায় */
     .map-swing-label {
       display: flex;
       align-items: center;
@@ -550,16 +580,12 @@
       white-space: nowrap;
       pointer-events: none;
       opacity: 0;
-      transform: translateX(0);
+      transform: translateX(-36px);
       transition: opacity 0.2s ease-in-out;
     }
     .map-swing-label.slide-right {
       opacity: 1;
-      animation: mapLabelSlide5to6s 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .map-swing-label.hold-right {
-      opacity: 1;
-      transform: translateX(46px);
+      animation: mapLabelSlide4to7s 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .map-swing-dot {
       width: 8px;
@@ -576,8 +602,9 @@
       font-weight: 800;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
-    @keyframes mapLabelSlide5to6s {
-      0% { transform: translateX(0); opacity: 0.4; }
+    @keyframes mapLabelSlide4to7s {
+      0% { transform: translateX(-36px); opacity: 0.4; }
+      30% { transform: translateX(46px); opacity: 1; }
       100% { transform: translateX(46px); opacity: 1; }
     }
   </style>
@@ -650,7 +677,7 @@
       </div>
     </div>
 
-    <!-- সিন-৩ (বাইরের ড্যাশড গাইডলাইন ছাড়া, ৪টি হলুদ বর্গাকার হ্যান্ডেল) -->
+    <!-- সিন-৩ (বাইরের ড্যাশড লাইন বাদ, ৪টি হলুদ বর্গাকার হ্যান্ডেল) -->
     <div id="scene3Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div class="scene3-label-left-to-right">রানী ময়নামতি</div>
@@ -664,7 +691,7 @@
       </div>
     </div>
 
-    <!-- সিন-৪ (শিরোনাম বাম থেকে ডানের হলুদ বক্সের উপর গিয়ে বসবে) -->
+    <!-- সিন-৪ (বাইরের ড্যাশড লাইন বাদ, ৪টি হলুদ বর্গাকার হ্যান্ডেল) -->
     <div id="scene4Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene4MaskBox" class="scene4-mask-box">
@@ -678,7 +705,7 @@
       </div>
     </div>
 
-    <!-- সিন-৫ (উপরের শিরোনাম বাম থেকে ডানের হলুদ বক্সের সাথে সুইং হয়ে ডানের হলুদ বক্সের উপর বসবে) -->
+    <!-- সিন-৫ (বাইরের ড্যাশড/সলিড লাইন বাদ, ৪টি হলুদ বর্গাকার হ্যান্ডেল) -->
     <div id="scene5Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene5MaskBox" class="scene5-mask-box">
@@ -750,13 +777,12 @@
     const SHALBAN_ZOOM = 16.4;
     const MODEL_HEIGHT_MULT = 1.25;
     const MAP_REFY_INTERVAL_MS = 10000;
-    const WHITE_ARROW_DURATION_MS = 5000; /* 0–5 সেকেন্ড হোল্ড, এরপর আর থাকবে না */
+    const WHITE_ARROW_DURATION_MS = 4000; /* 0–4 সেকেন্ড হোল্ড, এরপর আর থাকবে না */
 
     const T_RISE_START        = 3000;
     const T_RISE_END          = 4000;
-    const T_LABEL_START       = 5000; /* ৫ সেকেন্ডে আসবে */
-    const T_LABEL_SLIDE_END   = 6000; /* ১ সেকেন্ডে সেন্টার থেকে ডানে স্লাইড */
-    const T_LABEL_END         = 9000; /* ৯ সেকেন্ড পর্যন্ত হোল্ড, এরপর থাকবে না */
+    const T_LABEL_START       = 4000; /* ৪ সেকেন্ডে আসবে */
+    const T_LABEL_END         = 7000; /* ৭ সেকেন্ড পর্যন্ত থাকবে */
     const T_MAP_END           = 10000;
     const T_INTRO_END         = 15000; /* ক্রসহেয়ার ১৫ সেকেন্ড পর্যন্ত, এরপর থাকবে না */
     const T_BURST_END         = 18000;
@@ -833,32 +859,32 @@
       interactive: false, renderWorldCopies: false, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), attributionControl: false
     });
 
-    /* সাদা এ্যারো মার্কার (0–5 সেকেন্ড হোল্ড, এরপর আর থাকবে না) */
+    /* সাদা এ্যারো মার্কার (0–4 সেকেন্ড হোল্ড, এরপর আর থাকবে না) */
     const whiteArrowEl = document.createElement('div');
     whiteArrowEl.className = 'white-arrow-marker';
     whiteArrowEl.innerHTML = `<div class="white-arrow-pulse"></div><svg class="white-arrow-svg" viewBox="0 0 24 24" fill="none"><path d="M12 2L20 21L12 16.5L4 21L12 2Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
     const whiteArrowMarker = new maplibregl.Marker({ element: whiteArrowEl, anchor: 'center' })
       .setLngLat(SHALBAN_COORDS)
       .addTo(map);
-    let arrowRemovedAfter5s = false;
+    let arrowRemovedAfter4s = false;
 
     function syncWhiteArrowVisibility(elapsedMs) {
       if (elapsedMs > WHITE_ARROW_DURATION_MS) {
         whiteArrowEl.classList.add('hidden-arrow');
-        if (!arrowRemovedAfter5s) {
-          arrowRemovedAfter5s = true;
+        if (!arrowRemovedAfter4s) {
+          arrowRemovedAfter4s = true;
           whiteArrowMarker.remove();
         }
       } else {
-        if (arrowRemovedAfter5s) {
-          arrowRemovedAfter5s = false;
+        if (arrowRemovedAfter4s) {
+          arrowRemovedAfter4s = false;
           whiteArrowMarker.setLngLat(SHALBAN_COORDS).addTo(map);
         }
         whiteArrowEl.classList.remove('hidden-arrow');
       }
     }
 
-    /* ম্যাপ লেবেল মার্কার: 5s-এ আসে, 5–6s সেন্টার থেকে ডানে স্লাইডিং হয়ে 9s পর্যন্ত হোল্ড থাকে */
+    /* ম্যাপ লেবেল মার্কার: 4–7s সময়ে আসে এবং বাম থেকে ডানে স্লাইড করে যায় */
     const swingLabelEl = document.createElement('div');
     swingLabelEl.className = 'map-swing-label';
     swingLabelEl.innerHTML = `<span class="map-swing-dot"></span><span class="map-swing-text">শালবন বিহার</span>`;
@@ -872,20 +898,15 @@
     function syncMapLabelState(elapsedMs) {
       if (elapsedMs < T_LABEL_START || elapsedMs >= T_LABEL_END) {
         labelSlideTriggered = false;
-        swingLabelEl.classList.remove('slide-right', 'hold-right');
+        swingLabelEl.classList.remove('slide-right');
         return;
       }
-      if (elapsedMs < T_LABEL_SLIDE_END) {
-        swingLabelEl.classList.remove('hold-right');
-        if (!labelSlideTriggered) {
-          labelSlideTriggered = true;
-          void swingLabelEl.offsetWidth;
-        }
-        swingLabelEl.classList.add('slide-right');
-      } else {
+      if (!labelSlideTriggered) {
+        labelSlideTriggered = true;
         swingLabelEl.classList.remove('slide-right');
-        swingLabelEl.classList.add('hold-right');
+        void swingLabelEl.offsetWidth;
       }
+      swingLabelEl.classList.add('slide-right');
     }
 
     function setShalbanRiseFactor(factor) {
@@ -1095,7 +1116,7 @@
       if (elapsed < T_MAP_END) {
         highlightTimeCard(0);
         clearAllOverlays();
-        statusText.textContent = (elapsed >= T_LABEL_START && elapsed < T_LABEL_END) ? 'সিন-১: ম্যাপ লেবেল (5–9s)' : 'সিন-১: ম্যাপ ফ্লাই-ইন';
+        statusText.textContent = (elapsed >= T_LABEL_START && elapsed < T_LABEL_END) ? 'সিন-১: ম্যাপ লেবেল (4–7s)' : 'সিন-১: ম্যাপ ফ্লাই-ইন';
       } else if (elapsed >= T_MAP_END && elapsed < T_INTRO_END) {
         highlightTimeCard(0);
         clearAllOverlays();
