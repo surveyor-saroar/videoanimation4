@@ -41,6 +41,12 @@
       justify-content: center;
     }
 
+    /* ছবি লোড না হলে যেন ব্রাউজারের কোনো সাদা alt লেখা না দেখায় */
+    img {
+      color: transparent;
+      font-size: 0;
+    }
+
     /* ম্যাপ পুরো স্ক্রিনজুড়ে */
     #map {
       position: fixed;
@@ -73,7 +79,7 @@
       opacity: 1;
     }
 
-    /* ১২:১৬ স্বচ্ছ কাজের এরিয়া + চিকন সাদা ড্যাশড বর্ডার (উপরের লাইন স্বচ্ছ সাদা) */
+    /* ১২:১৬ স্বচ্ছ কাজের এরিয়া + চিকন সাদা ড্যাশড বর্ডার */
     #workArea {
       position: relative;
       z-index: 10;
@@ -459,7 +465,7 @@
       100% { opacity: 0; transform: translateX(28px); }
     }
 
-    /* দ্বিতীয় ছবি: ধাপ-১-এর মতো প্রস্থ থেকে (width: 0%) সংকুচিত হয়ে/টেনে 24.25% এ বসবে, মাঝে 1.5% ফাঁকা */
+    /* দ্বিতীয় ছবি: ধাপ-১-এর মতো প্রস্থ থেকে (width: 0%) টেনে/সংকুচিত হয়ে 24.25% এ বসবে, মাঝে 1.5% ফাঁকা */
     .scene4-second-box {
       position: absolute; left: 50.75%; bottom: calc(1.5in + 24px); width: 0%; height: 20%;
       border: none; background: transparent;
@@ -667,16 +673,16 @@
 
     /* সিন-১: লিডার ছাড়া শুধু “শালবন বিহার” — গম্বুজের ওপর থেকে 5–8s সুইফ হয়ে বাম থেকে ডানে যাবে */
     .map-swing-label {
-      display: inline-flex;
+      display: none;
       align-items: center;
       white-space: nowrap;
       pointer-events: none;
       opacity: 0;
       transform: translate(-50%, -100%) translateX(-52px) skewX(-14deg) rotate(-5deg);
       transform-origin: center bottom;
-      transition: opacity 0.18s ease-in-out;
     }
     .map-swing-label.slide-right {
+      display: inline-flex;
       opacity: 1;
       animation: mapSwingDome5to8s 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -739,9 +745,9 @@
           <div class="scene1-queen-label">রানী ময়নামতি</div>
           <div id="ref2TitleWild" class="ref2-text-wild">রাজা <span class="yellow-font-word">মানিক চন্দ্র</span></div>
           <div id="ref2MediaBox" class="ref2-media-box">
-            <img class="manik-base-img" src="manik01.png" alt="manik01" />
+            <img class="manik-base-img" src="manik01.png" alt="" onerror="this.style.visibility='hidden'" />
             <div class="scene1-woman-overlay">
-              <img src="woman.png" alt="woman" />
+              <img src="woman.png" alt="" onerror="this.style.visibility='hidden'" />
             </div>
           </div>
         </div>
@@ -759,7 +765,7 @@
             <rect x="235" y="235" width="10" height="10" fill="#facc15" />
           </svg>
           <div class="scene2-caption-top-right-dot">রাজা মানিক চন্দ্র</div>
-          <div class="equal-card-media"><img src="manik01.png" alt="manik01" /></div>
+          <div class="equal-card-media"><img src="manik01.png" alt="" onerror="this.style.visibility='hidden'" /></div>
         </div>
 
         <div id="cardCenterWoman" class="equal-grid-card">
@@ -770,7 +776,7 @@
             <rect x="235" y="235" width="10" height="10" fill="#facc15" />
           </svg>
           <div class="scene2-caption-top-right-dot">রানী ময়নামতি</div>
-          <div class="equal-card-media"><img src="woman.png" alt="woman" /></div>
+          <div class="equal-card-media"><img src="woman.png" alt="" onerror="this.style.visibility='hidden'" /></div>
         </div>
       </div>
     </div>
@@ -781,7 +787,7 @@
         <div class="scene3-label-left-to-right">রানী ময়নামতি</div>
         <div id="scene3MaskBox" class="scene3-mask-box">
           <div class="single-inner-clip">
-            <div class="single-locked-card"><img src="woman.png" alt="woman" /></div>
+            <div class="single-locked-card"><img src="woman.png" alt="" onerror="this.style.visibility='hidden'" /></div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
           <span class="ae-handle bl"></span><span class="ae-handle br"></span>
@@ -795,14 +801,14 @@
         <div id="scene4MaskBox" class="scene4-mask-box">
           <div class="scene4-locked-right-label">রানী ময়নামতি</div>
           <div class="single-inner-clip">
-            <div class="single-locked-card"><img src="woman.png" alt="woman" /></div>
+            <div class="single-locked-card"><img src="woman.png" alt="" onerror="this.style.visibility='hidden'" /></div>
           </div>
         </div>
 
         <div id="scene4SecondCard" class="scene4-second-box">
           <div class="scene4-second-label">রাজা মানিক চন্দ্র</div>
           <div class="single-inner-clip">
-            <div class="single-locked-card"><img src="manik01.png" alt="manik01" /></div>
+            <div class="single-locked-card"><img src="manik01.png" alt="" onerror="this.style.visibility='hidden'" /></div>
           </div>
         </div>
       </div>
@@ -815,7 +821,7 @@
           <div id="scene5RightLabel" class="scene5-swing-right-label">রানী ময়নামতি</div>
           <div class="single-inner-clip">
             <div class="scene5-pair-grid">
-              <div class="scene5-pair-card woman-card"><img src="woman.png" alt="woman" /></div>
+              <div class="scene5-pair-card woman-card"><img src="woman.png" alt="" onerror="this.style.visibility='hidden'" /></div>
             </div>
           </div>
           <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
@@ -1000,23 +1006,25 @@
     function syncMapLabelState(elapsedMs) {
       if (mapLabelPlayedOnce) {
         swingLabelEl.classList.remove('slide-right');
-        swingLabelEl.style.opacity = '0';
+        swingLabelEl.style.display = 'none';
         return;
       }
       if (elapsedMs < T_LABEL_START) {
         labelSlideTriggered = false;
         swingLabelEl.classList.remove('slide-right');
+        swingLabelEl.style.display = 'none';
         return;
       }
       if (elapsedMs >= T_LABEL_END) {
         mapLabelPlayedOnce = true;
         swingLabelEl.classList.remove('slide-right');
-        swingLabelEl.style.opacity = '0';
+        swingLabelEl.style.display = 'none';
         return;
       }
       if (!labelSlideTriggered) {
         labelSlideTriggered = true;
         swingLabelEl.classList.remove('slide-right');
+        swingLabelEl.style.display = 'inline-flex';
         void swingLabelEl.offsetWidth;
       }
       swingLabelEl.classList.add('slide-right');
@@ -1157,7 +1165,7 @@
       scene4PhaseKey = '';
       scene5PairStarted = false;
       labelSlideTriggered = false;
-      mapLabelPlayedOnce = false;
+      mapLabelPlayedOnce = startAtMs >= T_LABEL_END;
       isRunning = true;
       clearAllOverlays();
       flashEl.classList.remove('flash');
