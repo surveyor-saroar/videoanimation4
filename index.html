@@ -149,7 +149,7 @@
       100% { opacity: 0.38; transform: translateX(0) scale(1); }
     }
 
-    /* সিন-১: স্বচ্ছ গ্রিড স্টেজ */
+    /* সিন-১: শুধু ক্রসহেয়ার গ্রিড স্টেজ */
     #scene1Stage {
       position: absolute;
       inset: 0;
@@ -164,7 +164,6 @@
     }
     #scene1Stage.active { opacity: 1; transform: scale(1); }
 
-    /* ক্রসহেয়ার গ্রিড */
     .ref1-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s ease-in-out; }
     .ref1-layer.show { opacity: 1; }
     .ref1-v {
@@ -247,160 +246,15 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
-    .ref2-layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.22s ease-in-out; }
-    .ref2-layer.show { opacity: 1; }
-    .ref2-frame-wrap { position: absolute; inset: 0; transform-origin: center center; transform: scale(0.85); }
-    .ref2-frame-wrap.burst-in { animation: ref2BurstIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    @keyframes ref2BurstIn { 0% { transform: scale(0.24); opacity: 0.2; } 75% { transform: scale(0.89); opacity: 1; } 100% { transform: scale(0.85); opacity: 1; } }
-    .ref2-frame-wrap.shrink-smooth { animation: ref2ShrinkSmooth 2s ease-in-out forwards; }
-    @keyframes ref2ShrinkSmooth { 0% { transform: scale(0.85); } 100% { transform: scale(0.5); } }
-    .ref2-frame-wrap.shrink-hold { transform: scale(0.5); }
-
-    /* সিন-১: ref2 মিডিয়া বক্স */
-    .ref2-media-box {
-      position: absolute; left: 25%; right: 25%; top: 30%; bottom: 30%;
-      border: none;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.45);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(250, 204, 21, 0.14);
-      overflow: hidden;
-      z-index: 6;
-    }
-    .ref2-media-box .manik-base-img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
-
-    .scene1-woman-overlay {
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 0%;
-      height: 100%;
-      border-left: 2px solid #facc15;
-      background: rgba(15, 23, 42, 0.88);
-      overflow: hidden;
-      z-index: 10;
-      opacity: 0;
-      transform-origin: right center;
-    }
-    .scene1-woman-overlay img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
-    .ref2-layer.woman-pull .scene1-woman-overlay { opacity: 1; animation: womanOverlayPull1s 1s ease-in-out forwards; }
-    @keyframes womanOverlayPull1s { 0% { width: 0%; opacity: 0.35; } 100% { width: 100%; opacity: 1; } }
-    .ref2-layer.woman-done .scene1-woman-overlay { opacity: 1; width: 100%; }
-
-    .scene1-queen-label {
-      position: absolute;
-      left: 25%;
-      bottom: calc(70% + 10px);
-      color: #ffffff;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      white-space: nowrap;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-      opacity: 0;
-      z-index: 14;
-    }
-    .ref2-layer.queen-swift .scene1-queen-label { animation: queenSwiftVanish1s 1s ease-in-out forwards; }
-    @keyframes queenSwiftVanish1s { 0% { opacity: 0; transform: translateX(28px); } 45% { opacity: 1; transform: translateX(-28px); } 100% { opacity: 0; transform: translateX(-64px); } }
-    .ref2-layer.woman-done .scene1-queen-label { opacity: 0; transform: translateX(-64px); }
-
-    /* সিন-১: ৪-কর্নার পিক্সেল বক্স */
-    .corner-pixel { position: absolute; width: 10px; height: 10px; border-radius: 0; background: #facc15; box-shadow: 0 0 15px rgba(250, 204, 21, 0.95); z-index: 12; }
-    .ref2-layer.box-10px .corner-pixel { width: 10px; height: 10px; border-radius: 0; box-shadow: 0 0 15px rgba(250, 204, 21, 0.95); }
-    .cp-tl { left: 25%; top: 30%; transform: translate(-50%, -50%); }
-    .cp-tr { right: 25%; top: 30%; transform: translate(50%, -50%); }
-    .cp-bl { left: 25%; bottom: 30%; transform: translate(-50%, 50%); }
-    .cp-br { right: 25%; bottom: 30%; transform: translate(50%, 50%); }
-
-    .ref2-text-wild {
-      position: absolute;
-      right: 6%;
-      bottom: calc(70% + 10px);
-      color: #f8fafc;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 40px;
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.5px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88);
-      transform-origin: bottom right;
-      white-space: nowrap;
-      z-index: 14;
-    }
-    .ref2-text-wild .yellow-font-word { color: #facc15; }
-    .ref2-layer.title-swift .ref2-text-wild { animation: ref2TitleSwiftSwap 1s ease-in-out forwards; }
-    @keyframes ref2TitleSwiftSwap { 0% { opacity: 1; transform: translateX(0); } 45% { opacity: 0; transform: translateX(-28px); } 55% { opacity: 0; transform: translateX(35px); } 100% { opacity: 1; transform: translateX(0); } }
-    .ref2-frame-wrap.shrink-hold .ref2-text-wild { transform: scale(2); }
-    .ref2-frame-wrap.shrink-smooth .ref2-text-wild { animation: ref2TextCounterScale 2s ease-in-out forwards; }
-    @keyframes ref2TextCounterScale { 0% { transform: scale(1.176); } 100% { transform: scale(2); } }
-
-    /* সিন-২ */
-    #scene2Stage { position: absolute; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: transparent; transition: opacity 0.24s ease-in-out; }
-    #scene2Stage.active { opacity: 1; }
-    .scene2-container { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: 44px; }
-    .equal-grid-card { position: relative; width: 200px; height: 200px; opacity: 0; transform: scale(0.15) translateY(16px); transition: opacity 0.24s ease-out, transform 0.52s cubic-bezier(0.16, 1, 0.3, 1); }
-    #cardTopManik.lift-from-center { opacity: 1; animation: manikLiftToTop 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes manikLiftToTop { 0% { transform: translateY(122px) scale(1); } 100% { transform: translateY(0) scale(1); } }
-    .equal-grid-card.pop-in { opacity: 1; transform: scale(1) translateY(0px); }
-    .equal-grid-card svg.grid-ext-svg { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); z-index: 7; pointer-events: none; overflow: visible; }
-    .equal-card-media {
-      position: relative; width: 100%; height: 100%;
-      overflow: hidden;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.45);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(250, 204, 21, 0.14);
-      border: none;
-      z-index: 2;
-    }
-    .equal-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; transform: scale(1.16); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-    .equal-grid-card.burst-zoom .equal-card-media img { transform: scale(1); }
-
-    .scene2-caption-top-right-dot {
-      position: absolute; right: 0; bottom: calc(100% + 8px);
-      color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 20px; font-weight: 700;
-      white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
-    }
-
-    /* কমন স্টেজ ও ৪টি হলুদ বর্গাকার হ্যান্ডেল (সিন-৩ ও সিন-৫-এর জন্য) */
+    /* সিন-৪ স্টেজ */
     .ae-grid-stage { position: absolute; inset: 0; z-index: 65; pointer-events: none; opacity: 0; transition: opacity 0.26s ease-in-out; }
     .ae-grid-stage.active { opacity: 1; }
-    .ae-handle { position: absolute; width: 11px; height: 11px; background: #facc15; border: 1.5px solid #fef08a; box-sizing: border-box; z-index: 12; }
-    .ae-handle.tl { left: -5.5px; top: -5.5px; }
-    .ae-handle.tr { right: -5.5px; top: -5.5px; }
-    .ae-handle.bl { left: -5.5px; bottom: -5.5px; }
-    .ae-handle.br { right: -5.5px; bottom: -5.5px; }
-
     .scene-shrink-wrap { position: absolute; inset: 0; transform-origin: center center; transform: scale(1); }
-    .ae-grid-stage.shrink-smooth .scene-shrink-wrap { animation: sceneEaseShrink 1.6s ease-in-out forwards; }
-    @keyframes sceneEaseShrink { 0% { transform: scale(1); } 100% { transform: scale(0.72); } }
-    .ae-grid-stage.shrink-hold .scene-shrink-wrap { transform: scale(0.72); }
 
-    /* সিন-৩ */
-    .scene3-mask-box {
-      position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
-      border: none; background: transparent;
-      box-sizing: border-box; transform-origin: top left;
-    }
-    #scene3Stage.pull-2s .scene3-mask-box { animation: exactBoxPull2s 2s ease-in-out forwards; }
-    @keyframes exactBoxPull2s { 0% { width: 0%; height: 0%; } 100% { width: 68%; height: 30%; } }
-    #scene3Stage.pull-done .scene3-mask-box,
-    #scene3Stage.shrink-smooth .scene3-mask-box,
-    #scene3Stage.shrink-hold .scene3-mask-box { width: 68%; height: 30%; }
-
-    .scene3-label-left-to-right {
-      position: absolute; left: 16%; top: calc(35% - 30px);
-      color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 20px; font-weight: 700;
-      white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); opacity: 0; transform: translateX(-24px);
-    }
-    #scene3Stage.pull-2s .scene3-label-left-to-right,
-    #scene3Stage.pull-done .scene3-label-left-to-right,
-    #scene3Stage.shrink-smooth .scene3-label-left-to-right,
-    #scene3Stage.shrink-hold .scene3-label-left-to-right { animation: slideLeftToRight 1.2s ease-in-out forwards; }
-    @keyframes slideLeftToRight { 0% { opacity: 0; transform: translateX(-24px); } 100% { opacity: 1; transform: translateX(0); } }
-
-    .single-inner-clip { position: absolute; inset: 0; overflow: visible; padding: 6px; z-index: 4; }
+    .single-inner-clip { position: absolute; inset: 0; overflow: visible; padding: 0; z-index: 4; height: 100%; }
     .single-locked-card {
       width: 100%; height: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 14px;
       background: rgba(15, 23, 42, 0.55);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(250, 204, 21, 0.14);
@@ -409,16 +263,6 @@
     .single-locked-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
     /* সিন-৪: নিচ থেকে 1in উপরে, মাঝে 3% ফাঁকা, চূড়ান্ত দুটি ছবি মিলে 50% (23.5% + 3% + 23.5% = 50%) */
-    #scene4Stage .single-inner-clip {
-      padding: 0;
-      height: 100%;
-    }
-    #scene4Stage .single-locked-card {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 14px;
-      height: 100%;
-    }
-
     .scene4-mask-box {
       position: absolute; left: 16%; bottom: 1in; width: 68%; height: 20%;
       border: none; background: transparent;
@@ -511,49 +355,6 @@
       color: #fde047; font-family: 'Baloo Da 2', sans-serif; font-size: 16px; font-weight: 700;
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
-
-    /* সিন-৫ */
-    .scene5-mask-box {
-      position: absolute; left: 16%; top: 35%; width: 0%; height: 0%;
-      border: none; background: transparent;
-      box-sizing: border-box; transform-origin: top left;
-    }
-    #scene5Stage.pull-pair-2s .scene5-mask-box { animation: scene5BoxPull2s 2s ease-in-out forwards; }
-    @keyframes scene5BoxPull2s { 0% { width: 0%; height: 0%; opacity: 0.35; } 100% { width: 68%; height: 30%; opacity: 1; } }
-    #scene5Stage.pair-ready .scene5-mask-box,
-    #scene5Stage.shrink-smooth .scene5-mask-box,
-    #scene5Stage.shrink-hold .scene5-mask-box { width: 68%; height: 30%; opacity: 1; }
-
-    .scene5-swing-right-label {
-      position: absolute; top: -28px; right: 0;
-      color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 16px; font-weight: 700;
-      white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
-      opacity: 0; transform: translateX(-110%);
-    }
-    #scene5Stage.pull-pair-2s .scene5-swing-right-label,
-    #scene5Stage.pair-ready .scene5-swing-right-label,
-    #scene5Stage.shrink-smooth .scene5-swing-right-label,
-    #scene5Stage.shrink-hold .scene5-swing-right-label {
-      animation: scene5SwingToRightEdge 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes scene5SwingToRightEdge {
-      0% { opacity: 0; transform: translateX(-110%); }
-      45% { opacity: 1; transform: translateX(12px); }
-      75% { opacity: 1; transform: translateX(-4px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-
-    .scene5-pair-grid { display: grid; grid-template-columns: 1fr; gap: 6px; width: 100%; height: 100%; }
-    .scene5-pair-card {
-      width: 100%; height: 100%;
-      border: none;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.55);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(250, 204, 21, 0.14);
-      overflow: hidden;
-    }
-    .scene5-pair-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .scene5-pair-card.woman-card img { object-position: center 22%; }
 
     /* কন্ট্রোল কার্ড */
     .side-left {
@@ -689,7 +490,7 @@
       z-index: 2;
     }
 
-    /* সিন-১: লিডার ছাড়া শুধু “শালবন বিহার” — গম্বুজের ওপর থেকে 5–8s সুইফ হয়ে বাম থেকে ডানে যাবে */
+    /* সিন-১: লিডার ছাড়া শুধু “শালবন বিহার” */
     .map-swing-label {
       display: none;
       align-items: center;
@@ -712,22 +513,10 @@
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.92);
     }
     @keyframes mapSwingDome5to8s {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -100%) translateX(-52px) skewX(-14deg) rotate(-5deg);
-      }
-      18% {
-        opacity: 1;
-        transform: translate(-50%, -100%) translateX(-14px) skewX(-14deg) rotate(-5deg);
-      }
-      72% {
-        opacity: 1;
-        transform: translate(-50%, -100%) translateX(46px) skewX(-14deg) rotate(-5deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -100%) translateX(68px) skewX(-14deg) rotate(-5deg);
-      }
+      0% { opacity: 0; transform: translate(-50%, -100%) translateX(-52px) skewX(-14deg) rotate(-5deg); }
+      18% { opacity: 1; transform: translate(-50%, -100%) translateX(-14px) skewX(-14deg) rotate(-5deg); }
+      72% { opacity: 1; transform: translate(-50%, -100%) translateX(46px) skewX(-14deg) rotate(-5deg); }
+      100% { opacity: 0; transform: translate(-50%, -100%) translateX(68px) skewX(-14deg) rotate(-5deg); }
     }
   </style>
 </head>
@@ -747,7 +536,7 @@
       </div>
     </div>
 
-    <!-- সিন-১ -->
+    <!-- সিন-১: শুধু ক্রসহেয়ার -->
     <div id="scene1Stage">
       <div id="ref1Layer" class="ref1-layer">
         <div class="ref1-v"></div><div class="ref1-h"></div>
@@ -755,61 +544,6 @@
         <div class="ref1-sub-top">STILLNESS<br>HAS ITS<br>OWN<br>SOUND.</div>
         <div class="ref1-sub-bot">SOME<br>JOURNEYS<br>MOVE SLOW</div>
         <div class="ref1-horizon">MAINAMATI</div>
-      </div>
-      <div id="ref2Layer" class="ref2-layer">
-        <div id="ref2FrameWrap" class="ref2-frame-wrap">
-          <div class="corner-pixel cp-tl"></div><div class="corner-pixel cp-tr"></div>
-          <div class="corner-pixel cp-bl"></div><div class="corner-pixel cp-br"></div>
-          <div class="scene1-queen-label">রানী ময়নামতি</div>
-          <div id="ref2TitleWild" class="ref2-text-wild">রাজা <span class="yellow-font-word">মানিক চন্দ্র</span></div>
-          <div id="ref2MediaBox" class="ref2-media-box">
-            <img class="manik-base-img" src="manik01.png" alt="" onerror="this.style.visibility='hidden'" />
-            <div class="scene1-woman-overlay">
-              <img src="woman.png" alt="" onerror="this.style.visibility='hidden'" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- সিন-২ -->
-    <div id="scene2Stage">
-      <div class="scene2-container">
-        <div id="cardTopManik" class="equal-grid-card">
-          <svg class="grid-ext-svg" viewBox="0 0 280 280" fill="none">
-            <rect x="35" y="35" width="10" height="10" fill="#facc15" />
-            <rect x="235" y="35" width="10" height="10" fill="#facc15" />
-            <rect x="35" y="235" width="10" height="10" fill="#facc15" />
-            <rect x="235" y="235" width="10" height="10" fill="#facc15" />
-          </svg>
-          <div class="scene2-caption-top-right-dot">রাজা মানিক চন্দ্র</div>
-          <div class="equal-card-media"><img src="manik01.png" alt="" onerror="this.style.visibility='hidden'" /></div>
-        </div>
-
-        <div id="cardCenterWoman" class="equal-grid-card">
-          <svg class="grid-ext-svg" viewBox="0 0 280 280" fill="none">
-            <rect x="35" y="35" width="10" height="10" fill="#facc15" />
-            <rect x="235" y="35" width="10" height="10" fill="#facc15" />
-            <rect x="35" y="235" width="10" height="10" fill="#facc15" />
-            <rect x="235" y="235" width="10" height="10" fill="#facc15" />
-          </svg>
-          <div class="scene2-caption-top-right-dot">রানী ময়নামতি</div>
-          <div class="equal-card-media"><img src="woman.png" alt="" onerror="this.style.visibility='hidden'" /></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- সিন-৩ -->
-    <div id="scene3Stage" class="ae-grid-stage">
-      <div class="scene-shrink-wrap">
-        <div class="scene3-label-left-to-right">রানী ময়নামতি</div>
-        <div id="scene3MaskBox" class="scene3-mask-box">
-          <div class="single-inner-clip">
-            <div class="single-locked-card"><img src="woman.png" alt="" onerror="this.style.visibility='hidden'" /></div>
-          </div>
-          <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
-          <span class="ae-handle bl"></span><span class="ae-handle br"></span>
-        </div>
       </div>
     </div>
 
@@ -831,25 +565,9 @@
         </div>
       </div>
     </div>
-
-    <!-- সিন-৫ -->
-    <div id="scene5Stage" class="ae-grid-stage">
-      <div class="scene-shrink-wrap">
-        <div id="scene5MaskBox" class="scene5-mask-box">
-          <div id="scene5RightLabel" class="scene5-swing-right-label">রানী ময়নামতি</div>
-          <div class="single-inner-clip">
-            <div class="scene5-pair-grid">
-              <div class="scene5-pair-card woman-card"><img src="woman.png" alt="" onerror="this.style.visibility='hidden'" /></div>
-            </div>
-          </div>
-          <span class="ae-handle tl"></span><span class="ae-handle tr"></span>
-          <span class="ae-handle bl"></span><span class="ae-handle br"></span>
-        </div>
-      </div>
-    </div>
   </div>
 
-  <!-- বামে: স্ট্যাটাস + প্রতিটি সিন কার্ডে টাইম সহ একসাথে বাটন -->
+  <!-- বামে: স্ট্যাটাস + সিন-১ ও সিন-৪ বাটন -->
   <div class="side-left">
     <div id="statusIndicator" class="status-indicator">
       <span class="status-dot"></span>
@@ -857,33 +575,21 @@
     </div>
     <div class="jump-col">
       <button type="button" id="s1LeftBtn" class="jump-btn" onclick="startSequence(0)">
-        <span>সিন কার্ড ১</span><span class="btn-time">00:00–00:25</span>
+        <span>সিন কার্ড ১</span><span class="btn-time">00:00–00:15</span>
       </button>
-      <button type="button" id="s2LeftBtn" class="jump-btn" onclick="startSequence(25500)">
-        <span>সিন কার্ড ২</span><span class="btn-time">00:25–00:31</span>
-      </button>
-      <button type="button" id="s3LeftBtn" class="jump-btn" onclick="startSequence(31000)">
-        <span>সিন কার্ড ৩</span><span class="btn-time">00:31–00:46</span>
-      </button>
-      <button type="button" id="s4LeftBtn" class="jump-btn" onclick="startSequence(46500)">
-        <span>সিন কার্ড ৪</span><span class="btn-time">00:46–01:01</span>
-      </button>
-      <button type="button" id="s5LeftBtn" class="jump-btn" onclick="startSequence(61500)">
-        <span>সিন কার্ড ৫</span><span class="btn-time">01:01–01:17</span>
+      <button type="button" id="s4LeftBtn" class="jump-btn" onclick="startSequence(15000)">
+        <span>সিন কার্ড ৪</span><span class="btn-time">00:15–00:30</span>
       </button>
     </div>
   </div>
 
-  <!-- ডানে: প্রতিটি সিনের আলাদা আলাদা টাইম কার্ড -->
+  <!-- ডানে: টাইম কার্ড -->
   <div class="side-right">
     <div class="ctrl-btn time-btn">
-      <span id="timeDisplay">00:00 / 01:17</span>
+      <span id="timeDisplay">00:00 / 00:30</span>
     </div>
-    <div id="s1TimeCard" class="ctrl-btn scene-time-card">সিন-১: 00:00 – 00:25</div>
-    <div id="s2TimeCard" class="ctrl-btn scene-time-card">সিন-২: 00:25 – 00:31</div>
-    <div id="s3TimeCard" class="ctrl-btn scene-time-card">সিন-৩: 00:31 – 00:46</div>
-    <div id="s4TimeCard" class="ctrl-btn scene-time-card">সিন-৪: 00:46 – 01:01</div>
-    <div id="s5TimeCard" class="ctrl-btn scene-time-card">সিন-৫: 01:01 – 01:17</div>
+    <div id="s1TimeCard" class="ctrl-btn scene-time-card">সিন-১: 00:00 – 00:15</div>
+    <div id="s4TimeCard" class="ctrl-btn scene-time-card">সিন-৪: 00:15 – 00:30</div>
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -906,24 +612,13 @@
     const MAP_REFY_INTERVAL_MS = 10000;
     const WHITE_ARROW_DURATION_MS = 4000;
 
-    const T_RISE_START        = 3000;
-    const T_RISE_END          = 4000;
-    const T_LABEL_START       = 5000;
-    const T_LABEL_END         = 8000;
-    const T_MAP_END           = 10000;
-    const T_INTRO_END         = 15000;
-    const T_BURST_END         = 18000;
-    const T_SHRINK_SMOOTH_END = 20000;
-    const T_SHRINK_HOLD_END   = 25000;
-    const T_TRANS1_MID        = 25500;
-    const T_TRANS1_END        = 26000;
-    const T_SCENE2_END        = 30500;
-    const T_SCENE3_START      = 31000;
-    const T_SCENE3_END        = 46000;
-    const T_SCENE4_START      = 46500;
-    const T_SCENE4_END        = 61500;
-    const T_SCENE5_START      = 61500;
-    const TOTAL_DURATION_MS   = 77000;
+    const T_RISE_START      = 3000;
+    const T_RISE_END        = 4000;
+    const T_LABEL_START     = 5000;
+    const T_LABEL_END       = 8000;
+    const T_MAP_END         = 10000;
+    const T_SCENE4_START    = 15000;
+    const TOTAL_DURATION_MS = 30000;
 
     function uvToLngLat(u, v) {
       const lng = (1 - u) * (1 - v) * SW[0] + u * (1 - v) * SE[0] + (1 - u) * v * NW[0] + u * v * NE[0];
@@ -1086,53 +781,28 @@
     const motionTilesEl = document.getElementById('motionTilesOverlay');
     const scene1Stage = document.getElementById('scene1Stage');
     const ref1Layer = document.getElementById('ref1Layer');
-    const ref2Layer = document.getElementById('ref2Layer');
-    const ref2FrameWrap = document.getElementById('ref2FrameWrap');
-    const ref2TitleWild = document.getElementById('ref2TitleWild');
-    const scene2Stage = document.getElementById('scene2Stage');
-    const cardTopManik = document.getElementById('cardTopManik');
-    const cardCenterWoman = document.getElementById('cardCenterWoman');
-    const scene3Stage = document.getElementById('scene3Stage');
     const scene4Stage = document.getElementById('scene4Stage');
-    const scene5Stage = document.getElementById('scene5Stage');
-    const scene5RightLabel = document.getElementById('scene5RightLabel');
 
     const statusText = document.getElementById('statusText');
     const timeDisplay = document.getElementById('timeDisplay');
-    const timeCards = [
-      document.getElementById('s1TimeCard'),
-      document.getElementById('s2TimeCard'),
-      document.getElementById('s3TimeCard'),
-      document.getElementById('s4TimeCard'),
-      document.getElementById('s5TimeCard')
-    ];
-    const leftSceneBtns = [
-      document.getElementById('s1LeftBtn'),
-      document.getElementById('s2LeftBtn'),
-      document.getElementById('s3LeftBtn'),
-      document.getElementById('s4LeftBtn'),
-      document.getElementById('s5LeftBtn')
-    ];
+    const s1TimeCard = document.getElementById('s1TimeCard');
+    const s4TimeCard = document.getElementById('s4TimeCard');
+    const s1LeftBtn = document.getElementById('s1LeftBtn');
+    const s4LeftBtn = document.getElementById('s4LeftBtn');
 
-    function highlightTimeCard(index) {
-      timeCards.forEach((el, idx) => {
-        if (!el) return;
-        el.classList.toggle('active-time', idx === index);
-      });
-      leftSceneBtns.forEach((el, idx) => {
-        if (!el) return;
-        el.classList.toggle('active-scene-btn', idx === index);
-      });
+    function highlightScene(isScene4) {
+      s1TimeCard.classList.toggle('active-time', !isScene4);
+      s1LeftBtn.classList.toggle('active-scene-btn', !isScene4);
+      s4TimeCard.classList.toggle('active-time', isScene4);
+      s4LeftBtn.classList.toggle('active-scene-btn', isScene4);
     }
 
     let rafId = null, isRunning = false, sequenceStartPerf = 0, pausedElapsedMs = 0;
-    let lastFlyCycle = -1, scene1TitleSwapped = false, liftBurstTriggered = false, scene3PullStarted = false, scene4PhaseKey = '', scene5PairStarted = false;
+    let lastFlyCycle = -1, scene4PhaseKey = '';
 
     function formatTime(ms) {
-      const s = Math.min(77, Math.floor(ms / 1000));
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return `0${m}:${String(rem).padStart(2, '0')} / 01:17`;
+      const s = Math.min(30, Math.floor(ms / 1000));
+      return `00:${String(s).padStart(2, '0')} / 00:30`;
     }
     function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
     function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
@@ -1141,35 +811,16 @@
     function getCustomBearing(elapsedMs) {
       if (elapsedMs <= 10000) return lerp(0, 45, easeInOutSine(elapsedMs / 10000));
       if (elapsedMs <= 20000) return lerp(45, 90, easeInOutSine((elapsedMs - 10000) / 10000));
-      if (elapsedMs <= 40000) return lerp(90, 180, easeInOutSine((elapsedMs - 20000) / 20000));
-      const returnDuration = Math.max(1, TOTAL_DURATION_MS - 40000);
-      const t = Math.min(1, (elapsedMs - 40000) / returnDuration);
-      return lerp(180, 0, easeInOutSine(t));
+      const returnDuration = Math.max(1, TOTAL_DURATION_MS - 20000);
+      const t = Math.min(1, (elapsedMs - 20000) / returnDuration);
+      return lerp(90, 0, easeInOutSine(t));
     }
 
     function clearAllOverlays() {
       scene1Stage.classList.remove('active');
       ref1Layer.classList.remove('show');
-      ref2Layer.classList.remove('show', 'box-10px', 'woman-pull', 'woman-done', 'queen-swift', 'title-swift');
-      ref2FrameWrap.classList.remove('burst-in', 'shrink-smooth', 'shrink-hold');
-      ref2TitleWild.innerHTML = 'রাজা <span class="yellow-font-word">মানিক চন্দ্র</span>';
-      scene2Stage.classList.remove('active');
-      cardTopManik.classList.remove('pop-in', 'burst-zoom', 'lift-from-center');
-      cardCenterWoman.classList.remove('pop-in', 'burst-zoom');
-      scene3Stage.classList.remove('active', 'pull-2s', 'pull-done', 'shrink-smooth', 'shrink-hold');
       scene4Stage.classList.remove('active', 's4-pull-2s', 's4-hold-68', 's4-dual-move', 's4-dual-hold', 's4-label-4to7s');
       scene4PhaseKey = '';
-      scene5Stage.classList.remove('active', 'pull-pair-2s', 'pair-ready', 'shrink-smooth', 'shrink-hold');
-      scene5RightLabel.textContent = 'রানী ময়নামতি';
-    }
-
-    function triggerLiftAndEqualGrid() {
-      scene2Stage.classList.add('active');
-      cardTopManik.classList.add('lift-from-center', 'burst-zoom');
-      requestAnimationFrame(() => {
-        setTimeout(() => { cardCenterWoman.classList.add('pop-in'); }, 140);
-        setTimeout(() => { cardCenterWoman.classList.add('burst-zoom'); }, 280);
-      });
     }
 
     function startSequence(startAtMs = 0) {
@@ -1178,11 +829,7 @@
       pausedElapsedMs = startAtMs;
       sequenceStartPerf = performance.now() - startAtMs;
       lastFlyCycle = -1;
-      scene1TitleSwapped = false;
-      liftBurstTriggered = false;
-      scene3PullStarted = false;
       scene4PhaseKey = '';
-      scene5PairStarted = false;
       labelSlideTriggered = false;
       mapLabelPlayedOnce = startAtMs >= T_LABEL_END;
       isRunning = true;
@@ -1255,160 +902,43 @@
         });
       }
 
-      const isTransition1 = elapsed >= T_SHRINK_HOLD_END && elapsed < T_TRANS1_END;
-      const isTransition2 = elapsed >= T_SCENE2_END - 500 && elapsed < T_SCENE3_START;
-      const isTransition3 = elapsed >= T_SCENE3_END - 400 && elapsed < T_SCENE4_START;
-      const isTransition4 = elapsed >= T_SCENE4_END - 400 && elapsed < T_SCENE5_START;
-      const isAnyTransition = isTransition1 || isTransition2 || isTransition3 || isTransition4;
-      flashEl.classList.toggle('flash', isAnyTransition);
-      motionTilesEl.classList.toggle('active', isAnyTransition);
+      const isTransition = elapsed >= T_SCENE4_START - 400 && elapsed < T_SCENE4_START;
+      flashEl.classList.toggle('flash', isTransition);
+      motionTilesEl.classList.toggle('active', isTransition);
 
       if (elapsed < T_MAP_END) {
-        highlightTimeCard(0);
-        clearAllOverlays();
+        highlightScene(false);
+        scene4Stage.classList.remove('active');
+        scene1Stage.classList.remove('active');
+        ref1Layer.classList.remove('show');
         statusText.textContent = (elapsed >= T_LABEL_START && elapsed < T_LABEL_END && !mapLabelPlayedOnce) ? 'সিন-১: শালবন বিহার (5–8s)' : 'সিন-১: ম্যাপ ফ্লাই-ইন';
-      } else if (elapsed >= T_MAP_END && elapsed < T_INTRO_END) {
-        highlightTimeCard(0);
-        clearAllOverlays();
+      } else if (elapsed < T_SCENE4_START - 200) {
+        highlightScene(false);
+        scene4Stage.classList.remove('active');
         scene1Stage.classList.add('active');
         ref1Layer.classList.add('show');
         statusText.textContent = 'সিন-১: ময়নামতি,কুমিল্লা (ক্রসহেয়ার)';
-      } else if (elapsed >= T_INTRO_END && elapsed < T_BURST_END) {
-        highlightTimeCard(0);
-        ref1Layer.classList.remove('show');
-        const s1BurstElapsed = elapsed - T_INTRO_END;
-        scene1Stage.classList.add('active');
-        ref2Layer.classList.add('show', 'box-10px');
-        ref2FrameWrap.classList.add('burst-in');
-        if (s1BurstElapsed >= 2000 && s1BurstElapsed < 3000) {
-          ref2Layer.classList.add('woman-pull', 'queen-swift', 'title-swift');
-          if (!scene1TitleSwapped && s1BurstElapsed >= 2450) {
-            scene1TitleSwapped = true;
-            ref2TitleWild.innerHTML = 'রানী <span class="yellow-font-word">ময়নামতি</span>';
-          }
-          statusText.textContent = 'সিন-১: woman.png পুল ও সুইফট সোয়াপ';
-        } else if (s1BurstElapsed >= 3000) {
-          ref2Layer.classList.remove('woman-pull', 'title-swift');
-          ref2Layer.classList.add('woman-done');
-          ref2TitleWild.innerHTML = 'রানী <span class="yellow-font-word">ময়নামতি</span>';
-          statusText.textContent = 'সিন-১: রানী ময়নামতি';
-        } else {
-          scene1TitleSwapped = false;
-          ref2TitleWild.innerHTML = 'রাজা <span class="yellow-font-word">মানিক চন্দ্র</span>';
-          statusText.textContent = 'সিন-১: রাজা মানিক চন্দ্র';
-        }
-      } else if (elapsed >= T_BURST_END && elapsed < T_SHRINK_SMOOTH_END) {
-        highlightTimeCard(0);
-        ref1Layer.classList.remove('show');
-        scene1Stage.classList.add('active');
-        ref2Layer.classList.add('show', 'woman-done');
-        ref2FrameWrap.classList.remove('burst-in');
-        ref2FrameWrap.classList.add('shrink-smooth');
-        statusText.textContent = 'সিন-১: স্মুথ শ্রিঙ্ক';
-      } else if (elapsed >= T_SHRINK_SMOOTH_END && elapsed < T_TRANS1_MID) {
-        highlightTimeCard(0);
-        ref1Layer.classList.remove('show');
-        scene1Stage.classList.add('active');
-        ref2Layer.classList.add('show', 'woman-done');
-        ref2FrameWrap.classList.remove('shrink-smooth');
-        ref2FrameWrap.classList.add('shrink-hold');
-        liftBurstTriggered = false;
-        statusText.textContent = 'সিন-১: হোল্ড';
-      } else if (elapsed >= T_TRANS1_MID && elapsed < T_SCENE3_START - 200) {
-        highlightTimeCard(1);
-        if (!liftBurstTriggered) {
-          clearAllOverlays();
-          liftBurstTriggered = true;
-          triggerLiftAndEqualGrid();
-        }
-        scene3PullStarted = false;
-        statusText.textContent = 'সিন-২: রাজা মানিক চন্দ্র ও রানী ময়নামতি';
-      } else if (elapsed >= T_SCENE3_START - 200 && elapsed < T_SCENE4_START - 200) {
-        highlightTimeCard(2);
+      } else {
+        highlightScene(true);
         scene1Stage.classList.remove('active');
-        scene2Stage.classList.remove('active');
-        scene4Stage.classList.remove('active');
-        scene5Stage.classList.remove('active');
-        scene3Stage.classList.add('active');
-
-        const s3Elapsed = Math.max(0, elapsed - T_SCENE3_START);
-        scene4PhaseKey = '';
-        if (s3Elapsed < 3000) {
-          if (!scene3PullStarted) {
-            scene3PullStarted = true;
-            scene3Stage.classList.remove('pull-done', 'shrink-smooth', 'shrink-hold');
-            void scene3Stage.offsetWidth;
-            scene3Stage.classList.add('pull-2s');
-          }
-          statusText.textContent = 'সিন-৩: লকড পুল (রানী ময়নামতি)';
-        } else if (s3Elapsed < 12000) {
-          scene3Stage.classList.remove('pull-2s', 'shrink-smooth', 'shrink-hold');
-          scene3Stage.classList.add('pull-done');
-          statusText.textContent = 'সিন-৩: হোল্ড';
-        } else if (s3Elapsed < 13600) {
-          scene3Stage.classList.remove('pull-2s', 'shrink-hold');
-          scene3Stage.classList.add('pull-done', 'shrink-smooth');
-          statusText.textContent = 'সিন-৩: স্মুথ শ্রিঙ্ক';
-        } else {
-          scene3Stage.classList.remove('pull-2s', 'shrink-smooth');
-          scene3Stage.classList.add('pull-done', 'shrink-hold');
-          statusText.textContent = 'সিন-৩: শ্রিঙ্ক হোল্ড';
-        }
-      } else if (elapsed >= T_SCENE4_START - 200 && elapsed < T_SCENE5_START - 200) {
-        highlightTimeCard(3);
-        scene1Stage.classList.remove('active');
-        scene2Stage.classList.remove('active');
-        scene3Stage.classList.remove('active');
-        scene5Stage.classList.remove('active');
+        ref1Layer.classList.remove('show');
         scene4Stage.classList.add('active');
 
         const s4Elapsed = Math.max(0, elapsed - T_SCENE4_START);
         const showLabel4to7s = s4Elapsed >= 4000 && s4Elapsed < 7000;
-        scene5PairStarted = false;
 
         if (s4Elapsed < 2000) {
           setScene4Phase('s4-pull-2s', 'pull-68', showLabel4to7s);
           statusText.textContent = 'সিন-৪: পুল ইন (68/20)';
         } else if (s4Elapsed < 2500) {
           setScene4Phase('s4-hold-68', 'hold-68', showLabel4to7s);
-          statusText.textContent = 'সিন-৪: হোল্ড (48.5–49s)';
+          statusText.textContent = 'সিন-৪: হোল্ড';
         } else if (s4Elapsed < 5000) {
           setScene4Phase('s4-dual-move', 'dual-move', showLabel4to7s);
           statusText.textContent = 'সিন-৪: ২ কার্ড পুল (68%) ও সংকোচন (50%, 3% গ্যাপ)';
         } else {
           setScene4Phase('s4-dual-hold', 'dual-hold', showLabel4to7s);
           statusText.textContent = 'সিন-৪: ২ কার্ড হোল্ড (50%, 3% গ্যাপ)';
-        }
-      } else {
-        highlightTimeCard(4);
-        scene1Stage.classList.remove('active');
-        scene2Stage.classList.remove('active');
-        scene3Stage.classList.remove('active');
-        scene4Stage.classList.remove('active');
-        scene5Stage.classList.add('active');
-
-        const s5Elapsed = Math.max(0, elapsed - T_SCENE5_START);
-        if (s5Elapsed < 2000) {
-          if (!scene5PairStarted) {
-            scene5PairStarted = true;
-            scene5Stage.classList.remove('pair-ready', 'shrink-smooth', 'shrink-hold');
-            scene5RightLabel.textContent = 'রানী ময়নামতি';
-            void scene5Stage.offsetWidth;
-            scene5Stage.classList.add('pull-pair-2s');
-          }
-          statusText.textContent = 'সিন-৫: রানী ময়নামতি পুল';
-        } else if (s5Elapsed < 12600) {
-          scene5Stage.classList.remove('pull-pair-2s', 'shrink-smooth', 'shrink-hold');
-          scene5Stage.classList.add('pair-ready');
-          statusText.textContent = 'সিন-৫: হোল্ড';
-        } else if (s5Elapsed < 14200) {
-          scene5Stage.classList.remove('pull-pair-2s', 'shrink-hold');
-          scene5Stage.classList.add('pair-ready', 'shrink-smooth');
-          statusText.textContent = 'সিন-৫: স্মুথ শ্রিঙ্ক';
-        } else {
-          scene5Stage.classList.remove('pull-pair-2s', 'shrink-smooth');
-          scene5Stage.classList.add('pair-ready', 'shrink-hold');
-          statusText.textContent = 'সিন-৫: শ্রিঙ্ক হোল্ড';
         }
       }
 
