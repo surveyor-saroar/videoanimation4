@@ -158,17 +158,16 @@
     }
     #scene1Stage.active { opacity: 1; transform: scale(1); }
 
-    /* ক্রসহেয়ার গ্রিড: ১৫ সেকেন্ড পর্যন্ত দৃশ্যমান, এরপর আর থাকবে না */
+    /* ক্রসহেয়ার গ্রিড: উল্লম্ব রেখা আরও চিকন ও ছোট */
     .ref1-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s ease-in-out; }
     .ref1-layer.show { opacity: 1; }
     .ref1-v {
       position: absolute;
       left: 50%;
-      top: 30.5%;
-      bottom: 30.5%;
-      width: 2.5px;
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 0 8px rgba(255, 255, 255, 0.45);
+      top: 38%;
+      bottom: 38%;
+      width: 1.5px;
+      background: rgba(255, 255, 255, 0.92);
       transform: translateX(-50%);
     }
     .ref1-h {
@@ -390,11 +389,12 @@
     }
     .single-locked-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 
-    /* সিন-৪: প্রথম কার্ড 68% -> 34% (left: 15%), দ্বিতীয় কার্ড 68% ফ্রেমের ভেতরেই স্লাইডিং হয়ে মাঝে 2% গ্যাপ সৃষ্টি করে left: 51% */
+    /* সিন-৪: পুরো 68% গ্রিড জুড়ে ওভারলে, মাঝের ফাঁকা 1.5% (33.25% + 1.5% + 33.25% = 68%) */
     .scene4-mask-box {
       position: absolute; left: 16%; bottom: calc(1.5in + 24px); width: 0%; height: 20%;
       border: none; background: transparent;
       box-sizing: border-box; transform-origin: bottom left;
+      z-index: 5;
     }
     #scene4Stage.s4-pull-2s .scene4-mask-box {
       animation: scene4Pull68x20 2s ease-in-out forwards;
@@ -409,16 +409,17 @@
       height: 20%;
     }
     #scene4Stage.s4-dual-move .scene4-mask-box {
+      left: 16%;
       height: 20%;
       animation: scene4LeftCardMove5to6s 1s ease-in-out forwards;
     }
     @keyframes scene4LeftCardMove5to6s {
       0% { left: 16%; width: 68%; }
-      100% { left: 15%; width: 34%; }
+      100% { left: 16%; width: 33.25%; }
     }
     #scene4Stage.s4-dual-hold .scene4-mask-box {
-      left: 15%;
-      width: 34%;
+      left: 16%;
+      width: 33.25%;
       height: 20%;
     }
 
@@ -439,37 +440,28 @@
       100% { opacity: 0; transform: translateX(28px); }
     }
 
-    /* সিন-৪: দ্বিতীয় কার্ড (বাহির থেকে নয়, 68% ফ্রেমের ভেতরে স্লাইড হয়ে মাঝে 2% গ্যাপে left: 51% এ বসবে) */
+    /* সিন-৪: দ্বিতীয় কার্ড (ডান দিক থেকে টেনে গ্রিডের ভেতরে বামে মাঝ বরাবর এসে 1.5% ফাঁকা রেখে left: 50.75% এ বসবে) */
     .scene4-second-box {
-      position: absolute; left: 51%; bottom: calc(1.5in + 24px); width: 34%; height: 20%;
+      position: absolute; left: 84%; bottom: calc(1.5in + 24px); width: 33.25%; height: 20%;
       border: none; background: transparent;
       box-sizing: border-box;
       opacity: 0;
       pointer-events: none;
-      clip-path: inset(0% 100% 0% 0%);
+      z-index: 6;
     }
     #scene4Stage.s4-dual-move .scene4-second-box {
       opacity: 1;
-      animation: scene4SecondCardSlideInside5to6s 1s ease-in forwards;
+      animation: scene4SecondCardPullFromRight5to6s 1s ease-in-out forwards;
     }
-    @keyframes scene4SecondCardSlideInside5to6s {
-      0% {
-        opacity: 0.4;
-        clip-path: inset(0% 100% 0% 0%);
-        transform: translateX(-18%);
-      }
-      100% {
-        opacity: 1;
-        clip-path: inset(0% 0% 0% 0%);
-        transform: translateX(0%);
-      }
+    @keyframes scene4SecondCardPullFromRight5to6s {
+      0% { left: 84%; opacity: 0.3; clip-path: inset(0% 100% 0% 0%); }
+      100% { left: 50.75%; opacity: 1; clip-path: inset(0% 0% 0% 0%); }
     }
     #scene4Stage.s4-dual-hold .scene4-second-box {
-      left: 51%;
-      width: 34%;
+      left: 50.75%;
+      width: 33.25%;
       opacity: 1;
       clip-path: inset(0% 0% 0% 0%);
-      transform: translateX(0%);
     }
     .scene4-second-label {
       position: absolute; top: -28px; right: 0;
@@ -652,7 +644,7 @@
       z-index: 2;
     }
 
-    /* ম্যাপ লেবেল: 4–7s সময়ে আসে এবং বাম থেকে ডানে স্লাইড করে যায় */
+    /* ম্যাপ লেবেল: 4–7s সময়ে একবার চলে যাওয়ার পর আর আসবে না */
     .map-swing-label {
       display: flex;
       align-items: center;
@@ -771,7 +763,7 @@
       </div>
     </div>
 
-    <!-- সিন-৪ (প্রথম কার্ড 68% -> 34% left:15%, দ্বিতীয় কার্ড 68% ফ্রেমের ভেতরে স্লাইড হয়ে 2% গ্যাপে left:51%) -->
+    <!-- সিন-৪ (পুরো 68% গ্রিড জুড়ে ওভারলে, মাঝে 1.5% ফাঁকা) -->
     <div id="scene4Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene4MaskBox" class="scene4-mask-box">
@@ -976,12 +968,24 @@
       .addTo(map);
 
     let labelSlideTriggered = false;
+    let mapLabelPlayedOnce = false;
     let modelLayerReady = false, lastRiseFactor = -1;
 
     function syncMapLabelState(elapsedMs) {
-      if (elapsedMs < T_LABEL_START || elapsedMs >= T_LABEL_END) {
+      if (mapLabelPlayedOnce) {
+        swingLabelEl.classList.remove('slide-right');
+        swingLabelEl.style.opacity = '0';
+        return;
+      }
+      if (elapsedMs < T_LABEL_START) {
         labelSlideTriggered = false;
         swingLabelEl.classList.remove('slide-right');
+        return;
+      }
+      if (elapsedMs >= T_LABEL_END) {
+        mapLabelPlayedOnce = true;
+        swingLabelEl.classList.remove('slide-right');
+        swingLabelEl.style.opacity = '0';
         return;
       }
       if (!labelSlideTriggered) {
@@ -1208,7 +1212,7 @@
       if (elapsed < T_MAP_END) {
         highlightTimeCard(0);
         clearAllOverlays();
-        statusText.textContent = (elapsed >= T_LABEL_START && elapsed < T_LABEL_END) ? 'সিন-১: ম্যাপ লেবেল (4–7s)' : 'সিন-১: ম্যাপ ফ্লাই-ইন';
+        statusText.textContent = (elapsed >= T_LABEL_START && elapsed < T_LABEL_END && !mapLabelPlayedOnce) ? 'সিন-১: ম্যাপ লেবেল (4–7s)' : 'সিন-১: ম্যাপ ফ্লাই-ইন';
       } else if (elapsed >= T_MAP_END && elapsed < T_INTRO_END) {
         highlightTimeCard(0);
         clearAllOverlays();
@@ -1316,7 +1320,7 @@
           statusText.textContent = 'সিন-৪: হোল্ড (68/20)';
         } else if (s4Elapsed < 6000) {
           setScene4Phase('s4-dual-move', 'dual-move', showLabel4to7s);
-          statusText.textContent = 'সিন-৪: ভেতরে স্লাইড + ২% গ্যাপ';
+          statusText.textContent = 'সিন-৪: ভেতরে স্লাইড + 1.5% গ্যাপ';
         } else {
           setScene4Phase('s4-dual-hold', 'dual-hold', showLabel4to7s);
           statusText.textContent = 'সিন-৪: ২ কার্ড হোল্ড (7–15s)';
