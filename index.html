@@ -356,46 +356,52 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
-    /* নতুন সিন-৩: ১০ সেকেন্ড (0–2s পুল 0%×0% → 68%×20%, 2–5s হোল্ড, 5–6s স্লাইড ও রিসাইজ 34%×20%, 6–10s হোল্ড) */
+    /* সিন-৩: ১ম কার্ড (woman.png) — শুরু: left: 16%, width: 68% (clip-path inset) → চূড়ান্ত: left: 25%, width: 23.5% */
     .scene3-mask-box {
       position: absolute;
       left: 16%;
       bottom: 1in;
-      width: 0%;
-      height: 0%;
+      width: 68%;
+      height: 20%;
       border: none;
       background: transparent;
       box-sizing: border-box;
       transform-origin: bottom left;
       z-index: 5;
-      will-change: left, width, height, opacity;
+      will-change: left, width, clip-path, opacity;
     }
     #scene3Stage.s3-pull-2s .scene3-mask-box {
-      animation: scene3Pull0to68x20 2s ease-in-out forwards;
+      left: 16%;
+      width: 68%;
+      height: 20%;
+      animation: scene3Pull68x20 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes scene3Pull0to68x20 {
-      0% { width: 0%; height: 0%; opacity: 0.35; }
-      100% { width: 68%; height: 20%; opacity: 1; }
+    @keyframes scene3Pull68x20 {
+      0% { clip-path: inset(0 100% 0 0); opacity: 0.35; }
+      100% { clip-path: inset(0 0% 0 0); opacity: 1; }
     }
     #scene3Stage.s3-hold-68 .scene3-mask-box {
       left: 16%;
       width: 68%;
       height: 20%;
+      clip-path: inset(0 0% 0 0);
       opacity: 1;
     }
     #scene3Stage.s3-slide-5to6s .scene3-mask-box {
       height: 20%;
+      clip-path: inset(0 0% 0 0);
       opacity: 1;
-      animation: scene4LeftCardSlide5to6s 1s ease-in-out forwards;
+      animation: scene3CardSlideTo235 1s ease-in-out forwards;
     }
-    @keyframes scene4LeftCardSlide5to6s {
+    @keyframes scene3CardSlideTo235 {
       0% { left: 16%; width: 68%; height: 20%; }
-      100% { left: 16%; width: 34%; height: 20%; }
+      100% { left: 25%; width: 23.5%; height: 20%; }
     }
     #scene3Stage.s3-hold-34 .scene3-mask-box {
-      left: 16%;
-      width: 34%;
+      left: 25%;
+      width: 23.5%;
       height: 20%;
+      clip-path: inset(0 0% 0 0);
       opacity: 1;
     }
 
@@ -609,7 +615,7 @@
       </div>
     </div>
 
-    <!-- নতুন সিন-৩ (১০ সেকেন্ড: শুধু একটি কার্ড) -->
+    <!-- সিন-৩ (১ম কার্ড: woman.png) -->
     <div id="scene3Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene3MaskBox" class="scene3-mask-box">
@@ -1030,16 +1036,16 @@
         const s3Elapsed = Math.max(0, elapsed - T_SCENE3_START);
         if (s3Elapsed < 2000) {
           setScene3Phase('s3-pull-2s', 'pull-0-68');
-          statusText.textContent = 'সিন-৩: পুল ইন (0%→68% × 20%)';
+          statusText.textContent = 'সিন-৩: পুল ইন (left 16%, 68%)';
         } else if (s3Elapsed < 5000) {
           setScene3Phase('s3-hold-68', 'hold-68');
-          statusText.textContent = 'সিন-৩: হোল্ড (68% × 20%)';
+          statusText.textContent = 'সিন-৩: হোল্ড (left 16%, 68%)';
         } else if (s3Elapsed < 6000) {
-          setScene3Phase('s3-slide-5to6s', 'slide-34');
-          statusText.textContent = 'সিন-৩: স্লাইড ও রিসাইজ (34% × 20%)';
+          setScene3Phase('s3-slide-5to6s', 'slide-235');
+          statusText.textContent = 'সিন-৩: স্লাইড ও সংকোচন (left 25%, 23.5%)';
         } else {
-          setScene3Phase('s3-hold-34', 'hold-34');
-          statusText.textContent = 'সিন-৩: হোল্ড (34% × 20%)';
+          setScene3Phase('s3-hold-34', 'hold-235');
+          statusText.textContent = 'সিন-৩: হোল্ড (left 25%, 23.5%)';
         }
       }
 
