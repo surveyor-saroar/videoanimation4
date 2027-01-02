@@ -166,7 +166,6 @@
 
     .ref1-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s ease-in-out; }
     .ref1-layer.show { opacity: 1; }
-    /* ভার্টিক্যাল লাইন চিকন */
     .ref1-v {
       position: absolute;
       left: 50%;
@@ -176,7 +175,6 @@
       background: rgba(255, 255, 255, 0.92);
       transform: translateX(-50%);
     }
-    /* অনুভূমিক রেখা চিকন */
     .ref1-h {
       position: absolute;
       top: 50%;
@@ -209,7 +207,6 @@
       animation: ref1SwiftLeftToRight 1s ease-in-out forwards;
     }
 
-    /* ইংরেজি ডান ও বামের লেখা উজ্জ্বল সাদা */
     .ref1-sub-top {
       position: absolute;
       left: calc(50% + 10px);
@@ -293,7 +290,7 @@
       transform-origin: center center;
     }
 
-    /* সিন-২: সম্পূর্ণ অপরিবর্তিত */
+    /* সিন-২ (৫ সেকেন্ড: 00:15 – 00:20, নিচ থেকে ১ ইঞ্চি উপরে) */
     .scene2-mask-box {
       position: absolute; left: 16%; bottom: 1in; width: 68%; height: 20%;
       border: none; background: transparent;
@@ -304,7 +301,7 @@
     #scene2Stage.s4-pull-2s .scene2-mask-box {
       left: 16%;
       width: 68%;
-      animation: scene4Pull68x20 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: scene4Pull68x20 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes scene4Pull68x20 {
       0% { clip-path: inset(0 100% 0 0); opacity: 0.35; }
@@ -320,7 +317,7 @@
     #scene2Stage.s4-dual-move .scene2-mask-box {
       height: 20%;
       clip-path: inset(0 0% 0 0);
-      animation: scene4LeftCardShrinkTo50 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: scene4LeftCardShrinkTo50 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes scene4LeftCardShrinkTo50 {
       0% { left: 16%; width: 68%; opacity: 1; }
@@ -341,7 +338,7 @@
       opacity: 0;
     }
     #scene2Stage.s4-label-4to7s .scene2-locked-right-label {
-      animation: scene4Label4to7s 3s ease-in-out forwards;
+      animation: scene4Label4to7s 2.2s ease-in-out forwards;
     }
     @keyframes scene4Label4to7s {
       0% { opacity: 0; transform: translateX(-48px); }
@@ -367,7 +364,7 @@
     }
     #scene2Stage.s4-dual-move .scene4-second-box {
       opacity: 1;
-      animation: scene4SecondCardPullTo50 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: scene4SecondCardPullTo50 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes scene4SecondCardPullTo50 {
       0%   { right: 16%; width: 68%;   clip-path: inset(0 0 0 100%); opacity: 0.35; }
@@ -386,17 +383,17 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
-    /* সিন-৩ (#scene3Stage): ডোম কাঠামো ও লেয়ারিং */
+    /* সিন-৩ (৭ সেকেন্ড: 00:20 – 00:27, নিচ থেকে ১ ইঞ্চি উপরে) */
     .scene3-mask-box {
       position: absolute;
       left: 16%;
-      top: 35%;
+      bottom: 1in;
       width: 68%;
       height: 20%;
       border: none;
       background: transparent;
       box-sizing: border-box;
-      transform-origin: top left;
+      transform-origin: bottom left;
       z-index: 5;
     }
     .scene3-locked-right-label {
@@ -412,13 +409,13 @@
       z-index: 15;
     }
 
-    /* সিন-৪ (#scene4Stage): নতুন অ্যানিমেশন (মোট ১০ সেকেন্ড) */
+    /* সিন-৪ (#scene4Stage): ১০ সেকেন্ড (0–3s ট্রিপল জুম 0.50→0.25→0.12, 3–7s হোল্ড, 7–10s ডান→বাম 68%×15% → 20.5%, নিচ থেকে ১ ইঞ্চি উপরে) */
     .scene4-new-box {
       position: absolute;
       bottom: 1in;
       left: 16%;
       width: 68%;
-      height: 20%;
+      height: 15%;
       border: none;
       background: transparent;
       box-sizing: border-box;
@@ -437,37 +434,40 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
       z-index: 15;
     }
-    #scene4Stage.s4-zoom-0to2s .scene4-new-box {
+    #scene4Stage.s4-zoom-0to3s .scene4-new-box {
       left: 16%;
       width: 68%;
+      height: 15%;
       opacity: 1;
     }
-    #scene4Stage.s4-zoom-0to2s .scene4-new-box img {
-      animation: scene4ImgTripleZoom 2s ease-in-out forwards;
+    #scene4Stage.s4-zoom-0to3s .scene4-new-box img {
+      animation: scene4ImgTripleZoom 3s ease-in-out forwards;
     }
     @keyframes scene4ImgTripleZoom {
-      0%   { transform: scale(1.25); opacity: 0.4; }
-      33%  { transform: scale(1.0 + 0.25); }
-      66%  { transform: scale(1.0 + 0.12); }
-      100% { transform: scale(1.0 + 0.10); opacity: 1; }
+      0%   { transform: scale(1.50); opacity: 0.45; }
+      33%  { transform: scale(1.25); opacity: 0.8; }
+      66%  { transform: scale(1.12); opacity: 0.95; }
+      100% { transform: scale(1.12); opacity: 1; }
     }
-    #scene4Stage.s4-slide-2to4s .scene4-new-box {
-      animation: scene4BoxSlideRightToLeft235 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    #scene4Stage.s4-hold-3to7s .scene4-new-box {
+      left: 16%;
+      width: 68%;
+      height: 15%;
+      opacity: 1;
     }
-    #scene4Stage.s4-slide-2to4s .scene4-new-box img {
-      transform: scale(1.10);
+    #scene4Stage.s4-hold-3to7s .scene4-new-box img {
+      transform: scale(1.12);
+    }
+    #scene4Stage.s4-slide-7to10s .scene4-new-box {
+      height: 20.5%;
+      animation: scene4BoxSlideRightToLeft235 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #scene4Stage.s4-slide-7to10s .scene4-new-box img {
+      transform: scale(1.12);
     }
     @keyframes scene4BoxSlideRightToLeft235 {
       0%   { left: 16%; width: 68%; }
       100% { left: 16%; width: 23.5%; }
-    }
-    #scene4Stage.s4-hold-4to10s .scene4-new-box {
-      left: 16%;
-      width: 23.5%;
-      opacity: 1;
-    }
-    #scene4Stage.s4-hold-4to10s .scene4-new-box img {
-      transform: scale(1.10);
     }
 
     /* কন্ট্রোল কার্ড */
@@ -650,7 +650,7 @@
       </div>
     </div>
 
-    <!-- সিন-১: শুধু ক্রসহেয়ার -->
+    <!-- সিন-১: ম্যাপ (0–10s) + ক্রসহেয়ার (5s: 10–15s) -->
     <div id="scene1Stage">
       <div id="ref1Layer" class="ref1-layer">
         <div class="ref1-v"></div><div class="ref1-h"></div>
@@ -661,7 +661,7 @@
       </div>
     </div>
 
-    <!-- সিন-২: সম্পূর্ণ অপরিবর্তিত -->
+    <!-- সিন-২: ৫ সেকেন্ড (00:15 – 00:20) -->
     <div id="scene2Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene2MaskBox" class="scene2-mask-box">
@@ -680,7 +680,7 @@
       </div>
     </div>
 
-    <!-- সিন-৩: ডোম কাঠামো ও লেয়ারিং -->
+    <!-- সিন-৩: ৭ সেকেন্ড (00:20 – 00:27) -->
     <div id="scene3Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene3MaskBox" class="scene3-mask-box">
@@ -692,7 +692,7 @@
       </div>
     </div>
 
-    <!-- সিন-৪: ১০ সেকেন্ড (0–2s ট্রিপল জুম, 2–4s ডান থেকে বামে 68%×20% → 23.5%, 4–10s হোল্ড) -->
+    <!-- সিন-৪: ১০ সেকেন্ড (0–3s ট্রিপল জুম 0.50→0.25→0.12, 3–7s হোল্ড, 7–10s ডান→বাম 68%×15% → 20.5%) -->
     <div id="scene4Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene4MaskBox" class="scene4-new-box">
@@ -716,10 +716,10 @@
         <span>সিন কার্ড ১</span><span class="btn-time">00:00–00:15</span>
       </button>
       <button type="button" id="s2LeftBtn" class="jump-btn" onclick="startSequence(15000)">
-        <span>সিন কার্ড ২</span><span class="btn-time">00:15–00:30</span>
+        <span>সিন কার্ড ২</span><span class="btn-time">00:15–00:20</span>
       </button>
-      <button type="button" id="s3LeftBtn" class="jump-btn" onclick="startSequence(30000)">
-        <span>সিন কার্ড ৩</span><span class="btn-time">00:30–00:45</span>
+      <button type="button" id="s3LeftBtn" class="jump-btn" onclick="startSequence(20000)">
+        <span>সিন কার্ড ৩</span><span class="btn-time">00:20–00:27</span>
       </button>
       <button type="button" id="s4LeftBtn" class="jump-btn" onclick="startSequence(45000)">
         <span>সিন কার্ড ৪</span><span class="btn-time">00:45–00:55</span>
@@ -733,8 +733,8 @@
       <span id="timeDisplay">00:00 / 00:55</span>
     </div>
     <div id="s1TimeCard" class="ctrl-btn scene-time-card">সিন-১: 00:00 – 00:15</div>
-    <div id="s2TimeCard" class="ctrl-btn scene-time-card">সিন-২: 00:15 – 00:30</div>
-    <div id="s3TimeCard" class="ctrl-btn scene-time-card">সিন-৩: 00:30 – 00:45</div>
+    <div id="s2TimeCard" class="ctrl-btn scene-time-card">সিন-২: 00:15 – 00:20</div>
+    <div id="s3TimeCard" class="ctrl-btn scene-time-card">সিন-৩: 00:20 – 00:27</div>
     <div id="s4TimeCard" class="ctrl-btn scene-time-card">সিন-৪: 00:45 – 00:55</div>
   </div>
 
@@ -764,8 +764,8 @@
     const T_LABEL_END       = 8000;
     const T_MAP_END         = 10000;
     const T_SCENE2_START    = 15000;
-    const T_SCENE3_START    = 30000;
-    const T_SCENE4_START    = 45000;
+    const T_SCENE3_START    = 20000;
+    const T_SCENE4_START    = 27000;
     const TOTAL_DURATION_MS = 55000;
 
     function uvToLngLat(u, v) {
@@ -980,7 +980,7 @@
       scene2Stage.classList.remove('active', 's4-pull-2s', 's4-hold-68', 's4-dual-move', 's4-dual-hold', 's4-label-4to7s');
       scene2PhaseKey = '';
       scene3Stage.classList.remove('active');
-      scene4Stage.classList.remove('active', 's4-zoom-0to2s', 's4-slide-2to4s', 's4-hold-4to10s');
+      scene4Stage.classList.remove('active', 's4-zoom-0to3s', 's4-hold-3to7s', 's4-slide-7to10s');
       scene4PhaseKey = '';
     }
 
@@ -1007,8 +1007,8 @@
       rafId = requestAnimationFrame(tick);
     }
 
-    function setScene2Phase(phaseClass, key, showLabel4to7s) {
-      scene2Stage.classList.toggle('s4-label-4to7s', showLabel4to7s);
+    function setScene2Phase(phaseClass, key, showLabel) {
+      scene2Stage.classList.toggle('s4-label-4to7s', showLabel);
       if (scene2PhaseKey === key) return;
       scene2PhaseKey = key;
       scene2Stage.classList.remove('s4-pull-2s', 's4-hold-68', 's4-dual-move', 's4-dual-hold');
@@ -1019,7 +1019,7 @@
     function setScene4Phase(phaseClass, key) {
       if (scene4PhaseKey === key) return;
       scene4PhaseKey = key;
-      scene4Stage.classList.remove('s4-zoom-0to2s', 's4-slide-2to4s', 's4-hold-4to10s');
+      scene4Stage.classList.remove('s4-zoom-0to3s', 's4-hold-3to7s', 's4-slide-7to10s');
       void scene4Stage.offsetWidth;
       scene4Stage.classList.add(phaseClass);
     }
@@ -1094,7 +1094,7 @@
         scene4Stage.classList.remove('active');
         scene1Stage.classList.add('active');
         ref1Layer.classList.add('show');
-        statusText.textContent = 'সিন-১: ময়নামতি,কুমিল্লা (ক্রসহেয়ার)';
+        statusText.textContent = 'সিন-১: ক্রসহেয়ার (5s)';
       } else if (elapsed < T_SCENE3_START - 200) {
         highlightScene(1);
         scene1Stage.classList.remove('active');
@@ -1104,20 +1104,20 @@
         scene2Stage.classList.add('active');
 
         const s2Elapsed = Math.max(0, elapsed - T_SCENE2_START);
-        const showLabel4to7s = s2Elapsed >= 4000 && s2Elapsed < 7000;
+        const showLabel = s2Elapsed >= 1500 && s2Elapsed < 4000;
 
-        if (s2Elapsed < 2000) {
-          setScene2Phase('s4-pull-2s', 'pull-68', showLabel4to7s);
-          statusText.textContent = 'সিন-২: পুল ইন (68/20)';
-        } else if (s2Elapsed < 2500) {
-          setScene2Phase('s4-hold-68', 'hold-68', showLabel4to7s);
+        if (s2Elapsed < 1200) {
+          setScene2Phase('s4-pull-2s', 'pull-68', showLabel);
+          statusText.textContent = 'সিন-২: পুল ইন (5s)';
+        } else if (s2Elapsed < 1600) {
+          setScene2Phase('s4-hold-68', 'hold-68', showLabel);
           statusText.textContent = 'সিন-২: হোল্ড';
-        } else if (s2Elapsed < 5000) {
-          setScene2Phase('s4-dual-move', 'dual-move', showLabel4to7s);
-          statusText.textContent = 'সিন-২: ২ কার্ড পুল (68%) ও সংকোচন (50%, 3% গ্যাপ)';
+        } else if (s2Elapsed < 3000) {
+          setScene2Phase('s4-dual-move', 'dual-move', showLabel);
+          statusText.textContent = 'সিন-২: ২ কার্ড সংকোচন';
         } else {
-          setScene2Phase('s4-dual-hold', 'dual-hold', showLabel4to7s);
-          statusText.textContent = 'সিন-২: ২ কার্ড হোল্ড (50%, 3% গ্যাপ)';
+          setScene2Phase('s4-dual-hold', 'dual-hold', showLabel);
+          statusText.textContent = 'সিন-২: ২ কার্ড হোল্ড';
         }
       } else if (elapsed < T_SCENE4_START - 200) {
         highlightScene(2);
@@ -1126,7 +1126,7 @@
         scene2Stage.classList.remove('active');
         scene4Stage.classList.remove('active');
         scene3Stage.classList.add('active');
-        statusText.textContent = 'সিন-৩: রানী ময়নামতি';
+        statusText.textContent = 'সিন-৩: রানী ময়নামতি (7s)';
       } else {
         highlightScene(3);
         scene1Stage.classList.remove('active');
@@ -1136,15 +1136,15 @@
         scene4Stage.classList.add('active');
 
         const s4Elapsed = Math.max(0, elapsed - T_SCENE4_START);
-        if (s4Elapsed < 2000) {
-          setScene4Phase('s4-zoom-0to2s', 'zoom-0-2');
-          statusText.textContent = 'সিন-৪: জুম 0.25 → 0.12 → 0.1';
-        } else if (s4Elapsed < 4000) {
-          setScene4Phase('s4-slide-2to4s', 'slide-2-4');
-          statusText.textContent = 'সিন-৪: ডান→বাম 68%×20% → 23.5%';
+        if (s4Elapsed < 3000) {
+          setScene4Phase('s4-zoom-0to3s', 'zoom-0-3');
+          statusText.textContent = 'সিন-৪: জুম 0.50 → 0.25 → 0.12';
+        } else if (s4Elapsed < 7000) {
+          setScene4Phase('s4-hold-3to7s', 'hold-3-7');
+          statusText.textContent = 'সিন-৪: হোল্ড (3–7s)';
         } else {
-          setScene4Phase('s4-hold-4to10s', 'hold-4-10');
-          statusText.textContent = 'সিন-৪: হোল্ড (23.5%)';
+          setScene4Phase('s4-slide-7to10s', 'slide-7-10');
+          statusText.textContent = 'সিন-৪: ডান→বাম 68%×15% → 20.5%';
         }
       }
 
