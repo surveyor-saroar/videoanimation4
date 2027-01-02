@@ -284,7 +284,7 @@
       transform-origin: center center;
     }
 
-    /* সিন-২ (00:10 – 00:15, দুই কার্ডের মাঝে 20% ফাঁকা, উচ্চতা 20%) */
+    /* সিন-২ (00:10 – 00:15, দুই কার্ডের মাঝে 15% ফাঁকা, উচ্চতা 20%) */
     .scene2-mask-box {
       position: absolute; left: 16%; bottom: 1in; width: 68%; height: 20%;
       border: none; background: transparent;
@@ -315,10 +315,10 @@
     }
     @keyframes scene4LeftCardShrinkTo235 {
       0% { left: 16%; width: 68%; height: 20%; opacity: 1; }
-      100% { left: 16.5%; width: 23.5%; height: 20%; opacity: 1; }
+      100% { left: 19%; width: 23.5%; height: 20%; opacity: 1; }
     }
     #scene2Stage.s4-dual-hold .scene2-mask-box {
-      left: 16.5%;
+      left: 19%;
       width: 23.5%;
       height: 20%;
       clip-path: inset(0 0% 0 0);
@@ -363,10 +363,10 @@
     @keyframes scene4SecondCardPullTo235 {
       0%   { right: 16%; width: 68%;   height: 20%; clip-path: inset(0 0 0 100%); opacity: 0.35; }
       42%  { right: 16%; width: 68%;   height: 20%; clip-path: inset(0 0 0 0%);   opacity: 1; }
-      100% { right: 16.5%; width: 23.5%; height: 20%; clip-path: inset(0 0 0 0%);   opacity: 1; }
+      100% { right: 19%; width: 23.5%; height: 20%; clip-path: inset(0 0 0 0%);   opacity: 1; }
     }
     #scene2Stage.s4-dual-hold .scene4-second-box {
-      right: 16.5%;
+      right: 19%;
       width: 23.5%;
       height: 20%;
       clip-path: inset(0 0 0 0%);
@@ -378,13 +378,13 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
-    /* সিন-৩ (00:15 – 00:20, নিচ থেকে ১ ইঞ্চি উপরে) */
+    /* সিন-৩ (00:15 – 00:20, উচ্চতা 20%) */
     .scene3-mask-box {
       position: absolute;
       left: 16%;
       bottom: 1in;
       width: 68%;
-      height: 20.5%;
+      height: 20%;
       border: none;
       background: transparent;
       box-sizing: border-box;
@@ -404,13 +404,13 @@
       z-index: 15;
     }
 
-    /* সিন-৪ (00:20 – 00:35, নিচ থেকে ১ ইঞ্চি উপরে) */
+    /* সিন-৪ (00:20 – 00:35, উচ্চতা 20%) */
     .scene4-new-box {
       position: absolute;
       bottom: 1in;
       left: 16%;
       width: 68%;
-      height: 15%;
+      height: 20%;
       border: none;
       background: transparent;
       box-sizing: border-box;
@@ -432,7 +432,7 @@
     #scene4Stage.s4-zoom-0to5s .scene4-new-box {
       left: 16%;
       width: 68%;
-      height: 15%;
+      height: 20%;
       opacity: 1;
     }
     #scene4Stage.s4-zoom-0to5s .scene4-new-box img {
@@ -447,7 +447,7 @@
     #scene4Stage.s4-hold-5to8s .scene4-new-box {
       left: 16%;
       width: 68%;
-      height: 15%;
+      height: 20%;
       opacity: 1;
     }
     #scene4Stage.s4-hold-5to8s .scene4-new-box img {
@@ -460,7 +460,7 @@
       transform: scale(1.12);
     }
     @keyframes scene4BoxSlideRightToLeft235 {
-      0%   { left: 16%; width: 68%;   height: 15%; }
+      0%   { left: 16%; width: 68%;   height: 20%; }
       100% { left: 16%; width: 23.5%; height: 20%; }
     }
 
@@ -1107,10 +1107,10 @@
           statusText.textContent = 'সিন-২: হোল্ড';
         } else if (s2Elapsed < 3000) {
           setScene2Phase('s4-dual-move', 'dual-move', showLabel);
-          statusText.textContent = 'সিন-২: ডুয়াল সংকোচন (20% গ্যাপ)';
+          statusText.textContent = 'সিন-২: ডুয়াল সংকোচন (15% গ্যাপ)';
         } else {
           setScene2Phase('s4-dual-hold', 'dual-hold', showLabel);
-          statusText.textContent = 'সিন-২: ডুয়াল হোল্ড (20% গ্যাপ)';
+          statusText.textContent = 'সিন-২: ডুয়াল হোল্ড (15% গ্যাপ)';
         }
       } else if (elapsed < T_SCENE4_START) {
         highlightScene(2);
