@@ -166,7 +166,7 @@
 
     .ref1-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s ease-in-out; }
     .ref1-layer.show { opacity: 1; }
-    /* ভার্টিক্যাল লাইন আরও চিকন করা হয়েছে */
+    /* ভার্টিক্যাল লাইন চিকন */
     .ref1-v {
       position: absolute;
       left: 50%;
@@ -176,12 +176,13 @@
       background: rgba(255, 255, 255, 0.92);
       transform: translateX(-50%);
     }
+    /* অনুভূমিক রেখা চিকন */
     .ref1-h {
       position: absolute;
       top: 50%;
       left: 27%;
       right: 27%;
-      height: 2px;
+      height: 0.5px;
       background: rgba(255, 255, 255, 0.92);
       transform: translateY(-50%);
     }
@@ -249,30 +250,57 @@
     }
 
     /* কমন স্টেজ */
-    .ae-grid-stage { position: absolute; inset: 0; z-index: 65; pointer-events: none; opacity: 0; transition: opacity 0.26s ease-in-out; }
+    .ae-grid-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 65;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.26s ease-in-out;
+    }
     .ae-grid-stage.active { opacity: 1; }
-    .scene-shrink-wrap { position: absolute; inset: 0; transform-origin: center center; transform: scale(1); }
 
-    .single-inner-clip { position: absolute; inset: 0; overflow: visible; padding: 0; z-index: 4; height: 100%; }
+    .scene-shrink-wrap {
+      position: absolute;
+      inset: 0;
+      transform-origin: center center;
+      transform: scale(1);
+    }
+
+    .single-inner-clip {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      padding: 6px;
+      z-index: 4;
+      height: 100%;
+    }
     .single-locked-card {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 14px;
       background: rgba(15, 23, 42, 0.55);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(250, 204, 21, 0.14);
       overflow: hidden;
     }
-    .single-locked-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+    .single-locked-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
 
-    /* সিন-২ (আগের সিন-৪, কোনো পরিবর্তন নেই) */
-    .scene4-mask-box {
+    /* সিন-২: সম্পূর্ণ অপরিবর্তিত */
+    .scene2-mask-box {
       position: absolute; left: 16%; bottom: 1in; width: 68%; height: 20%;
       border: none; background: transparent;
       box-sizing: border-box; transform-origin: bottom left;
       z-index: 5;
       will-change: left, width, clip-path, opacity;
     }
-    #scene2Stage.s4-pull-2s .scene4-mask-box {
+    #scene2Stage.s4-pull-2s .scene2-mask-box {
       left: 16%;
       width: 68%;
       animation: scene4Pull68x20 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -281,14 +309,14 @@
       0% { clip-path: inset(0 100% 0 0); opacity: 0.35; }
       100% { clip-path: inset(0 0% 0 0); opacity: 1; }
     }
-    #scene2Stage.s4-hold-68 .scene4-mask-box {
+    #scene2Stage.s4-hold-68 .scene2-mask-box {
       left: 16%;
       width: 68%;
       height: 20%;
       clip-path: inset(0 0% 0 0);
       opacity: 1;
     }
-    #scene2Stage.s4-dual-move .scene4-mask-box {
+    #scene2Stage.s4-dual-move .scene2-mask-box {
       height: 20%;
       clip-path: inset(0 0% 0 0);
       animation: scene4LeftCardShrinkTo50 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -297,7 +325,7 @@
       0% { left: 16%; width: 68%; opacity: 1; }
       100% { left: 25%; width: 23.5%; opacity: 1; }
     }
-    #scene2Stage.s4-dual-hold .scene4-mask-box {
+    #scene2Stage.s4-dual-hold .scene2-mask-box {
       left: 25%;
       width: 23.5%;
       height: 20%;
@@ -305,13 +333,13 @@
       opacity: 1;
     }
 
-    .scene4-locked-right-label {
+    .scene2-locked-right-label {
       position: absolute; top: -28px; right: 0;
       color: #ffffff; font-family: 'Baloo Da 2', sans-serif; font-size: 16px; font-weight: 700;
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
       opacity: 0;
     }
-    #scene2Stage.s4-label-4to7s .scene4-locked-right-label {
+    #scene2Stage.s4-label-4to7s .scene2-locked-right-label {
       animation: scene4Label4to7s 3s ease-in-out forwards;
     }
     @keyframes scene4Label4to7s {
@@ -321,7 +349,6 @@
       100% { opacity: 0; transform: translateX(28px); }
     }
 
-    /* সিন-২ দ্বিতীয় ছবি */
     .scene4-second-box {
       position: absolute; right: 16%; bottom: 1in; width: 68%; height: 20%;
       border: none; background: transparent;
@@ -358,45 +385,30 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
-    /* সিন-৩: পুল ইন (0–2s: 0%×0%→68%×20%), হোল্ড (2–5s), শ্রিঙ্ক (5–6.6s: scale 1→0.50, 1.5s), শ্রিঙ্ক হোল্ড (6.6s+) */
-    .scene3-mask-box {
+    /* সিন-৩ (#scene4Stage): নতুন ডোম কাঠামো ও লেয়ারিং */
+    .scene4-mask-box {
       position: absolute;
       left: 16%;
       top: 35%;
-      width: 0%;
-      height: 0%;
+      width: 68%;
+      height: 20%;
       border: none;
       background: transparent;
       box-sizing: border-box;
-      transform-origin: center center;
+      transform-origin: top left;
       z-index: 5;
-      will-change: width, height, transform;
     }
-    #scene3Stage.pull-2s .scene3-mask-box {
-      animation: exactBoxPull2s 2s ease-in-out forwards;
-    }
-    @keyframes exactBoxPull2s {
-      0% { width: 0%; height: 0%; }
-      100% { width: 68%; height: 20%; }
-    }
-    #scene3Stage.pull-done .scene3-mask-box {
-      width: 68%;
-      height: 20%;
-      transform: scale(1);
-    }
-    #scene3Stage.shrink-anim .scene3-mask-box {
-      width: 68%;
-      height: 20%;
-      animation: sceneEaseShrink 1.5s ease-in-out forwards;
-    }
-    @keyframes sceneEaseShrink {
-      0% { transform: scale(1); }
-      100% { transform: scale(0.50); }
-    }
-    #scene3Stage.shrink-hold .scene3-mask-box {
-      width: 68%;
-      height: 20%;
-      transform: scale(0.50);
+    .scene4-locked-right-label {
+      position: absolute;
+      top: -28px;
+      right: 0;
+      color: #ffffff;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      z-index: 15;
     }
 
     /* কন্ট্রোল কার্ড */
@@ -590,13 +602,13 @@
       </div>
     </div>
 
-    <!-- সিন-২ (আগের সিন-৪, কোনো পরিবর্তন নেই) -->
+    <!-- সিন-২: সম্পূর্ণ অপরিবর্তিত -->
     <div id="scene2Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
-        <div id="scene4MaskBox" class="scene4-mask-box">
-          <div class="scene4-locked-right-label">রানী ময়নামতি</div>
+        <div id="scene2MaskBox" class="scene2-mask-box">
+          <div class="scene2-locked-right-label">রানী ময়নামতি</div>
           <div class="single-inner-clip">
-            <div class="single-locked-card"><img src="woman.png" alt="" onerror="this.style.visibility='hidden'" /></div>
+            <div class="single-locked-card"><img src="woman.png" alt="woman" onerror="this.style.visibility='hidden'" /></div>
           </div>
         </div>
 
@@ -609,12 +621,13 @@
       </div>
     </div>
 
-    <!-- সিন-৩: পুল ইন (0–2s), হোল্ড (2–5s), শ্রিঙ্ক (5–6.6s), শ্রিঙ্ক হোল্ড (6.6s+) -->
-    <div id="scene3Stage" class="ae-grid-stage">
+    <!-- সিন-৩: নতুন ডোম কাঠামো ও লেয়ারিং (#scene4Stage) -->
+    <div id="scene4Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
-        <div id="scene3MaskBox" class="scene3-mask-box">
+        <div id="scene4MaskBox" class="scene4-mask-box">
+          <div class="scene4-locked-right-label">রানী ময়নামতি</div>
           <div class="single-inner-clip">
-            <div class="single-locked-card"><img src="woman.png" alt="" onerror="this.style.visibility='hidden'" /></div>
+            <div class="single-locked-card"><img src="woman.png" alt="woman" onerror="this.style.visibility='hidden'" /></div>
           </div>
         </div>
       </div>
@@ -841,7 +854,7 @@
     const scene1Stage = document.getElementById('scene1Stage');
     const ref1Layer = document.getElementById('ref1Layer');
     const scene2Stage = document.getElementById('scene2Stage');
-    const scene3Stage = document.getElementById('scene3Stage');
+    const scene4Stage = document.getElementById('scene4Stage');
 
     const statusText = document.getElementById('statusText');
     const timeDisplay = document.getElementById('timeDisplay');
@@ -862,7 +875,7 @@
     }
 
     let rafId = null, isRunning = false, sequenceStartPerf = 0, pausedElapsedMs = 0;
-    let lastFlyCycle = -1, scene2PhaseKey = '', scene3PhaseKey = '';
+    let lastFlyCycle = -1, scene2PhaseKey = '';
 
     function formatTime(ms) {
       const s = Math.min(45, Math.floor(ms / 1000));
@@ -885,8 +898,7 @@
       ref1Layer.classList.remove('show');
       scene2Stage.classList.remove('active', 's4-pull-2s', 's4-hold-68', 's4-dual-move', 's4-dual-hold', 's4-label-4to7s');
       scene2PhaseKey = '';
-      scene3Stage.classList.remove('active', 'pull-2s', 'pull-done', 'shrink-anim', 'shrink-hold');
-      scene3PhaseKey = '';
+      scene4Stage.classList.remove('active');
     }
 
     function startSequence(startAtMs = 0) {
@@ -896,7 +908,6 @@
       sequenceStartPerf = performance.now() - startAtMs;
       lastFlyCycle = -1;
       scene2PhaseKey = '';
-      scene3PhaseKey = '';
       labelSlideTriggered = false;
       mapLabelPlayedOnce = startAtMs >= T_LABEL_END;
       isRunning = true;
@@ -919,14 +930,6 @@
       scene2Stage.classList.remove('s4-pull-2s', 's4-hold-68', 's4-dual-move', 's4-dual-hold');
       void scene2Stage.offsetWidth;
       scene2Stage.classList.add(phaseClass);
-    }
-
-    function setScene3Phase(phaseClass, key) {
-      if (scene3PhaseKey === key) return;
-      scene3PhaseKey = key;
-      scene3Stage.classList.remove('pull-2s', 'pull-done', 'shrink-anim', 'shrink-hold');
-      void scene3Stage.offsetWidth;
-      scene3Stage.classList.add(phaseClass);
     }
 
     function tick(now) {
@@ -986,14 +989,14 @@
       if (elapsed < T_MAP_END) {
         highlightScene(0);
         scene2Stage.classList.remove('active');
-        scene3Stage.classList.remove('active');
+        scene4Stage.classList.remove('active');
         scene1Stage.classList.remove('active');
         ref1Layer.classList.remove('show');
         statusText.textContent = (elapsed >= T_LABEL_START && elapsed < T_LABEL_END && !mapLabelPlayedOnce) ? 'সিন-১: শালবন বিহার (5–8s)' : 'সিন-১: ম্যাপ ফ্লাই-ইন';
       } else if (elapsed < T_SCENE2_START - 200) {
         highlightScene(0);
         scene2Stage.classList.remove('active');
-        scene3Stage.classList.remove('active');
+        scene4Stage.classList.remove('active');
         scene1Stage.classList.add('active');
         ref1Layer.classList.add('show');
         statusText.textContent = 'সিন-১: ময়নামতি,কুমিল্লা (ক্রসহেয়ার)';
@@ -1001,7 +1004,7 @@
         highlightScene(1);
         scene1Stage.classList.remove('active');
         ref1Layer.classList.remove('show');
-        scene3Stage.classList.remove('active');
+        scene4Stage.classList.remove('active');
         scene2Stage.classList.add('active');
 
         const s2Elapsed = Math.max(0, elapsed - T_SCENE2_START);
@@ -1025,22 +1028,8 @@
         scene1Stage.classList.remove('active');
         ref1Layer.classList.remove('show');
         scene2Stage.classList.remove('active');
-        scene3Stage.classList.add('active');
-
-        const s3Elapsed = Math.max(0, elapsed - T_SCENE3_START);
-        if (s3Elapsed < 2000) {
-          setScene3Phase('pull-2s', 'pull-0-2');
-          statusText.textContent = 'সিন-৩: পুল ইন (0%×0% → 68%×20%)';
-        } else if (s3Elapsed < 5000) {
-          setScene3Phase('pull-done', 'hold-2-5');
-          statusText.textContent = 'সিন-৩: হোল্ড (68%×20%, scale 1)';
-        } else if (s3Elapsed < 6600) {
-          setScene3Phase('shrink-anim', 'shrink-5-6.6');
-          statusText.textContent = 'সিন-৩: শ্রিঙ্ক (scale 1 → 0.50)';
-        } else {
-          setScene3Phase('shrink-hold', 'shrink-hold-6.6+');
-          statusText.textContent = 'সিন-৩: শ্রিঙ্ক হোল্ড (scale 0.50)';
-        }
+        scene4Stage.classList.add('active');
+        statusText.textContent = 'সিন-৩: রানী ময়নামতি (#scene4Stage)';
       }
 
       if (elapsed < TOTAL_DURATION_MS) {
