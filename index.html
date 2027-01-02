@@ -358,7 +358,7 @@
       white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); z-index: 15;
     }
 
-    /* সিন-৩: পুল ইন (0–2s: 0%×0%→68%×30%), হোল্ড (2–11.5s), শ্রিঙ্ক (11.5–13.1s: scale 1→0.72), শ্রিঙ্ক হোল্ড (13.1s+) */
+    /* সিন-৩: পুল ইন (0–2s: 0%×0%→68%×20%), হোল্ড (2–5s), শ্রিঙ্ক (5–6.6s: scale 1→0.72), শ্রিঙ্ক হোল্ড (6.6s+) */
     .scene3-mask-box {
       position: absolute;
       left: 16%;
@@ -377,16 +377,16 @@
     }
     @keyframes exactBoxPull2s {
       0% { width: 0%; height: 0%; }
-      100% { width: 68%; height: 30%; }
+      100% { width: 68%; height: 20%; }
     }
     #scene3Stage.pull-done .scene3-mask-box {
       width: 68%;
-      height: 30%;
+      height: 20%;
       transform: scale(1);
     }
     #scene3Stage.shrink-anim .scene3-mask-box {
       width: 68%;
-      height: 30%;
+      height: 20%;
       animation: sceneEaseShrink 1.6s ease-in-out forwards;
     }
     @keyframes sceneEaseShrink {
@@ -395,7 +395,7 @@
     }
     #scene3Stage.shrink-hold .scene3-mask-box {
       width: 68%;
-      height: 30%;
+      height: 20%;
       transform: scale(0.72);
     }
 
@@ -609,7 +609,7 @@
       </div>
     </div>
 
-    <!-- সিন-৩: পুল ইন (0–2s), হোল্ড (2–11.5s), শ্রিঙ্ক (11.5–13.1s), শ্রিঙ্ক হোল্ড (13.1s+) -->
+    <!-- সিন-৩: পুল ইন (0–2s), হোল্ড (2–5s), শ্রিঙ্ক (5–6.6s), শ্রিঙ্ক হোল্ড (6.6s+) -->
     <div id="scene3Stage" class="ae-grid-stage">
       <div class="scene-shrink-wrap">
         <div id="scene3MaskBox" class="scene3-mask-box">
@@ -1030,15 +1030,15 @@
         const s3Elapsed = Math.max(0, elapsed - T_SCENE3_START);
         if (s3Elapsed < 2000) {
           setScene3Phase('pull-2s', 'pull-0-2');
-          statusText.textContent = 'সিন-৩: পুল ইন (0%×0% → 68%×30%)';
-        } else if (s3Elapsed < 11500) {
-          setScene3Phase('pull-done', 'hold-2-11.5');
-          statusText.textContent = 'সিন-৩: হোল্ড (68%×30%, scale 1)';
-        } else if (s3Elapsed < 13100) {
-          setScene3Phase('shrink-anim', 'shrink-11.5-13.1');
+          statusText.textContent = 'সিন-৩: পুল ইন (0%×0% → 68%×20%)';
+        } else if (s3Elapsed < 5000) {
+          setScene3Phase('pull-done', 'hold-2-5');
+          statusText.textContent = 'সিন-৩: হোল্ড (68%×20%, scale 1)';
+        } else if (s3Elapsed < 6600) {
+          setScene3Phase('shrink-anim', 'shrink-5-6.6');
           statusText.textContent = 'সিন-৩: শ্রিঙ্ক (scale 1 → 0.72)';
         } else {
-          setScene3Phase('shrink-hold', 'shrink-hold-13.1+');
+          setScene3Phase('shrink-hold', 'shrink-hold-6.6+');
           statusText.textContent = 'সিন-৩: শ্রিঙ্ক হোল্ড (scale 0.72)';
         }
       }
