@@ -284,7 +284,7 @@
       transform-origin: center center;
     }
 
-    /* সিন-২ (00:10 – 00:15, নিচ থেকে ১ ইঞ্চি উপরে) */
+    /* সিন-২ (00:10 – 00:15, দুই কার্ডের মাঝে 20% ফাঁকা, উচ্চতা 20%) */
     .scene2-mask-box {
       position: absolute; left: 16%; bottom: 1in; width: 68%; height: 20%;
       border: none; background: transparent;
@@ -315,12 +315,12 @@
     }
     @keyframes scene4LeftCardShrinkTo235 {
       0% { left: 16%; width: 68%; height: 20%; opacity: 1; }
-      100% { left: 16%; width: 23.5%; height: 20.5%; opacity: 1; }
+      100% { left: 16.5%; width: 23.5%; height: 20%; opacity: 1; }
     }
     #scene2Stage.s4-dual-hold .scene2-mask-box {
-      left: 16%;
+      left: 16.5%;
       width: 23.5%;
-      height: 20.5%;
+      height: 20%;
       clip-path: inset(0 0% 0 0);
       opacity: 1;
     }
@@ -361,14 +361,14 @@
       animation: scene4SecondCardPullTo235 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes scene4SecondCardPullTo235 {
-      0%   { right: 16%; width: 68%;   height: 20%;   clip-path: inset(0 0 0 100%); opacity: 0.35; }
-      42%  { right: 16%; width: 68%;   height: 20%;   clip-path: inset(0 0 0 0%);   opacity: 1; }
-      100% { right: 16%; width: 23.5%; height: 20.5%; clip-path: inset(0 0 0 0%);   opacity: 1; }
+      0%   { right: 16%; width: 68%;   height: 20%; clip-path: inset(0 0 0 100%); opacity: 0.35; }
+      42%  { right: 16%; width: 68%;   height: 20%; clip-path: inset(0 0 0 0%);   opacity: 1; }
+      100% { right: 16.5%; width: 23.5%; height: 20%; clip-path: inset(0 0 0 0%);   opacity: 1; }
     }
     #scene2Stage.s4-dual-hold .scene4-second-box {
-      right: 16%;
+      right: 16.5%;
       width: 23.5%;
-      height: 20.5%;
+      height: 20%;
       clip-path: inset(0 0 0 0%);
       opacity: 1;
     }
@@ -461,7 +461,7 @@
     }
     @keyframes scene4BoxSlideRightToLeft235 {
       0%   { left: 16%; width: 68%;   height: 15%; }
-      100% { left: 16%; width: 23.5%; height: 20.5%; }
+      100% { left: 16%; width: 23.5%; height: 20%; }
     }
 
     /* কন্ট্রোল কার্ড */
@@ -1107,10 +1107,10 @@
           statusText.textContent = 'সিন-২: হোল্ড';
         } else if (s2Elapsed < 3000) {
           setScene2Phase('s4-dual-move', 'dual-move', showLabel);
-          statusText.textContent = 'সিন-২: ডুয়াল সংকোচন';
+          statusText.textContent = 'সিন-২: ডুয়াল সংকোচন (20% গ্যাপ)';
         } else {
           setScene2Phase('s4-dual-hold', 'dual-hold', showLabel);
-          statusText.textContent = 'সিন-২: ডুয়াল হোল্ড';
+          statusText.textContent = 'সিন-২: ডুয়াল হোল্ড (20% গ্যাপ)';
         }
       } else if (elapsed < T_SCENE4_START) {
         highlightScene(2);
